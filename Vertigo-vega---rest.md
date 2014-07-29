@@ -11,11 +11,17 @@ You simply declare WebService by annotation on a simple Facade class of buisines
 ### Quick start
 1. Your services class should be declared as a vertigo component
 2. It should implements `RestfulService`
-3. Add some annotations to your service, like : `@AnonymousAccessAllowed @GET("/anonymousTest")`
+3. Add some annotations to your service, like : 
+```Java 
+@AnonymousAccessAllowed 
+@GET("/anonymousTest")
+```
 4. Add RestManager and it's dependencies to your managers.xml
 5. Start your application
-6. **It's done**. Just call your webservice : http//:localhost:8088/anonymousTest
+6. **It's done**. Just call your webservice :  http//:localhost:8088/anonymousTest
+
 ***
+
 ### Usage reference
 #### Route path syntax
 When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.<br/>
