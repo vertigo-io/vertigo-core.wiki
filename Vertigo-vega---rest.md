@@ -71,6 +71,8 @@ Result :
 #### Rate-Limit security
 **_TODO_**
 
+### Annotations reference
+
 #### Classes annotations
 * `PathPrefix` : Use to add a prefix to all route of a class
 
