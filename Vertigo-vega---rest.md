@@ -1,12 +1,13 @@
 ## Rest
+***
 ### Description
 This component is use to give a Restful access to your application. 
 It was done mainly oriented for production-ready Single-Page-Application, with a full set of security tools to protect your application.
-
+***
 ### Technical informations
 At this time, it use [java-spark](https://github.com/perwendel/spark).
 You simply declare WebService by annotation on a simple Facade class of buisiness services.
-
+***
 ### Quick start
 1. Your services class should be declared as a vertigo component
 2. It should implements `RestfulService`
@@ -14,7 +15,7 @@ You simply declare WebService by annotation on a simple Facade class of buisines
 4. Add RestManager and it's dependencies to your managers.xml
 5. Start your application
 6. **It's done**. Just call your webservice : http//:localhost:8088/anonymousTest
-
+***
 ### Usage reference
 #### Route path syntax
 When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.<br/>
@@ -71,6 +72,8 @@ Result :
 #### Rate-Limit security
 **_TODO_**
 
+***
+
 ### Annotations reference
 
 #### Classes annotations
@@ -100,4 +103,4 @@ Result :
 * `ExcludedFields` : Defined a list of fields to excluded from input request. Its use for security purpose.
 * `IncludedFields` : Defined a list of fields to accept from input request (other are rejected). Its use for security purpose.
 * `ServerSideRead` : Tell the server to read a previously saved object and merge it with incoming updates. The partial json object must defined a `serverToken` field with the previous token. 
-* `AutoSortAndPagination`
+* `AutoSortAndPagination` : Add a pagination and sort support for a standard `List<?> loadBy(Criteria crit)` service.
