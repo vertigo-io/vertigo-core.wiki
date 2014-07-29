@@ -19,54 +19,83 @@ You simply declare WebService by annotation on a simple Facade class of buisines
 #### Route path syntax
 When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.<br/>
 Example :<br/> 
-`@GET("/contact/{id}")
+```Java
+@GET("/contact/{id}")
 public Contact getContact(@PathParam("conId") final int contactId) {
-..."`<br/>
+...
+}
+```
 Will match urls like `http://localhost:8080/contact/134` or `http://localhost:8080/contact/756`<br/>
 and call `getContact(134)` or `getContact(756)`
 
 #### Return object
 Your result will be automaticly return as Json.
 You could return UiContext object as a composite objet. It's a map which can contain a complete page context.
-```:java
+```Java
 @GET("/uiContext/{contactIdFrom}/{contactIdTo}")
- 	public UiContext testMultiPartBody(@PathParam("contactIdFrom") final long contactIdFrom, @PathParam("contactIdTo") final long contactIdTo) {
- 		final UiContext uiContext = new UiContext();
- 		uiContext.put("contactFrom", loadContact(contactIdFrom));
- 		uiContext.put("contactTo", loadContact(contactIdTo));
-		uiContext.put("testLong", 12);
- 		uiContext.put("testString", "the String test");
- 		uiContext.put("testDate", DateUtil.newDate());
- 		uiContext.put("testEscapedString", "the EscapedString \",} test");
- 		return uiContext;
-	}
+public UiContext testMultiPartBody(@PathParam("contactIdFrom") final long contactIdFrom, @PathParam("contactIdTo") final long contactIdTo) {
+ 	final UiContext uiContext = new UiContext();
+ 	uiContext.put("contactFrom", loadContact(contactIdFrom));
+ 	uiContext.put("contactTo", loadContact(contactIdTo));
+	uiContext.put("testLong", 12);
+ 	uiContext.put("testString", "the String test");
+ 	uiContext.put("testDate", DateUtil.newDate());
+ 	return uiContext;
+}
 ```
+Result :
+```Json
+{
+	"testDate":"2014-07-29T00:00:00.000Z",
+	"contactFrom":{
+			"honorificCode":"MR_",
+			"name":"Martin",
+			"firstName":"Jean"
+		},
+	"testString":"the String test",
+	"contactTo":{
+			"honorificCode":"MIS",
+			"name":"Dubois",
+			"firstName":"Marie"
+		},
+	"testLong":12
+}
+```
+
+#### ServerSide State
+**_TODO_**
+
+#### AccessToken security
+**_TODO_**
+
+#### Rate-Limit security
+**_TODO_**
 
 #### Classes annotations
 * `PathPrefix` : Use to add a prefix to all route of a class
 
 #### Methods annotations
-
-#### Parameters annotations
-
 * `Doc` : Add a documentation to your route. Visible when use the default `/catalog` url
 * `AnonymousAccessAllowed` : Allow access for anonymous user (Current UserSession.isAuthenticated() == false)
-* `SessionLess` : Don't create a new UserSession when calling this route
+* `SessionLess` : Don't create a new Session when calling this route
 * `SessionInvalidate` : Invalidate Session on call
-* `GET` : Define a GET route
-* `POST`
-* `DELETE`
-* `PUT`
-* `PathParam`
-* `QueryParam`
-* `Validate`
-* `ExcludedFields`
-* `IncludedFields`
-* `AccessTokenPublish`
-* `AccessTokenMandatory`
-* `AccessTokenConsume`
-* `ServerSideSave`
-* `ServerSideRead`
-* `ServerSideConsume	`
+* `GET` : Define a `GET` route for this method. `GET` is use for load-like services. `GET` should have only query params, no body and are idempotent (can be call again with same result, if no concurrency of course).
+* `POST` : Define a `POST` route for this method. `POST` is use for save-like services and lots of buisiness services (archived, send, compute, ...). `POST` could have body payload and are not-idempotent (it mainly change the server state). Its a best practice to thing about recall of these services : if necessary a buisiness constraint must say it can't be done.
+* `DELETE` : Define a `DELETE` route for this method. `DELETE` is use for remove-like services. `DELETE` might have body payload and are not-idempotent (it change the server state).
+* `PUT` : Define a `PUT` route for this method. `PUT` is use for update-like services. `PUT` could have body payload and are idempotent (can be call again with same result, if no concurrency of course).
+* `ExcludedFields` : Defined a list of fields to excluded from output response. Its use for security purpose.
+* `IncludedFields` : Defined a list of fields to included from output response (other are rejected). Its use for security purpose.
+* `AccessTokenPublish` : Return a fresh AccessToken in header `x-access-token`. This token could be use for a limited time. The token is bind to one user and can't be use by others. Its use for security purpose.
+* `AccessTokenMandatory` : Defined this service as **AccessTokenProtected** it need a valid AccessToken from header `x-access-token`. Its use for security purpose.
+* `AccessTokenConsume` : Defined this service as **AccessTokenProtected** it need a valid AccessToken from header `x-access-token`. When this service succeded the token is consume and can't be use anymore. Its use for security purpose.
+* `ServerSideSave` : Tell the server to keep a saved version of this object server side. The returned json view is completed with a `serverToken` field. This `serverToken` must be send back by client when interacting with server for this object.
+
+#### Parameters annotations
+* `PathParam` : map a parameter from url
+* `QueryParam` : map a parameter from query. Can be url params : `url?id=12&name=martin` or http form params.
+* `InnerBodyParam` : map a parameter from a body json field. The body must be a json object.
+* `Validate` : defined a list of specific `DtObjectValidator`, wich must be passed on modified field before the service call. Errors are added into UiMessageStack and send in a 422 (SC_UNPROCESSABLE_ENTITY) Response.
+* `ExcludedFields` : Defined a list of fields to excluded from input request. Its use for security purpose.
+* `IncludedFields` : Defined a list of fields to accept from input request (other are rejected). Its use for security purpose.
+* `ServerSideRead` : Tell the server to read a previously saved object and merge it with incoming updates. The partial json object must defined a `serverToken` field with the previous token. 
 * `AutoSortAndPagination`
-* `InnerBodyParam`
