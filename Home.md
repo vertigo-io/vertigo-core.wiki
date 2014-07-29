@@ -61,7 +61,7 @@ Publishing managment.
 ##vertigo-vega
 Push your apps to others.
 
-* __[[rest]](Vertigo-vega---rest)__ : Add a rest access to your application. Mainly oriented for production-ready Single-Page-Application. And production's security ready.
+* __[[rest|Vertigo-vega---rest]]__ : Add a rest access to your application. Mainly oriented for production-ready Single-Page-Application. And production's security ready.
 
 
 ##vertigo-ccc
