@@ -1,14 +1,17 @@
-## Rest
+# Rest
 ***
-### Description
+
+## Description
 This component is use to give a Restful access to your application. 
 It was done mainly oriented for production-ready Single-Page-Application, with a full set of security tools to protect your application.
 ***
-### Technical informations
+
+## Technical informations
 At this time, it use [java-spark](https://github.com/perwendel/spark).
 You simply declare WebService by annotation on a simple Facade class of buisiness services.
 ***
-### Quick start
+
+## Quick start
 1. Your services class should be declared as a vertigo component
 2. It should implements `RestfulService`
 3. Add some annotations to your service, like : 
@@ -22,21 +25,24 @@ You simply declare WebService by annotation on a simple Facade class of buisines
 
 ***
 
-### Usage reference
-#### Route path syntax
-When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.<br/>
-Example :<br/> 
+
+## Usage reference
+
+### Route path syntax
+When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.  
+Example:
 ```Java
 @GET("/contact/{id}")
 public Contact getContact(@PathParam("conId") final int contactId) {
 ...
 }
 ```
-Will match urls like `http://localhost:8080/contact/134` or `http://localhost:8080/contact/756`<br/>
+Will match urls like `http://localhost:8080/contact/134` or `http://localhost:8080/contact/756`  
 and call `getContact(134)` or `getContact(756)`
 
-#### Return object
-Your result will be automaticly return as Json.
+
+### Return object
+Your result will be automaticly return as Json.  
 You could return UiContext object as a composite objet. It's a map which can contain a complete page context.
 ```Java
 @GET("/uiContext/{contactIdFrom}/{contactIdTo}")
@@ -69,10 +75,11 @@ Result :
 }
 ```
 
-#### ServerSide State
-With Vertigo-vega/rest component you can managed a serverSideState of your datas. 
-The main purpose of this feature, is to response to the need of sending as few as possible datas to client side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry datas. And can't  be correctly test).
-ServerSide saves are limited in time, link to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.
+
+### ServerSide State
+With _Vertigo-vega/rest_ you can managed a serverSide state of your datas.   
+The main purpose of this feature, is to response to the need of sending as few as possible datas to client side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry datas. And can't  be correctly test).  
+ServerSide saves are limited in time, link to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.  
 With this feature you can : 
 - save object at sending, filter fields to send only those needed
 - at return, vega merge old saved data with those send by client (and filtered again)
@@ -118,8 +125,7 @@ Response:
 ```
 
 
-Request:
-`PUT http://localhost:8088/contact/1`
+Request: `PUT http://localhost:8088/contact/1`
 ```Json
 {
 	"firstName":"Jean-denis"
@@ -137,20 +143,29 @@ Response:
 }
 ```
 
-#### AccessToken security
+
+### AccessToken security
 **_TODO_**
 
-#### Rate-Limit security
-**_TODO_**
 
+### Rate-Limit security
+For security purpose all published webServices in _Vertigo-Vega/rest_ are rate-limited.   
+By default there is a limit of 150 calls in a 15 minutes windows by users. Anonymous users shared this limits.  
+Server send informations in response headers:
+`X-Rate-Limit-Limit` : the rate limit ceiling for that given request
+`X-Rate-Limit-Remaining` : the number of requests left for the M minute window
+`X-Rate-Limit-Reset` : the remaining seconds before the rate limit resets
+
+If limit exedeed the server response a `HTTP 429 TOO_MANY_REQUEST` error.  
+_Feature motived by [OWASP](https://www.owasp.org/index.php/REST_Security_Cheat_Sheet#Input_validation_101) and inspired from [@veesahni](http://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api#rate-limiting)_  
 ***
 
-### Annotations reference
+## Annotations reference
 
-#### Classes annotations
+### Classes annotations
 * `PathPrefix` : Use to add a prefix to all route of a class
 
-#### Methods annotations
+### Methods annotations
 * `Doc` : Add a documentation to your route. Visible when use the default `/catalog` url
 * `AnonymousAccessAllowed` : Allow access for anonymous user (Current UserSession.isAuthenticated() == false)
 * `SessionLess` : Don't create a new Session when calling this route
@@ -166,7 +181,7 @@ Response:
 * `AccessTokenConsume` : Defined this service as **AccessTokenProtected** it need a valid AccessToken from header `x-access-token`. When this service succeded the token is consume and can't be use anymore. Its use for security purpose.
 * `ServerSideSave` : Tell the server to keep a saved version of this object server side. The returned json view is completed with a `serverToken` field. This `serverToken` must be send back by client when interacting with server for this object.
 
-#### Parameters annotations
+### Parameters annotations
 * `PathParam` : map a parameter from url
 * `QueryParam` : map a parameter from query. Can be url params : `url?id=12&name=martin` or http form params.
 * `InnerBodyParam` : map a parameter from a body json field. The body must be a json object.
@@ -175,3 +190,5 @@ Response:
 * `IncludedFields` : Defined a list of fields to accept from input request (other are rejected). Its use for security purpose.
 * `ServerSideRead` : Tell the server to read a previously saved object and merge it with incoming updates. The partial json object must defined a `serverToken` field with the previous token. 
 * `AutoSortAndPagination` : Add a pagination and sort support for a standard `List<?> loadBy(Criteria crit)` service.
+
+
