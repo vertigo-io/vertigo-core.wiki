@@ -6,8 +6,9 @@ It was done mainly oriented for production-ready Single-Page-Application, with a
 ***
 
 ## Technical informations
-At this time, it use [java-spark](https://github.com/perwendel/spark).
-You simply declare WebService by annotation on a simple Facade class of buisiness services.
+At this time, it use [java-spark](https://github.com/perwendel/spark).  
+You simply declare WebService by annotation on a simple Facade class of buisiness services.  
+
 ***
 
 ## Quick start
@@ -156,7 +157,7 @@ Server send informations in response headers:
 * `X-Rate-Limit-Reset` : the remaining seconds before the rate limit resets
 
 If limit exedeed the server response a `HTTP 429 TOO_MANY_REQUEST` error.  
-_Feature motived by [OWASP](https://www.owasp.org/index.php/REST_Security_Cheat_Sheet#Input_validation_101) and inspired from [@veesahni](http://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api#rate-limiting)_  
+
 ***
 
 ## Annotations reference
@@ -190,4 +191,5 @@ _Feature motived by [OWASP](https://www.owasp.org/index.php/REST_Security_Cheat_
 * `ServerSideRead` : Tell the server to read a previously saved object and merge it with incoming updates. The partial json object must defined a `serverToken` field with the previous token. 
 * `AutoSortAndPagination` : Add a pagination and sort support for a standard `List<?> loadBy(Criteria crit)` service.
 
-
+### References
+_Some of motivations and inspirations comes from [OWASP](https://www.owasp.org/index.php/REST_Security_Cheat_Sheet#Input_validation_101) and [@veesahni](http://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api#rate-limiting)_  
