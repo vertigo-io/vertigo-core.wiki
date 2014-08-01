@@ -1,5 +1,4 @@
 # Rest
-***
 
 ## Description
 This component is use to give a Restful access to your application. 
