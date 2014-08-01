@@ -70,7 +70,72 @@ Result :
 ```
 
 #### ServerSide State
-**_TODO_**
+With Vertigo-vega/rest component you can managed a serverSideState of your datas. 
+The main purpose of this feature, is to response to the need of sending as few as possible datas to client side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry datas. And can't  be correctly test).
+ServerSide saves are limited in time, link to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.
+With this feature you can : 
+- save object at sending, filter fields to send only those needed
+- at return, vega merge old saved data with those send by client (and filtered again)
+- use a plain object in business layers.
+
+For this, you have three annotations :
+- `ServerSideSave` : use on method, it keep the result serverSide, reference it with a serverToken id.
+- `ServerSideRead` : use on parameter, it wait a json object with some field and the serverToken reference, and will merge the previous state with datas received. All validations are check like standard calls.
+- `ServerSideConsume` : same as ServerSideRead, but consume serverSide save at call.
+
+Example : 
+```Java
+@GET("/contact/{conId}")
+@ExcludedFields({ "birthday", "email", "passport" }) // All secret fields are excluded
+@ServerSideSave  // Full contact datas are keep serverSide, exclude are done on json convert only
+public Contact getContact(@PathParam("conId") final long conId) {
+	return loadContact(conId);
+}
+
+@PUT("/contact/{conId}")
+@ExcludedFields({ "birthday", "email", "passport" }) // All secret fields are re-excluded
+@ServerSideSave //will save the new state, and return a new serverToken id
+public Contact updateFirstNameContact( //
+	@ServerSideRead // will read the previous object state from serverToken send
+	@IncludedFields({ "firstName" }) //check accepted/refused fields (or send a forbidden error)
+	final Contact contact) {
+		saveContact(contact); //save a full object, not just the firstName field, this ensure data coherence
+		return loadContact(conId); //return updated contact
+}
+```
+
+Request: `GET http://localhost:8088/contact/1`
+
+Response:
+```Json
+{
+	"conId":"1",
+	"honorificCode":"MR_",
+	"name":"Martin",
+	"firstName":"Jean"
+	"x-access-token":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
+}
+```
+
+
+Request:
+`PUT http://localhost:8088/contact/1`
+```Json
+{
+	"firstName":"Jean-denis"
+	"x-access-token":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
+}
+```
+Response:
+```Json
+{
+	"conId":"1",
+	"honorificCode":"MR_",
+	"name":"Martin",
+	"firstName":"Jean-denis"
+	"x-access-token":"b04edfef-7385-4d5d-b5ca-23d195c87200"
+}
+```
 
 #### AccessToken security
 **_TODO_**
