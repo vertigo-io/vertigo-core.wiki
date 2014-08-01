@@ -11,16 +11,16 @@ You simply declare WebService by annotation on a simple Facade class of buisines
 ***
 
 ## Quick start
-1. Your services class should be declared as a vertigo component
-2. It should implements `RestfulService`
-3. Add some annotations to your service, like : 
+1\. Your services class should be declared as a vertigo component  
+2\. It should implements `RestfulService`  
+3\. Add some annotations to your service, like:   
 ```Java 
 @AnonymousAccessAllowed 
 @GET("/anonymousTest")
 ```
-4. Add RestManager and it's dependencies to your managers.xml
-5. Start your application
-6. **It's done**. Just call your webservice :  http//:localhost:8088/anonymousTest
+4\. Add RestManager and it's dependencies to your managers.xml  
+5\. Start your application  
+6\. **It's done**. Just call your webservice :  http//:localhost:8088/anonymousTest  
 
 ***
 
@@ -80,14 +80,14 @@ With _Vertigo-vega/rest_ you can managed a serverSide state of your datas.
 The main purpose of this feature, is to response to the need of sending as few as possible datas to client side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry datas. And can't  be correctly test).  
 ServerSide saves are limited in time, link to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.  
 With this feature you can : 
-- save object at sending, filter fields to send only those needed
-- at return, vega merge old saved data with those send by client (and filtered again)
-- use a plain object in business layers.
+* save object at sending, filter fields to send only those needed
+* at return, vega merge old saved data with those send by client (and filtered again)
+* use a plain object in business layers.
 
 For this, you have three annotations :
-- `ServerSideSave` : use on method, it keep the result serverSide, reference it with a serverToken id.
-- `ServerSideRead` : use on parameter, it wait a json object with some field and the serverToken reference, and will merge the previous state with datas received. All validations are check like standard calls.
-- `ServerSideConsume` : same as ServerSideRead, but consume serverSide save at call.
+* `ServerSideSave` : use on method, it keep the result serverSide, reference it with a serverToken id.
+* `ServerSideRead` : use on parameter, it wait a json object with some field and the serverToken reference, and will merge the previous state with datas received. All validations are check like standard calls.
+* `ServerSideConsume` : same as ServerSideRead, but consume serverSide save at call.
 
 Example : 
 ```Java
@@ -151,9 +151,9 @@ Response:
 For security purpose all published webServices in _Vertigo-Vega/rest_ are rate-limited.   
 By default there is a limit of 150 calls in a 15 minutes windows by users. Anonymous users shared this limits.  
 Server send informations in response headers:
-`X-Rate-Limit-Limit` : the rate limit ceiling for that given request
-`X-Rate-Limit-Remaining` : the number of requests left for the M minute window
-`X-Rate-Limit-Reset` : the remaining seconds before the rate limit resets
+* `X-Rate-Limit-Limit` : the rate limit ceiling for that given request
+* `X-Rate-Limit-Remaining` : the number of requests left for the M minute window
+* `X-Rate-Limit-Reset` : the remaining seconds before the rate limit resets
 
 If limit exedeed the server response a `HTTP 429 TOO_MANY_REQUEST` error.  
 _Feature motived by [OWASP](https://www.owasp.org/index.php/REST_Security_Cheat_Sheet#Input_validation_101) and inspired from [@veesahni](http://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api#rate-limiting)_  
