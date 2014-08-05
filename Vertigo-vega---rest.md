@@ -134,7 +134,7 @@ Response:
 	"honorificCode":"MR_",
 	"name":"Martin",
 	"firstName":"Jean"
-	"x-access-token":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
+	"serverToken":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
 }
 ```
 
@@ -143,7 +143,7 @@ Request: `PUT http://localhost:8088/contact/1`
 ```Json
 {
 	"firstName":"Jean-denis"
-	"x-access-token":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
+	"serverToken":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
 }
 ```
 Response:
@@ -153,13 +153,17 @@ Response:
 	"honorificCode":"MR_",
 	"name":"Martin",
 	"firstName":"Jean-denis"
-	"x-access-token":"b04edfef-7385-4d5d-b5ca-23d195c87200"
+	"serverToken":"b04edfef-7385-4d5d-b5ca-23d195c87200"
 }
 ```
 
 
 ### AccessToken security
-**_TODO_**
+This feature provided a limited access token. To managed this token developpers could use three annotations :
+* `AccessTokenPublish` : use on method, it generate a random unique token and send it in response header `x-access-token`.
+* `AccessTokenMandatory` : use on method, it ensure the client send a valid `x-access-token` in request header. If not the server send a `HTTP 403 FORBIDDEN` `Invalid access token` error.
+* `AccessTokenConsume` : same as AccessTokenMandatory, but consume `x-access-token` at call.
+
 
 
 ### Rate-Limit security
