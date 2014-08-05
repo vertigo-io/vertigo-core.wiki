@@ -6,7 +6,21 @@ Its main purpose is to publish simple and homogeneous APIs over more complex lib
 
 
 #Modules
-__Vertigo__ is splitted into modules.
+__Vertigo__ is splitted into modules.  
+
+<table><tbody>
+<tr><td><a href="#vertigo-core">vertigo-core</a></td>
+<td><a href="#vertigo-commons">vertigo-commons</a></td>
+<td><a href="#vertigo-dynamo">vertigo-dynamo</a></td>
+<td><a href="#vertigo-persona ">vertigo-persona </a></td></tr><tr>
+<td><a href="#vertigo-quarto ">vertigo-quarto </a></td>
+<td><a href="#vertigo-vega">vertigo-vega</a></td></td>
+<td><a href="#vertigo-studio">vertigo-studio</a></td>
+<td><a href="#vertigo-ccc">vertigo-ccc</a></td></td></tr><tr>
+<td><a href="#vertigo-bundle">vertigo-bundle</a></td>
+<td><a href="#vertigo-parent">vertigo-parent</a></td></td>
+<td><a href="#Licence">Licence</a></td><td></td>
+</tr></tbody></table>
 
 ## vertigo-core
 Build and configure your own modules with 
@@ -64,6 +78,11 @@ Push your apps to others.
 * __[[rest|Vertigo-vega---rest]]__ : Add a rest access to your application. Mainly oriented for production-ready Single-Page-Application. And production's security ready.
 
 
+##vertigo-studio
+Model Driven  Architecture
+
+Tools to generate sources, sql, multilingual properties...
+
 ##vertigo-ccc
 Command & Control Center
 
@@ -72,11 +91,6 @@ Have a total control of your cluster by a json api
  * Config : list and stats about your modules 
  * System : check health of your system   
   
-
-##vertigo-studio
-Model Driven  Architecture
-
-Tools to generate sources, sql, multilingual properties...
 
 ##vertigo-bundle
 A bundle of all these modules
