@@ -10,7 +10,7 @@ Notre but en construisant **vertigo** est de proposer un socle applicatif
 
 A ces fins nous tenons à respecter une ligne de conduite   
 
-# Design Principles
+# Principles de conception
 ![design principles](https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/designPrinciples.png)
 
 ----------
@@ -40,13 +40,14 @@ Capacité du système à distribuer les traitements afin
 
 ##Fast
 <img src="https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/fast-icon.png" align="left" width="45">
+<br>
 
 - **0.1 seconds** gives the feeling of **instantaneous** response
 - 1 second keeps the user's flow of thought seamless.
 - 10 seconds is about the limit for keeping the user's attention focused on the dialogue. 
 
 Voici selon Jacob Nielsen, référence dans le domaine de l'ergonomie des systèmes informatiques, les 3 délais importants.
-Notre objectif est de construire des applications qui répondent instantanément. 
+Notre objectif est de construire des applications qui répondent **instantanément**. 
 
 ![design principles](https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/fast.png)
 
