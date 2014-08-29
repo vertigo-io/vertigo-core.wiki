@@ -42,6 +42,7 @@ Capacité du système à distribuer les traitements afin
 Voici selon Jacob Nielsen, référence dans le domaine de l'ergonomie des systèmes informatiques, les 3 délais importants.
 Notre objectif est de construire des applications qui répondent instantanément. 
 
+![design principles](https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/fast.png)
 
 ##Fluid
 Parce qu'un application n'est perçue qu'au travers de son interface utilisateur; celle ci doit être fluide et ergonomique.
