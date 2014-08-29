@@ -24,7 +24,7 @@ John Maeda, prof de design au MIT a rédigé un petit livre intitulé *[The laws
 La modularité est un élément clé des systèmes informatiques, elle est à la base de UNIX ; comme le dit Erich Raymond dans on ouvrage *Basics of the Unix Philosophy*
 
 *Rule of Modularity: Write simple parts connected by clean interfaces.*
-
+![design principles](https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/modularity.png)
 
 ##Elastic
 capacité du système à distribuer les traitements afin 
@@ -37,7 +37,7 @@ capacité du système à distribuer les traitements afin
 - 1 second keeps the user's flow of thought seamless.
 - 10 seconds is about the limit for keeping the user's attention focused on the dialogue. 
 
-Voici selon Jacob Nielsen, référence dans le domaine de l'ergonomie des systèmes informatiques, les 3 délais.
+Voici selon Jacob Nielsen, référence dans le domaine de l'ergonomie des systèmes informatiques, les 3 délais importants.
 Notre objectif est de construire des applications qui répondent instantanément. 
 
 
