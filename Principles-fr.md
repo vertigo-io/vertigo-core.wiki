@@ -36,10 +36,11 @@ Capacité du système à distribuer les traitements afin
 - d'absorber des charges importantes 
 - de confiner certaines taches sur des serveurs dédiés
 
-<img src="https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/elastic.png" align="left" width="400">
+<img src="https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/elastic.png" width="400">
 
 ##Fast
 <img src="https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/fast-icon.png" align="left" width="45">
+
 - **0.1 seconds** gives the feeling of **instantaneous** response
 - 1 second keeps the user's flow of thought seamless.
 - 10 seconds is about the limit for keeping the user's attention focused on the dialogue. 
