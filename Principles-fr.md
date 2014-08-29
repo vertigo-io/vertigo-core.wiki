@@ -28,7 +28,8 @@ La modularité est un élément clé des systèmes informatiques, elle est à la
 
 ##Elastic
 ![design principles](https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/elastic.png)
-capacité du système à distribuer les traitements afin 
+
+Capacité du système à distribuer les traitements afin 
 
 - d'absorber des charges importantes 
 - de confiner certaines taches sur des serveurs dédiés
