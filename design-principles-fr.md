@@ -10,7 +10,7 @@ Notre but en construisant **vertigo** est de proposer un socle applicatif
 
 A ces fins nous tenons à respecter une ligne de conduite   
 
-# Principles de conception
+# Principes de conception
 ![design principles](https://raw.githubusercontent.com/wiki/KleeGroup/vertigo/designPrinciples.png)
 
 ----------
