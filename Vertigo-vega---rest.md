@@ -8,6 +8,7 @@
  * [ServerSide State](#serverside-state)
  * [AccessToken security](#accesstoken-security)
  * [Rate-Limit security](#rate-limit-security)
+ * [DtListDelta support](#dtlistdelta-support)
 * [Annotations reference](#annotations-reference)
  * [Classes annotations](#classes-annotations)
  * [Methods annotations](#methods-annotations)
@@ -175,6 +176,41 @@ Server send informations in response headers:
 * `X-Rate-Limit-Reset` : the remaining seconds before the rate limit resets
 
 If limit exedeed the server response a `HTTP 429 TOO_MANY_REQUEST` error.  
+
+### DtListDelta support
+DtListDelta is a specific object supported by _Vertigo-Vega/rest_ for it's WebService.
+It's use for binding list's modifications : created, updated and deleted objects send from IHM.
+The request Json must respect this format: 
+```Json
+{
+	"collCreates": { 
+		"clientId1" : { ... object1 ... },
+		"clientId2" : { ... object2 ... },
+		"clientId2" : { ... object2 ... }
+	},
+	"collUpdates": { 
+		"clientId4" : { ... object4 ... },
+		"clientId5" : { ... object5 ... }
+	},
+	"collDeletes": { 
+		"clientId6" : { ... object6 ... },
+		"clientId7" : { ... object7 ... }
+	}
+}
+```
+
+
+Example : 
+```Java
+@POST("/contacts/delta")
+@ExcludedFields({ "birthday", "email", "passport" }) // All secret fields are excluded
+public String updateContacts( final DtListDelta<Contacts> contactsDelta) {
+                //objects were checked, just like single updates.
+		updateContacts(contactsDelta.getCreates(),contactsDelta.getUpdates(),contactsDelta.getDeletes()); 
+		return "OK : contacts updated";
+}
+```
+
 
 ***
 
