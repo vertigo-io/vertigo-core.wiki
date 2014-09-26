@@ -9,6 +9,7 @@
  * [AccessToken security](#accesstoken-security)
  * [Rate-Limit security](#rate-limit-security)
  * [DtListDelta support](#dtlistdelta-support)
+ * [HTTP code](#http-code)
 * [Annotations reference](#annotations-reference)
  * [Classes annotations](#classes-annotations)
  * [Methods annotations](#methods-annotations)
@@ -211,6 +212,19 @@ public String updateContacts( final DtListDelta<Contacts> contactsDelta) {
 }
 ```
 
+
+### HTTP Code
+Vertigo use to return some HTTP Code automaticly:
+* `200 Success` : When things are ok
+* `201 Created` : By convention when things are ok and method name starts with 'create'
+* `204 No Content` : When things are ok but there is no returning data
+* `401 Unauthorized` : No valid session
+* `403 Forbidden` : Not enought rights
+* `404 Not found` : No service found
+* `400 Bad request` : Default returning code
+* `422 Unprocessable entity` : Validations or business error
+* `429 Too many request` : Anti spam security (must wait for next time window)
+* `500 Internal server error` : As it says any server error, should return a message in body
 
 ***
 
