@@ -253,6 +253,7 @@ Vertigo use to return some HTTP Code automaticly:
 * `PathParam` : map a parameter from url
 * `QueryParam` : map a parameter from query. Can be url params : `url?id=12&name=martin` or http form params.
 * `InnerBodyParam` : map a parameter from a body json field. The body must be a json object.
+* `HeaderParam` : map a parameter from a header field.
 * `Validate` : defined a list of specific `DtObjectValidator`, wich must be passed on modified field before the service call. Errors are added into UiMessageStack and send in a 422 (SC_UNPROCESSABLE_ENTITY) Response.
 * `ExcludedFields` : Defined a list of fields to excluded from input request. Its use for security purpose.
 * `IncludedFields` : Defined a list of fields to accept from input request (other are rejected). Its use for security purpose.
