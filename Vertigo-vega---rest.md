@@ -37,7 +37,10 @@ You simply declare WebService by annotation on a simple Facade class of buisines
 ```
 4\. Add RestManager and it's dependencies to your managers.xml  
 5\. Start your application  
-6\. **It's done**. Just call your webservice :  http//:localhost:8088/anonymousTest  
+6\. **It's done**. Just call your webservice :  [http//:localhost:8088/anonymousTest] (http//:localhost:8088/anonymousTest)
+
+A embedded service `SwaggerRestServices` give you a usefull view of all your services.
+Just call  [http//:localhost:8088/swaggerUi] (http//:localhost:8088/swaggerUi)
 
 ***
 
