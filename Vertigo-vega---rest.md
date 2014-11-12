@@ -47,6 +47,9 @@ Just call  [http//:localhost:8088/swaggerUi] (http//:localhost:8088/swaggerUi)
 
 ## Usage reference
 
+### Code example :
+You could find a lot of usage examples in test code : [TesterRestServices.java](https://github.com/KleeGroup/vertigo/blob/master/vertigo-vega-impl/src/test/java/io/vertigo/vega/rest/TesterRestServices.java)
+
 ### Route path syntax
 When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.  
 Example:
