@@ -47,7 +47,7 @@ Just call  [http//:localhost:8088/swaggerUi] (http//:localhost:8088/swaggerUi)
 
 ## Usage reference
 
-### Code example :
+### Code examples :
 You could find a lot of usage examples in test code : [TesterRestServices.java](https://github.com/KleeGroup/vertigo/blob/master/vertigo-vega-impl/src/test/java/io/vertigo/vega/rest/TesterRestServices.java)
 
 ### Route path syntax
