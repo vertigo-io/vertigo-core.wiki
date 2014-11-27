@@ -9,6 +9,7 @@
  * [AccessToken security](#accesstoken-security)
  * [Rate-Limit security](#rate-limit-security)
  * [DtListDelta support](#dtlistdelta-support)
+ * [AutoSortAndPagination support](#autosortandpagination-support)
  * [HTTP code](#http-code)
 * [Annotations reference](#annotations-reference)
  * [Classes annotations](#classes-annotations)
@@ -141,7 +142,7 @@ Response:
 	"conId":"1",
 	"honorificCode":"MR_",
 	"name":"Martin",
-	"firstName":"Jean"
+	"firstName":"Jean",
 	"serverToken":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
 }
 ```
@@ -150,7 +151,7 @@ Response:
 Request: `PUT http://localhost:8088/contact/1`
 ```Json
 {
-	"firstName":"Jean-denis"
+	"firstName":"Jean-denis",
 	"serverToken":"cb44ab11-4eac-41e9-a3d1-c0fc20ea55e1"
 }
 ```
@@ -160,7 +161,7 @@ Response:
 	"conId":"1",
 	"honorificCode":"MR_",
 	"name":"Martin",
-	"firstName":"Jean-denis"
+	"firstName":"Jean-denis",
 	"serverToken":"b04edfef-7385-4d5d-b5ca-23d195c87200"
 }
 ```
@@ -215,6 +216,46 @@ public String updateContacts( final DtListDelta<Contacts> contactsDelta) {
                 //objects were checked, just like single updates.
 		updateContacts(contactsDelta.getCreates(),contactsDelta.getUpdates(),contactsDelta.getDeletes()); 
 		return "OK : contacts updated";
+}
+```
+
+### AutoSortAndPagination support
+AutoSortAndPagination annotation is the simpliest way to publish a service with sorting and paging.  
+You just publish a service which return a DtList and add this annotation.  
+
+Example :
+```Java
+@AutoSortAndPagination
+@GET("/contacts")
+public DtList<Contacts> searchContacts( final ContactCriteria contactCriteria) {
+    //call specific search service, and return all datas (think to add a cpu/memory/user friendly limit like 250)
+		return contactService.search(contactCriteria); 
+}
+```
+
+**Vega** will keep a copy of the full list and return :
+* _header_ : `x-total-count` : the total count of this list
+* _header_ : `listServerToken` : the serverSide list's id token, should be resend by client when paging or sorting the list
+* _body_ : the sublist in Json format
+
+When client sort or change page, it should send :
+* _query_ : `top` : max elements to return
+* _query_ : `skip` : offset of first element to return
+* _query_ : `sortFieldName` : field name in camelCase to sort by
+* _query_ : `sortDesc` : true/false for sort order
+* _query_ : `listServerToken` : refering to a serverSide list
+* any payloads do you need, just like other services
+
+Note that you can do the same thing within your own service.   
+To keep this API, you should just declared a ```Java @QueryParam(".") UiListState uiListState``` for your service.   
+UiListState is a representation of sublist state, with `top`, `skip`, `sortFieldName`, `sortDesc` and `listServerToken` fields.   
+
+Example :
+```Java
+@GET("/contacts")
+public DtList<Contacts> searchContacts( final ContactCriteria contactCriteria, @QueryParam("") UiListState uiListState) {
+    //think to add a total-count metadata to the returned list.
+		return contactService.search(contactCriteria, uiListState.getTop(), uiListState.getSkip(), uiListState.getSortFieldName(), uiListState.getSortDesc()); 
 }
 ```
 
