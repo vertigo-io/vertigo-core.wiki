@@ -247,7 +247,7 @@ When client sort or change page, it should send :
 * any payloads do you need, just like other services
 
 Note that you can do the same thing within your own service.   
-To keep this API, you should just declared a ```Java @QueryParam(".") UiListState uiListState``` for your service.   
+To keep this API, you should just declared a ``` @QueryParam(".") UiListState uiListState``` for your service.   
 UiListState is a representation of sublist state, with `top`, `skip`, `sortFieldName`, `sortDesc` and `listServerToken` fields.   
 
 Example :
