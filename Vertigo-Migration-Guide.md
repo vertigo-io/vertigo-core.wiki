@@ -26,4 +26,4 @@
 </component>
 ```
 
-* managers.xml : params in web.xml must be prefixed by ``boot.```. Exemple : ```db.source``` -> ```boot.db.source```
+* managers.xml : params in web.xml must be prefixed by ``boot.`` <br/>Exemple : ``db.source`` -> ``boot.db.source``
