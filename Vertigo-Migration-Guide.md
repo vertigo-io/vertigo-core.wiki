@@ -27,3 +27,5 @@
 ```
 
 * managers.xml : params in web.xml must be prefixed by ``boot.`` <br/>Exemple : ``db.source`` -> ``boot.db.source``
+
+* persistence.xml : To fix hibernate sequence your must remove the parameter ``hibernate.id.new_generator_mappings``
