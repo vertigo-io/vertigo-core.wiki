@@ -29,3 +29,24 @@
 * managers.xml : params in web.xml must be prefixed by ``boot.`` <br/>Exemple : ``db.source`` -> ``boot.db.source``
 
 * persistence.xml : To fix hibernate sequence your must remove the parameter ``hibernate.id.new_generator_mappings``
+
+# from 0.6.x to 0.7.0
+* struts.xml :in order to use vertigo ftl tags, add 
+```XML 
+<constant name="struts.freemarker.manager.classname" value="io.vertigo.struts2.impl.views.freemarker.VFreemarkerManager" />
+```
+* web.xml : If you override some ftl tags, you should set a context param to your template's path.
+Exemple :
+```XML
+<context-param>
+	<param-name>TemplatePath</param-name>
+	<param-value>webapp://WEB-INF/classes/</param-value>
+</context-param>
+```
+* managers.xml : Syntaxe change, rename <modules> to <config>
+* global : Renamed package io.vertigo.core.util to io.vertigo.util
+* global : Renamed package io.vertigo.core.lang to io.vertigo.lang
+* global : Moved VUserException to io.vertigo.lang.VUserException
+* SearchManager : Moved public api from SearchServicePlugin to SearchManager
+
+
