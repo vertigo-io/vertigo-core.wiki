@@ -1,5 +1,6 @@
 # from 0.7.2 to 0.7.3
-* NameSpace2Java : build-mda.properties file must be in classPath. (Ex: file:build-mda.properties -> /META-INF/build-mda.properties)
+* NameSpace2Java : `build-mda.properties` file must be in classPath. (Ex: file:build-mda.properties -> /META-INF/build-mda.properties)
+* NameSpace2Java : Some generation params move from .properties to managers.xml. `projectPackageName`, `targetGenDir`, `encoding`.
 * managers-mda.xml : MdaManager refactored, exemple : 
 ```XML
 <component api="MdaManager" class="io.vertigo.studio.impl.mda.MdaManagerImpl">
@@ -29,6 +30,13 @@
 * managers.xml : params in web.xml must be prefixed by ``boot.`` <br/>Exemple : ``db.source`` -> ``boot.db.source``
 
 * persistence.xml : To fix hibernate sequence your must remove the parameter ``hibernate.id.new_generator_mappings``
+
+* FileInfo ksp : remove `storeName` attribute in fileInfo definition : 
+```Javascript
+create FileInfo FI_FILE_INFO_STD {
+ 	root : "DT_KX_FILE_INFO"
+}
+```
 
 # from 0.7.0 to 0.7.1
 * managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
@@ -74,5 +82,3 @@
 * global : Renamed package `io.vertigo.core.lang` to `io.vertigo.lang`
 * global : Moved `VUserException` to `io.vertigo.lang.VUserException`
 * SearchManager : Moved public api from `SearchServicePlugin` to `SearchManager`
-
-
