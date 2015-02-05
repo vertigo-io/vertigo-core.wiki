@@ -30,6 +30,33 @@
 
 * persistence.xml : To fix hibernate sequence your must remove the parameter ``hibernate.id.new_generator_mappings``
 
+# from 0.7.0 to 0.7.1
+* managers.xml : Split DomainGeneratorPlugin into more specific plugin. Exemple:
+```XML
+<plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
+	<param name="generateDtResources" value="true" />
+	<param name="generateJpaAnnotations" value="true" />
+	<param name="generateDtDefinitions" value="true" />
+	<param name="generateDtObject" value="true" />
+</plugin>	
+<plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
+	<param name="baseCible" value="PostgreSql" />
+	<param name="generateDrop" value="true" />
+</plugin>	
+<plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
+	<param name="generateDtResourcesJS" value="true" />
+	<param name="generateJsDtDefinitions" value="true" />
+</plugin>
+```
+* services.xml : Changed aspect declaration, more simple. Must be declared before Services. Exemple:
+```XML 
+<module name="aspects" inheritance="java.lang.Object" >
+	<aspect class="io.vertigo.dynamo.impl.transaction.KTransactionAspect"/>
+	<aspect class="io.vertifo.demo.util.ComponentLoggerAspect"/>
+</module>
+```
+
+
 # from 0.6.x to 0.7.0
 * struts.xml :in order to use vertigo ftl tags, add 
 ```XML 
