@@ -37,6 +37,7 @@ create FileInfo FI_FILE_INFO_STD {
  	root : "DT_KX_FILE_INFO"
 }
 ```
+* managers.xml : Moved all DataStorePlugin from `io.vertigo.dynamo.plugins.persistence` to `io.vertigo.dynamo.plugins.persistence.datastore`
 
 # from 0.7.0 to 0.7.1
 * managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
