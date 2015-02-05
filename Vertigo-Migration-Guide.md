@@ -31,7 +31,7 @@
 * persistence.xml : To fix hibernate sequence your must remove the parameter ``hibernate.id.new_generator_mappings``
 
 # from 0.7.0 to 0.7.1
-* managers.xml : Split DomainGeneratorPlugin into more specific plugin. Exemple:
+* managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
 ```XML
 <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
 	<param name="generateDtResources" value="true" />
@@ -48,7 +48,7 @@
 	<param name="generateJsDtDefinitions" value="true" />
 </plugin>
 ```
-* services.xml : Changed aspect declaration, more simple. Must be declared before Services. Exemple:
+* services.xml : Changed aspect declaration, more simple. Must be declared before Services. <br/>Exemple:
 ```XML 
 <module name="aspects" inheritance="java.lang.Object" >
 	<aspect class="io.vertigo.dynamo.impl.transaction.KTransactionAspect"/>
@@ -58,22 +58,21 @@
 
 
 # from 0.6.x to 0.7.0
-* struts.xml :in order to use vertigo ftl tags, add 
+* struts.xml : in order to use vertigo ftl tags, add 
 ```XML 
 <constant name="struts.freemarker.manager.classname" value="io.vertigo.struts2.impl.views.freemarker.VFreemarkerManager" />
 ```
-* web.xml : If you override some ftl tags, you should set a context param to your template's path.
-Exemple :
+* web.xml : If you override some ftl tags, you should set a context param to your template's path. <br/>Exemple :
 ```XML
 <context-param>
 	<param-name>TemplatePath</param-name>
 	<param-value>webapp://WEB-INF/classes/</param-value>
 </context-param>
 ```
-* managers.xml : Syntaxe change, rename <modules> to <config>
-* global : Renamed package io.vertigo.core.util to io.vertigo.util
-* global : Renamed package io.vertigo.core.lang to io.vertigo.lang
-* global : Moved VUserException to io.vertigo.lang.VUserException
-* SearchManager : Moved public api from SearchServicePlugin to SearchManager
+* managers.xml : Syntaxe change, rename `<modules>` to `<config>`
+* global : Renamed package `io.vertigo.core.util` to `io.vertigo.util`
+* global : Renamed package `io.vertigo.core.lang` to `io.vertigo.lang`
+* global : Moved `VUserException` to `io.vertigo.lang.VUserException`
+* SearchManager : Moved public api from `SearchServicePlugin` to `SearchManager`
 
 
