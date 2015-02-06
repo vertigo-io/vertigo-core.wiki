@@ -27,9 +27,9 @@
 </component>
 ```
 
-* managers.xml : params in web.xml must be prefixed by ``boot.`` <br/>Exemple : ``db.source`` -> ``boot.db.source``
+* managers.xml : params in web.xml must be prefixed by `boot.` <br/>Exemple : `db.source` -> `boot.db.source`
 
-* persistence.xml : To fix hibernate sequence your must remove the parameter ``hibernate.id.new_generator_mappings``
+* persistence.xml : To fix hibernate sequence your must remove the parameter `hibernate.id.new_generator_mappings`
 
 * FileInfo ksp : remove `storeName` attribute in fileInfo definition : 
 ```Javascript
@@ -39,9 +39,8 @@ create FileInfo FI_FILE_INFO_STD {
 ```
 * managers.xml : Moved all DataStorePlugin from `io.vertigo.dynamo.plugins.persistence` to `io.vertigo.dynamo.plugins.persistence.datastore`
 * managers.xml : Renamed `io.vertigo.commons.plugins.cache.map.MapCachePlugin` to `io.vertigo.commons.plugins.cache.memory.MemoryCachePlugin`
-
-# from 0.7.0 to 0.7.1
-* managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
+* app-services.xml : `<module>` renamed to `<config>`
+* app-services.xml : Moved DaoBroker, this could change your inheritance attribute.<br/>Exemple:
 ```XML
 <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
 	<param name="generateDtResources" value="true" />
@@ -57,6 +56,12 @@ create FileInfo FI_FILE_INFO_STD {
 	<param name="generateDtResourcesJS" value="true" />
 	<param name="generateJsDtDefinitions" value="true" />
 </plugin>
+```
+
+# from 0.7.0 to 0.7.1
+* managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
+```XML
+<module name="dao" api="false" inheritance="io.vertigo.dynamo.impl.persistence.util.DAOBroker">	
 ```
 * services.xml : Changed aspect declaration, more simple. Must be declared before Services. <br/>Exemple:
 ```XML 
