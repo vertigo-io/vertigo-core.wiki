@@ -83,3 +83,18 @@ create FileInfo FI_FILE_INFO_STD {
 * global : Renamed package `io.vertigo.core.lang` to `io.vertigo.lang`
 * global : Moved `VUserException` to `io.vertigo.lang.VUserException`
 * SearchManager : Moved public api from `SearchServicePlugin` to `SearchManager`
+* ExportManager: Replace `exportManager.createExportListParameters` by `exportBuilder` fluent usage.
+<br/>Exemple :
+```Java
+final DtList<D> dtList = resultsRef.readDtList();
+final Export export = new ExportBuilder(ExportFormat.CSV, "ExportDossier")
+		.beginSheet(dtList, "dossiers")
+		.withField(DossierFields.CODE)
+		.withField(DossierFields.TITLE)
+		.withField(DossierFields.MANAGER)
+		.withField(DossierFields.STATE)
+		.withField(DossierFields.CREATION_DATE)
+		.endSheet()
+		.build();
+return exportManager.createExportFile(export);
+```
