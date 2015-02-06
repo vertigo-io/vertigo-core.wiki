@@ -38,6 +38,7 @@ create FileInfo FI_FILE_INFO_STD {
 }
 ```
 * managers.xml : Moved all DataStorePlugin from `io.vertigo.dynamo.plugins.persistence` to `io.vertigo.dynamo.plugins.persistence.datastore`
+* managers.xml : Renamed `io.vertigo.commons.plugins.cache.map.MapCachePlugin` to `io.vertigo.commons.plugins.cache.memory.MemoryCachePlugin`
 
 # from 0.7.0 to 0.7.1
 * managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
