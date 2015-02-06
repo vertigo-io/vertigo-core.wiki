@@ -42,6 +42,12 @@ create FileInfo FI_FILE_INFO_STD {
 * app-services.xml : `<module>` renamed to `<config>`
 * app-services.xml : Moved DaoBroker, this could change your inheritance attribute.<br/>Exemple:
 ```XML
+<module name="dao" api="false" inheritance="io.vertigo.dynamo.impl.persistence.util.DAOBroker">	
+```
+
+# from 0.7.0 to 0.7.1
+* managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
+```XML
 <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
 	<param name="generateDtResources" value="true" />
 	<param name="generateJpaAnnotations" value="true" />
@@ -56,12 +62,6 @@ create FileInfo FI_FILE_INFO_STD {
 	<param name="generateDtResourcesJS" value="true" />
 	<param name="generateJsDtDefinitions" value="true" />
 </plugin>
-```
-
-# from 0.7.0 to 0.7.1
-* managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
-```XML
-<module name="dao" api="false" inheritance="io.vertigo.dynamo.impl.persistence.util.DAOBroker">	
 ```
 * services.xml : Changed aspect declaration, more simple. Must be declared before Services. <br/>Exemple:
 ```XML 
