@@ -1,3 +1,11 @@
+# from 0.7.3 to 0.7.4
+* Significative updated dependencies (if you use them) : struts2 2.3.20, elasticsearch 1.4.4, lucene 4.10.3
+* Check early removed deprecated : PersistenceManager.getBrokerConfiguration, PersistenceManager.getMasterDataConfiguration, UiMessageStack.hasErrorOnField, UiRequestUtil.getHttpServletRequest, UiRequestUtil.getHttpSession
+* managers.xml : Rename vertigoimpl.commons to vertigo.commons.impl
+* managers.xml : When using ElasticSearch as SearchPlugin you could use your embedded config file (yml)
+* model (om/ksp) : This version added Stereotype support on DtObject, you could define stereotype in oom or ksp. Will be use more significantly in future releases.
+* Struts2 : Multiple Radio buttons don't include $lt;br&gt; anymore, so then could be horizontal or vertical. You could use CSS instead.
+
 # from 0.7.2 to 0.7.3
 * NameSpace2Java : `build-mda.properties` file must be in classPath. (Ex: file:build-mda.properties -> /META-INF/build-mda.properties)
 * NameSpace2Java : Some generation params move from .properties to managers.xml. `projectPackageName`, `targetGenDir`, `encoding`.
