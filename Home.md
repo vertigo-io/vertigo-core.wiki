@@ -76,7 +76,7 @@ Publishing managment.
 Push your apps to others.
 
 * __[[rest|Vertigo-vega---rest]]__ : Add a rest access to your application. Mainly oriented for production-ready Single-Page-Application. And production's security ready.
-* [routes](/routes)
+* [routes](routes)
 
 ##vertigo-studio
 Model Driven  Architecture
