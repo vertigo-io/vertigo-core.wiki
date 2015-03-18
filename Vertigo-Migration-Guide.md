@@ -1,10 +1,51 @@
 # from 0.7.3 to 0.7.4
 * Significative updated dependencies (if you use them) : struts2 2.3.20, elasticsearch 1.4.4, lucene 4.10.3
 * Check early removed deprecated : PersistenceManager.getBrokerConfiguration, PersistenceManager.getMasterDataConfiguration, UiMessageStack.hasErrorOnField, UiRequestUtil.getHttpServletRequest, UiRequestUtil.getHttpSession
+* managers.xml : (Vega only) Add restHandlerPlugins. Vega module looks like :
+```XML
+<module name="vertigo-vega" api="false" inheritance="java.lang.Object">
+	<component api="RestManager" class="io.vertigo.vega.impl.rest.RestManagerImpl">
+		<plugin class="io.vertigo.vega.plugins.rest.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.routesregister.sparkjava.SparkJavaRoutesRegisterPlugin" />
+		<!-- Handlers -->
+		<plugin class="io.vertigo.vega.plugins.rest.handler.ExceptionRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.CorsAllowerRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.SessionInvalidateRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.SessionRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.RateLimitingRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.SecurityRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.AccessTokenRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.JsonConverterRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.PaginatorAndSortRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.ValidatorRestHandlerPlugin" />
+		<plugin class="io.vertigo.vega.plugins.rest.handler.RestfulServiceRestHandlerPlugin" />
+	</component>
+	<component api="JsonEngine" class="io.vertigo.vega.rest.engine.GoogleJsonEngine"/>
+	<component api="TokenManager" class="io.vertigo.vega.impl.token.TokenManagerImpl">
+		<param name="dataStoreName" value="lollipop-tokens" />
+	</component>
+</module>
+```
 * managers.xml : Rename vertigoimpl.commons to vertigo.commons.impl
+* managers.xml : Add SecurityResourceLoaderPlugin to KSecurityManager :
+```XML
+<plugin class="io.vertigo.persona.plugins.security.loaders.SecurityResourceLoaderPlugin" />
+```
 * managers.xml : When using ElasticSearch as SearchPlugin you could use your embedded config file (yml)
 * model (om/ksp) : This version added Stereotype support on DtObject, you could define stereotype in oom or ksp. Will be use more significantly in future releases.
 * Struts2 : Multiple Radio buttons don't include $lt;br&gt; anymore, so then could be horizontal or vertical. You could use CSS instead.
+* web.xml : (Vega only) Rename SparkApplication to VegaSparkApplication. Filter looks like : 
+```XML
+<filter>
+    <filter-name>SparkFilter</filter-name>
+    <filter-class>spark.servlet.SparkFilter</filter-class>
+    <init-param>
+        <param-name>applicationClass</param-name>
+        <param-value>io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication</param-value>
+    </init-param>
+</filter>
+```
+
 
 # from 0.7.2 to 0.7.3
 * NameSpace2Java : `build-mda.properties` file must be in classPath. (Ex: file:build-mda.properties -> /META-INF/build-mda.properties)
