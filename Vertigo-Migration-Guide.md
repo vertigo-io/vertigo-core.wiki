@@ -1,3 +1,10 @@
+# from 0.7.4 to 0.7.5
+* Rename KTransaction to VTransaction
+* Rename KSecurityManager to VSecurityManager
+* Rename KFile to VFile
+* Rename KxFileInfo to VxFileInfo
+* Service SearchManager.loadList take a new parameter for sorting and/or paging (it's nullable)
+
 # from 0.7.3 to 0.7.4
 * Significative updated dependencies (if you use them) : struts2 2.3.20, elasticsearch 1.4.4, lucene 4.10.3
 * Check early removed deprecated : PersistenceManager.getBrokerConfiguration, PersistenceManager.getMasterDataConfiguration, UiMessageStack.hasErrorOnField, UiRequestUtil.getHttpServletRequest, UiRequestUtil.getHttpSession
