@@ -52,8 +52,20 @@ Notes complémentaires
 * Renommage des DtListURIForAssociation en DtListURIForNNAssociation
 * Suppression de la méthode save dans io.vertigo.dynamo.impl.persistence.datastore.BrokerImpl (à remplacer par un appel à create ou à update selon le cas).
 * XMLModulesBuilder remplacé par XMLAppConfigBuilder : 
+Exemple :
 ```
-new XMLAppConfigBuilder().withSilence(true).withModules(getClass(), prop, managersXml).build();
+protected AppConfig buildAppConfig() {
+        final Properties prop = new Properties();
+        prop.putAll(properties);
+        final String[] managersXml;
+        if (prop.containsKey("boot.applicationConfiguration")) {
+            managersXml = prop.getProperty("boot.applicationConfiguration").split(";");
+            prop.remove("boot.applicationConfiguration");
+        } else {
+            managersXml = getManagersXmlFileName();
+        }
+        return new XMLAppConfigBuilder().withSilence(true).withModules(getClass(), prop, managersXml).build();
+    }
 ```
 
 # from 0.7.3 to 0.7.4
