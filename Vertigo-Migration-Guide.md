@@ -5,6 +5,45 @@
 * Rename KxFileInfo to VxFileInfo
 * Service SearchManager.loadList take a new parameter for sorting and/or paging (it's nullable)
 
+Notes complémentaires
+* Ajout du paramètre targetSubDir dans les différents *GeneratorPlugin :
+```XML
+	    <component api="MdaManager" class="io.vertigo.studio.impl.mda.MdaManagerImpl">
+	        <param name ="targetGenDir" value="src/main/javagen/"/>
+            <param name ="encoding" value="UTF-8"/>
+            <param name ="projectPackageName" value="fr.dgac.stitch"/>
+	    
+	        <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
+	        	<param name="targetSubDir" value="."/>
+	            <param name="generateDtResources" value="false" /><!-- FALSE -->
+	            <param name="generateDtDefinitions" value="true" />
+	            <param name="generateDtObject" value="true" />
+	            <param name="generateJpaAnnotations" value="false" /><!-- FALSE -->
+	        </plugin>
+	         
+	        <plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
+	        	<param name="targetSubDir" value="sqlgen"/>
+	            <param name="baseCible" value="PostgreSql" />
+	            <param name="generateDrop" value="false" />
+	        </plugin>
+	        <plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
+	        	<param name="targetSubDir" value="."/>
+	            <param name="generateDtResourcesJS" value="true" />
+	            <param name="generateJsDtDefinitions" value="true" />
+	        </plugin>
+	        <plugin class="io.vertigo.studio.plugins.mda.task.TaskGeneratorPlugin">
+	        	<param name="targetSubDir" value="."/>
+	        </plugin>
+	        <!-- plugin class="io.vertigo.studio.plugins.mda.search.SearchGeneratorPlugin"/  -->
+	        <plugin class="io.vertigo.studio.plugins.mda.file.FileInfoGeneratorPlugin">
+	        	<param name="targetSubDir" value="."/>
+	        </plugin>
+	        <plugin class="io.vertigo.studio.plugins.mda.security.SecurityGeneratorPlugin">	        
+	        	<param name="targetSubDir" value="."/>
+	        </plugin>
+	    </component> 
+```
+
 # from 0.7.3 to 0.7.4
 * Significative updated dependencies (if you use them) : struts2 2.3.20, elasticsearch 1.4.4, lucene 4.10.3
 * Check early removed deprecated : PersistenceManager.getBrokerConfiguration, PersistenceManager.getMasterDataConfiguration, UiMessageStack.hasErrorOnField, UiRequestUtil.getHttpServletRequest, UiRequestUtil.getHttpSession
