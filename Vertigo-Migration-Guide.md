@@ -67,6 +67,7 @@ protected AppConfig buildAppConfig() {
         return new XMLAppConfigBuilder().withSilence(true).withModules(getClass(), prop, managersXml).build();
     }
 ```
+* Modifications sur ElasticSearchHandler : entre autre, la recherche prend désormais un DtListState pour prendre en compte la pagination et le tri dans la requête envoyée à ES.
 
 # from 0.7.3 to 0.7.4
 * Significative updated dependencies (if you use them) : struts2 2.3.20, elasticsearch 1.4.4, lucene 4.10.3
