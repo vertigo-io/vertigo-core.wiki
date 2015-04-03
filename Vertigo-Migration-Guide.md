@@ -53,7 +53,7 @@ Notes complémentaires
 * Suppression de la méthode save dans io.vertigo.dynamo.impl.persistence.datastore.BrokerImpl (à remplacer par un appel à create ou à update selon le cas).
 * XMLModulesBuilder remplacé par XMLAppConfigBuilder : 
 Exemple :
-```
+```java
 protected AppConfig buildAppConfig() {
         final Properties prop = new Properties();
         prop.putAll(properties);
