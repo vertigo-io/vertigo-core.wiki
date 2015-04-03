@@ -43,6 +43,18 @@ Notes complémentaires
 	        </plugin>
 	    </component> 
 ```
+* io.vertigo.dynamo.impl.persistence.util.DAOBroker : suppresion du "getOption(P).get()", on fait directement un get(P).
+* Suppression du RouteHandler et du SessionHandler. En cas de surcharge du SessionHandler, il faut créer à la place un SessionRestHandlerPlugin à passer au RestManagerImpl
+* DefinitionSpace.containsValue renommé containsDefinition
+* AbstractFormatterImpl qui était extend lorsque l'on définit un formatter a disparu. Il faut désormais implémenter l'interface Formatter (s'inspirer de FormatterDate par exemple).
+* PersistenceManager : getBrokerConfiguration, getMasterDataConfiguration, ... renommage des "Configuration" en "Config".
+* StringUtil.constToCamelCase avec un booleén, remplacé par StringUtil.constToLowerCamelCase et StringUtil.constToUpperCamelCase
+* Renommage des DtListURIForAssociation en DtListURIForNNAssociation
+* Suppression de la méthode save dans io.vertigo.dynamo.impl.persistence.datastore.BrokerImpl (à remplacer par un appel à create ou à update selon le cas).
+* XMLModulesBuilder remplacé par XMLAppConfigBuilder : 
+'''JAVA
+new XMLAppConfigBuilder().withSilence(true).withModules(getClass(), prop, managersXml).build();
+'''
 
 # from 0.7.3 to 0.7.4
 * Significative updated dependencies (if you use them) : struts2 2.3.20, elasticsearch 1.4.4, lucene 4.10.3
