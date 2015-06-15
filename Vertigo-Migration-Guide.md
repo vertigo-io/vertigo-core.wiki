@@ -211,6 +211,8 @@ create FileInfo FI_FILE_INFO_STD {
 * global : Renamed package `io.vertigo.core.util` to `io.vertigo.util`
 * global : Renamed package `io.vertigo.core.lang` to `io.vertigo.lang`
 * global : Moved `VUserException` to `io.vertigo.lang.VUserException`
+* global : class `ComponentSpaceConfigBuilder`replaced by `AppConfigBuilder`
+* global : interface `UiSecurityTokenManager` renamed to `TokenManager`, and class `io.vertigo.vega.impl.security.UiSecurityTokenManagerImpl` replaced by `io.vertigo.vega.impl.token.TokenManagerImpl`
 * SearchManager : Moved public api from `SearchServicePlugin` to `SearchManager`
 * ExportManager: Replace `exportManager.createExportListParameters` by `exportBuilder` fluent usage.
 <br/>Exemple :
