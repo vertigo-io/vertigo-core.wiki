@@ -1,3 +1,6 @@
+# from 0.7.5 to 0.8.0
+* Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
+
 # from 0.7.4 to 0.7.5
 * Rename KTransaction to VTransaction
 * Rename KSecurityManager to VSecurityManager
@@ -43,7 +46,7 @@ Notes complémentaires
 	        </plugin>
 	    </component> 
 ```
-* io.vertigo.dynamo.impl.persistence.util.DAOBroker : suppresion du "getOption(P).get()", on fait directement un get(P).
+* io.vertigo.dynamo.impl.persistence.util.DAOBroker : suppression du "getOption(P).get()", on fait directement un get(P).
 * Suppression du RouteHandler et du SessionHandler. En cas de surcharge du SessionHandler, il faut créer à la place un SessionRestHandlerPlugin à passer au RestManagerImpl
 * DefinitionSpace.containsValue renommé containsDefinition
 * AbstractFormatterImpl qui était extend lorsque l'on définit un formatter a disparu. Il faut désormais implémenter l'interface Formatter (s'inspirer de FormatterDate par exemple).
