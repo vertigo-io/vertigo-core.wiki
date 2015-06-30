@@ -3,6 +3,7 @@
 * Renamed io.vertigo.dynamo.persistance.* to io.vertigo.dynamo.store.*
 * Renamed PersistenceManager to StoreManager.
 * Renamed Broker to DataStore.
+* Removed KVDataStoreManagerand and KVDataStorePlugin is now a StoreManager's plugin
 * Added EventManager it's mandatory with StoreManager.
 Should add this manager in managers.xml :
 ```XML
