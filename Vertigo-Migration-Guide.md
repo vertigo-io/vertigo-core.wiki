@@ -1,5 +1,12 @@
 # from 0.7.5 to 0.8.0
 * Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
+* Added EventManager it's mandatory with PersistenceManager.
+Should add this manager in managers.xml :
+```XML
+<component api="EventManager" class="io.vertigo.commons.impl.event.EventManagerImpl" />
+```
+* Moved SecurityResourceLoaderPlugin from VSecurityManager to EnvironmentManager in managers.xml
+		
 
 # from 0.7.4 to 0.7.5
 * Rename KTransaction to VTransaction
