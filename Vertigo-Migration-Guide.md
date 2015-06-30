@@ -1,6 +1,7 @@
 # from 0.7.5 to 0.8.0
 * Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
-* Added EventManager it's mandatory with PersistenceManager.
+* Renamed PersistenceManager to StoreManager.
+* Added EventManager it's mandatory with StoreManager.
 Should add this manager in managers.xml :
 ```XML
 <component api="EventManager" class="io.vertigo.commons.impl.event.EventManagerImpl" />
