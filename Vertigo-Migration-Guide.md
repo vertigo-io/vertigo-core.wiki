@@ -1,5 +1,6 @@
 # from 0.7.5 to 0.8.0
 * Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
+* Renamed io.vertigo.dynamo.persistance.* to io.vertigo.dynamo.store.*
 * Renamed PersistenceManager to StoreManager.
 * Renamed Broker to DataStore.
 * Added EventManager it's mandatory with StoreManager.
