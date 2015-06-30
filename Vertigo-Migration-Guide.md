@@ -1,6 +1,7 @@
 # from 0.7.5 to 0.8.0
 * Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
 * Renamed PersistenceManager to StoreManager.
+* Renamed Broker to DataStore.
 * Added EventManager it's mandatory with StoreManager.
 Should add this manager in managers.xml :
 ```XML
