@@ -10,7 +10,16 @@ Should add this manager in managers.xml :
 <component api="EventManager" class="io.vertigo.commons.impl.event.EventManagerImpl" />
 ```
 * Moved SecurityResourceLoaderPlugin from VSecurityManager to EnvironmentManager in managers.xml
-		
+* JobManager is now slipt into : 
+ * JobManager for JobDefinitions and execution
+ * SchedulerManager for scheduling
+Your managers.xml, should now defined these both managers : 
+```XML
+<component api="JobManager" class="io.vertigo.tempo.impl.job.JobManagerImpl" />
+<component api="SchedulerManager" class="io.vertigo.tempo.impl.scheduler.SchedulerManagerImpl">
+  <plugin class="io.vertigo.tempo.plugins.scheduler.basic.BasicSchedulerPlugin" />
+</component>
+```
 
 # from 0.7.4 to 0.7.5
 * Rename KTransaction to VTransaction
