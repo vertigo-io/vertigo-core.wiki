@@ -1,3 +1,91 @@
+# from 0.8.0 to 0.8.1
+* Renamed io.vertigo.core.Home.App to io.vertigo.core.App
+* Renamed io.vertigo.core.boot to io.vertigo.core.config
+* Renamed io.vertigo.core.di to io.vertigo.core.component.di
+* Refactor XMLAppConfigBuilder : replace 
+```java
+new XMLAppConfigBuilder()
+.withBootConfig(new BootConfigBuilder().[...].build())
+.withModules([...])
+.build();
+```
+to 
+```java
+new XMLAppConfigBuilder()
+.withModules([...])
+.beginBoot().[...].endBoot()
+.build();
+```
+* Refactor modules's definitions in managers.xml. Loading order are more predictible now : 
+
+1. boot module
+2. definitions
+3. other components module per module (as before)
+
+For that, previously module `core` may be renamed boot and `resource` tags must be put into a `definitions` tag.
+Should declared `resource` tags into a `definitions` tag.
+
+Now your managers.xml may looks like: 
+```XML
+<?xml version =  '1.0' encoding = 'UTF-8'?>
+<config>
+  <boot>
+    <component api="LocaleManager" class="io.vertigo.core.impl.locale.LocaleManagerImpl" >
+      <param name="locales" value="fr_FR" />
+    </component>
+    <component api="ResourceManager" class="io.vertigo.core.impl.resource.ResourceManagerImpl">
+      <plugin class="io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin" />
+      <plugin class="io.vertigo.commons.plugins.resource.url.URLResourceResolverPlugin" />
+    </component>
+    <component api="EnvironmentManager" class="io.vertigo.core.impl.environment.EnvironmentManagerImpl">
+          <plugin class="io.vertigo.dynamo.plugins.environment.loaders.poweramc.OOMLoaderPlugin" />
+          <plugin class="io.vertigo.dynamo.plugins.environment.loaders.kpr.KprLoaderPlugin" >
+              <param name="encoding" value="UTF-8" />
+          </plugin>
+          <plugin class="io.vertigo.dynamo.plugins.environment.registries.domain.DomainDynamicRegistryPlugin" />
+          <plugin class="io.vertigo.dynamo.plugins.environment.registries.task.TaskDynamicRegistryPlugin" />
+          <plugin class="io.vertigo.dynamo.plugins.environment.registries.search.SearchDynamicRegistryPlugin" />
+          <plugin class="io.vertigo.dynamo.plugins.environment.registries.file.FileDynamicRegistryPlugin" />
+      </component>
+  </boot>
+  
+  <module name="model">
+    <definitions>
+      <resource type ="oom" path="file:./src/main/database/model/yourmodel.oom"/>
+      <resource type ="kpr" path="file:./src/main/resources/mda/generation.kpr"/>       
+    </definitions>
+  </module> 
+
+  <module name="vertigo-dynamo">
+      <!-- dynamo components declarations -->
+  </module>
+
+  <module name="<!-- other modules -->">
+    <!-- components declarations -->
+  </module> 
+</config>
+```
+* Moved LocalManager and ResourceManager from commons to core 
+Should renamed :
+ * `io.vertigo.commons.locale` to `io.vertigo.core.locale`
+ * `io.vertigo.commons.impl.locale` to `io.vertigo.core.impl.locale`
+ * `io.vertigo.commons.resource` to `io.vertigo.core.resource`
+ * `io.vertigo.commons.impl.resource` to `io.vertigo.core.impl.resource`
+
+Note that plugins has been moved too but not renamed yet.
+
+* Moved EnvironmentManager from dynamo to core
+Should renamed :
+ * `io.vertigo.dynamo.environment` to `io.vertigo.core.environment`
+ * `io.vertigo.dynamo.impl.environment` to `io.vertigo.core.impl.environment`
+
+* Update search query analyzer with wildcard
+* Fixed search securityFilter, it could be set in FacetedSearchQueryBuilder
+* Add default value to DefaultListFilterBuilder. Syntax usage is : ``#myNullableField#!(myDefaultValue)``. Note that parenthesis are mandatory
+* SearchManager return Future<Long> on reindexAll to allow join on reindex and get indexed document count
+* CSVExporter should kept empty value as empty. No more replaced "" to " "
+* Renamed ESSearchServicePlugin to ESNodeSearchServicePlugin 
+
 # from 0.7.5 to 0.8.0
 * Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
 * Renamed io.vertigo.dynamo.persistance.* to io.vertigo.dynamo.store.*
