@@ -85,6 +85,7 @@ Should renamed :
 * SearchManager return Future<Long> on reindexAll to allow join on reindex and get indexed document count
 * CSVExporter should kept empty value as empty. No more replaced "" to " "
 * Renamed ESSearchServicePlugin to ESNodeSearchServicePlugin 
+* Fixed store object without index
 
 # from 0.7.5 to 0.8.0
 * Renamed io.vertigo.tempo.plugins.job.* to io.vertigo.tempo.plugins.scheduler.*
