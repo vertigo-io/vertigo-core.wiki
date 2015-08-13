@@ -2,7 +2,7 @@
 
 - On met le nom de l'entité au pluriel.
 - On ne termine pas une route par `/`
-- Les actions sur une entité sont suffixé par `()`
+- Les actions sur une entité sont préfixées par `_`
 - Les paramètres de tri et de pagination sont des paramètres d'`URL`
 
 | Element                       | Action     | format                           | verbe  | exemple                              |
@@ -16,4 +16,4 @@
 | Création d'une entité         | Création   | /entities                        | POST   | /commandes                           |
 | Mise à jour d'une entité      | Update     | /entities/:id                    | PUT    | /commandes/123                       |
 | Suppression d'une entité      | Suppression| /entities/:id                    | DELETE | /commandes/123                       |
-| Action sur une entité         | Action     | /entities/:id/action()           | POST   | /commandes/123/export()              |
+| Action sur une entité         | Action     | /entities/:id/_action           | POST   | /commandes/123/_export              |
