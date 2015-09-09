@@ -1,3 +1,47 @@
+# from 0.8.1 to 0.8.2
+* Renamed io.vertigo.vega.rest.* to io.vertigo.vega.webservice.* (like io.vertigo.vega.rest.model.UiListState to io.vertigo.vega.webservice.model.UiListState)
+* Renamed io.vertigo.vega.plugins.rest.* to io.vertigo.vega.plugins.webservice.* 
+* Renamed XxxxRestHandlerPlugin to XxxxWebServiceHandlerPlugin (may be done in your managers.xml config)
+* Renamed io.vertigo.vega.rest.RestfulService to io.vertigo.vega.webservice.WebServices
+* Renamed io.vertigo.vega.impl.rest.servlet.ApplicationServletContextListener to io.vertigo.vega.impl.webservice.servlet.AppServletContextListener (in web.xml)
+* Renamed io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication to io.vertigo.vega.plugins.webservice.webserver.sparkjava.VegaSparkApplication into SparkFilter from web.xml
+* [Core] Refactor java.lang.Timer to DeamonManager. The new DaemonManager is almost mandatory.
+Add this component into your config : 
+```XML
+<component api="DaemonManager" class="io.vertigo.commons.impl.daemon.DaemonManagerImpl"/>
+```
+
+* [Vega] Extract ServerState behaviour in a new optional plugin. Now ServerState behaviour is optional. 
+
+Now your Vega module should be like this :
+```XML
+<module name="vertigo-vega" api="false" inheritance="java.lang.Object">
+<component api="RestManager" class="io.vertigo.vega.impl.rest.RestManagerImpl">
+         <plugin class="io.vertigo.vega.plugins.rest.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.webserver.sparkjava.SparkJavaServletFilterWebServerPlugin" />
+          <!-- Handlers -->
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.ExceptionWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.CorsAllowerWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.SessionInvalidateWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.SessionWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.RateLimitingWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.SecurityWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.AccessTokenWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.JsonConverterWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.ServerSideStateWebServiceHandlerPlugin" /> <!-- optional -->
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.AccessTokenWebServiceHandlerPlugin" /> <!-- optional -->
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.PaginatorAndSortWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.RateLimitingWebServiceHandlerPlugin" /> <!-- optional -->
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.ValidatorWebServiceHandlerPlugin" />
+          <plugin class="io.vertigo.vega.plugins.webservice.handler.RestfulServiceWebServiceHandlerPlugin" />
+      </component>
+      <component api="JsonEngine" class="io.vertigo.vega.engines.webservice.json.GoogleJsonEngine"/>
+      <component api="TokenManager" class="io.vertigo.vega.impl.token.TokenManagerImpl">
+          <param name="dataStoreName" value="demo-tokens" />
+      </component>
+  </module>
+```
+
 # from 0.8.0 to 0.8.1
 * Renamed io.vertigo.core.Home.App to io.vertigo.core.App
 * Renamed io.vertigo.core.boot to io.vertigo.core.config
