@@ -4,16 +4,21 @@
 * Renamed XxxxRestHandlerPlugin to XxxxWebServiceHandlerPlugin (may be done in your managers.xml config)
 * Renamed io.vertigo.vega.rest.RestfulService to io.vertigo.vega.webservice.WebServices
 * Renamed io.vertigo.vega.impl.rest.servlet.ApplicationServletContextListener to io.vertigo.vega.impl.webservice.servlet.AppServletContextListener (in web.xml)
-* Renamed io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication to io.vertigo.vega.plugins.webservice.webserver.sparkjava.VegaSparkApplication into SparkFilter from web.xml
+* Replaced io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication by a new VegaSparkFilter. <br/>In web.xml you should replace SparkFilter like this :
+```XML
+<filter>
+  <filter-name>SparkFilter</filter-name>
+  <filter-class>io.vertigo.vega.plugins.webservice.webserver.sparkjava.VegaSparkFilter</filter-class>    
+</filter>
+```
+
 * [Core] Refactor java.lang.Timer to DeamonManager. The new DaemonManager is almost mandatory.
-Add this component into your config : 
+<br/>Add this component into your config : 
 ```XML
 <component api="DaemonManager" class="io.vertigo.commons.impl.daemon.DaemonManagerImpl"/>
 ```
-
 * [Vega] Extract ServerState behaviour in a new optional plugin. Now ServerState behaviour is optional. 
-
-Now your Vega module should be like this :
+<br/>Now your Vega module should be like this :
 ```XML
 <module name="vertigo-vega" api="false" inheritance="java.lang.Object">
 <component api="RestManager" class="io.vertigo.vega.impl.rest.RestManagerImpl">
