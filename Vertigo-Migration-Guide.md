@@ -1,4 +1,6 @@
 # from 0.8.1 to 0.8.2
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_
+
 * Renamed io.vertigo.vega.rest.* to io.vertigo.vega.webservice.* (like io.vertigo.vega.rest.model.UiListState to io.vertigo.vega.webservice.model.UiListState)
 * Renamed io.vertigo.vega.plugins.rest.* to io.vertigo.vega.plugins.webservice.* 
 * Renamed XxxxRestHandlerPlugin to XxxxWebServiceHandlerPlugin (may be done in your managers.xml config)
