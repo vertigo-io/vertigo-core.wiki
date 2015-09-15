@@ -22,7 +22,7 @@
 ```XML
 <module name="vertigo-vega" api="false" inheritance="java.lang.Object">
   <component api="WebServiceManager" class="io.vertigo.vega.impl.webservice.WebServiceManagerImpl">
-        <plugin class="io.vertigo.vega.plugins.rest.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
+        <plugin class="io.vertigo.vega.plugins.webservice.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
         <plugin class="io.vertigo.vega.plugins.webservice.webserver.sparkjava.SparkJavaServletFilterWebServerPlugin" />
         <!-- Handlers -->
         <plugin class="io.vertigo.vega.plugins.webservice.handler.ExceptionWebServiceHandlerPlugin" />
