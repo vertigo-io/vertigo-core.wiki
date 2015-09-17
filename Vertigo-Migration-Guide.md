@@ -5,6 +5,7 @@
 * Renamed io.vertigo.vega.plugins.rest.* to io.vertigo.vega.plugins.webservice.* 
 * Renamed session attribute vertigo.rest.Session to vertigo.webservice.Session 
 * Renamed XxxxRestHandlerPlugin to XxxxWebServiceHandlerPlugin (may be done in your managers.xml config)
+* Renamed parent class DefaultSearchLoader to AbstractSqlSearchLoader
 * Renamed io.vertigo.vega.rest.RestfulService to io.vertigo.vega.webservice.WebServices
 * Renamed io.vertigo.vega.impl.rest.servlet.ApplicationServletContextListener to io.vertigo.vega.impl.webservice.servlet.AppServletContextListener (in web.xml)
 * Replaced io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication by a new VegaSparkFilter. <br/>In web.xml you should replace SparkFilter like this :
