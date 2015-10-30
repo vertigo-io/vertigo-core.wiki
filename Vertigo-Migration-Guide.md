@@ -1,3 +1,8 @@
+# from 0.8.3 to 0.9.0
+
+* Added params storeDtName to DbFileStorePlugin. 
+
+
 # from 0.8.2 to 0.8.3
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_
 
