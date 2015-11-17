@@ -1,7 +1,81 @@
 # from 0.8.3 to 0.9.0
 
-* Added params storeDtName to DbFileStorePlugin. 
+* Added params storeDtName to DbFileStorePlugin.
+* Major changes in managers.xml : 
+Now your boot should looks like : 
+```XML
+<boot locales="fr_FR">
+  <plugin class="io.vertigo.core.plugins.resource.classpath.ClassPathResourceResolverPlugin" />
+  <plugin class="io.vertigo.core.plugins.resource.url.URLResourceResolverPlugin" />
+  <plugin class="io.vertigo.dynamo.plugins.environment.loaders.kpr.KprLoaderPlugin" />
+  <plugin class="io.vertigo.dynamo.plugins.environment.registries.domain.DomainDynamicRegistryPlugin" />
+  <plugin class="io.vertigo.dynamo.plugins.environment.registries.task.TaskDynamicRegistryPlugin" />
+  <plugin class="io.vertigo.dynamo.plugins.environment.registries.file.FileDynamicRegistryPlugin" />
+</boot>
+```
 
+* Multistore support need some changes for FileInfo (no changes needed for DtDefinition)
+In KSP FileInfo definitions reference a storeName. This storeName should be declared in managers.xml on usefull plugin. If not set plugin's name default to 'main'.
+Exemple : 
+```Json 
+create FileInfo FI_FILE_INFO_STD {
+  storeName : "main"
+}
+
+create FileInfo FI_FILE_INFO_TEMP {
+  storeName : "temp"
+}
+```
+
+```XML
+<plugin class="io.vertigo.dynamo.plugins.store.filestore.fs.FsFullFileStorePlugin">
+  <param name="name" value="temp"/>
+  <param name="path" value="java.io.tmpdir/testVertigo/"/>
+  <!-- <param name="purgeDelayMinutes" value="1440" />  --> <!--  24h -->
+</plugin>
+<plugin class="io.vertigo.dynamo.plugins.store.filestore.db.DbFileStorePlugin">
+  <!-- implicit name : main  -->
+  <param name="storeDtName" value="DT_VX_FILE_INFO"/> <!-- Dt use in DataBase -->
+</plugin>
+```
+* Renamed io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin to io.vertigo.core.plugins.resource.classpath.ClassPathResourceResolverPlugin
+* Renamed Home.getComponentSpace() to Home.getApp().getComponentSpace()
+* Renamed Home.getDefinitionSpace() to Home.getApp().getDefinitionSpace()
+* Renamed io.vertigo.core.Home to io.vertigo.app.Home
+* Renamed ConfigManager to ParamManager
+* Renamed ConfigPlugin to ParamPlugin
+* Changed API of ParamManager : merge path and name in one name
+Exemple : 
+```Java
+/* replace  */
+configManager.getStringValue("mail", "from");
+/* to */
+paramManager.getStringValue("mail.from");
+```
+
+* Changed XML Config syntax : (no more trees)
+
+Before : 
+```XML
+<application-config>
+	<config name="file.store">
+		<property name="path" value="/var/tmp/" />
+	</config>
+</application-config>
+```
+
+After : 
+```XML
+<config>
+  <path name="file.store">
+    <param name="path" value="/var/tmp/" />
+   </path>
+</config>
+```
+* In managers.xml, for external params replaced {xxx} to ${xxx}
+and if your project use ParamContainerManager (it's native yet) replaced 'conf:xxx' by '${xxx}'
+
+* Renamed io.vertigo.dynamo.plugins.kvdatastore.delayedmemory.DelayedMemoryKVDataStorePlugin to io.vertigo.dynamo.plugins.kvstore.delayedmemory.DelayedMemoryKVStorePlugin
 
 # from 0.8.2 to 0.8.3
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_
