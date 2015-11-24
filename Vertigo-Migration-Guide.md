@@ -39,9 +39,9 @@ create FileInfo FI_FILE_INFO_TEMP {
 </plugin>
 ```
 * Renamed io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin to io.vertigo.core.plugins.resource.classpath.ClassPathResourceResolverPlugin
-* Renamed Home.getComponentSpace() to Home.getApp().getComponentSpace()
-* Renamed Home.getDefinitionSpace() to Home.getApp().getDefinitionSpace()
-* Renamed io.vertigo.core.Home to io.vertigo.app.Home
+* Renamed `Home.getComponentSpace()` to `Home.getApp().getComponentSpace()`
+* Renamed `Home.getDefinitionSpace()` to `Home.getApp().getDefinitionSpace()`
+* Renamed `io.vertigo.core.Home` to `io.vertigo.app.Home`
 * Renamed ConfigManager to ParamManager
 * Renamed ConfigPlugin to ParamPlugin
 * Changed API of ParamManager : merge path and name in one name
@@ -76,6 +76,9 @@ After :
 and if your project use ParamContainerManager (it's native yet) replaced 'conf:xxx' by '${xxx}'
 
 * Renamed io.vertigo.dynamo.plugins.kvdatastore.delayedmemory.DelayedMemoryKVDataStorePlugin to io.vertigo.dynamo.plugins.kvstore.delayedmemory.DelayedMemoryKVStorePlugin
+
+* Recfactored initializers : they are no more specialized for one component. Remove generics and use injection if necessary.
+
 
 # from 0.8.2 to 0.8.3
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_
