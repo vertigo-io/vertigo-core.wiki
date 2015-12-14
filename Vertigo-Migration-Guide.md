@@ -3,7 +3,7 @@
 _Renaming tool doesn't do all renames, you should do them manually !_
 
 * Added params storeDtName to DbFileStorePlugin.
-* Major changes in managers.xml : 
+* Major changes in managers.xml. Mandatory Managers are set bey default : LocalManager, RessourceManager and EnvironmentManager. You just need to declared plugins. (If you declared other Manager in your boot section you should moved them in another module.
 Now your boot should looks like : 
 ```XML
 <boot locales="fr_FR">
