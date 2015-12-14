@@ -44,7 +44,8 @@ create FileInfo FI_FILE_INFO_TEMP {
 * Renamed io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin to io.vertigo.core.plugins.resource.classpath.ClassPathResourceResolverPlugin
 * Renamed `Home.getComponentSpace()` to `Home.getApp().getComponentSpace()`
 * Renamed `Home.getDefinitionSpace()` to `Home.getApp().getDefinitionSpace()`
-* Renamed `io.vertigo.core.Home` to `io.vertigo.app.Home`
+* Moved some class from `io.vertigo.core` to `io.vertigo.app` : Home, App, AppListener, Boot, Logo
+* Renamed package `io.vertigo.core.config` to `io.vertigo.app.config` 
 * Renamed ConfigManager to ParamManager
 * Renamed ConfigPlugin to ParamPlugin
 * Changed API of ParamManager : merge path and name in one name
