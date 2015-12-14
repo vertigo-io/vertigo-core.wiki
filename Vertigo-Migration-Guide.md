@@ -81,10 +81,12 @@ and if your project use ParamContainerManager (it's native yet) replaced 'conf:x
 
 * Splitted KVStore and DataStore : if you use KVStorePlugin you must add the KVStoreManager component.
 * Renamed io.vertigo.dynamo.plugins.kvdatastore.delayedmemory.DelayedMemoryKVDataStorePlugin to io.vertigo.dynamo.plugins.kvstore.delayedmemory.DelayedMemoryKVStorePlugin
-* Renamed **dataStoreName** of KVStore to **collection** in KVStorePlugin and in TokenManagerImpl
+* Renamed `dataStoreName` of KVStore to `collection` in KVStorePlugin and in TokenManagerImpl
 
 * Refactored initializers : they are no more specialized for one component. Remove generics and use injection if necessary.
 
+* Refactored ElasticSearch indexes : now they are use as environments, documents are splitted by type. This mean you could use the same ElasticSearch instance for multiple environment. **Previously created indexes are deprecated and must be recreated**.
+* Refactored ElasticSearch plugins : ``cores`` params is deprecated, and should be replaced by `envIndex` whith the name of this environment (like : `myApp-prod`)
 
 # from 0.8.2 to 0.8.3
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_
