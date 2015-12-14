@@ -79,9 +79,11 @@ After :
 * In managers.xml, for external params replaced {xxx} to ${xxx}
 and if your project use ParamContainerManager (it's native yet) replaced 'conf:xxx' by '${xxx}'
 
+* Splitted KVStore and DataStore : if you use KVStorePlugin you must add the KVStoreManager component.
 * Renamed io.vertigo.dynamo.plugins.kvdatastore.delayedmemory.DelayedMemoryKVDataStorePlugin to io.vertigo.dynamo.plugins.kvstore.delayedmemory.DelayedMemoryKVStorePlugin
+* Renamed **dataStoreName** of KVStore to **collection** in KVStorePlugin and in TokenManagerImpl
 
-* Recfactored initializers : they are no more specialized for one component. Remove generics and use injection if necessary.
+* Refactored initializers : they are no more specialized for one component. Remove generics and use injection if necessary.
 
 
 # from 0.8.2 to 0.8.3
