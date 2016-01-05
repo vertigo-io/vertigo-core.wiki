@@ -4,6 +4,7 @@ _Renaming tool doesn't do all renames, you should do them manually !_
 
 * Added params storeDtName to DbFileStorePlugin.
 * Major changes in managers.xml. Mandatory Managers are set bey default : LocalManager, RessourceManager, ParamManager and EnvironmentManager. You just need to declared plugins and locales (`,` separated). _If you declared other Manager in your boot section you should moved them in another module._
+_If you use Initializer in your boot section you should moved them to another module, they are no more dedicated to a Component._
 
 Now your boot should looks like : 
 ```XML
