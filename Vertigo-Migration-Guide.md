@@ -31,6 +31,13 @@ create FileInfo FI_FILE_INFO_TEMP {
 }
 ```
 
+* Multistore for DtDefinition need to be altered into ksp like this : 
+```Json 
+alter DtDefintion DT_DATA_TO_IMPORT {
+  storeName : "distantStore"
+}
+```
+
 ```XML
 <plugin class="io.vertigo.dynamo.plugins.store.filestore.fs.FsFullFileStorePlugin">
   <param name="name" value="temp"/>
