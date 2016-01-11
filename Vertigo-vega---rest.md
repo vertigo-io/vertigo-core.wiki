@@ -18,29 +18,27 @@
 * [References](#references)
 
 ## Description
-This component is use to give a Restful access to your application. 
-It was done mainly oriented for production-ready Single-Page-Application, with a full set of security tools to protect your application.
+This component provides Restful access to your application. It aims Single-Page-Application development. It comes production-ready with a full set of security features that protect your application.
 ***
 
-## Technical informations
+## Technical information
 At this time, it use [java-spark](https://github.com/perwendel/spark).  
-You simply declare WebService by annotation on a simple Facade class of buisiness services.  
-
+You simply declare Web-service by annotation on a simple Facade class of business services.  
 ***
 
 ## Quick start
 1\. Your services class should be declared as a vertigo component  
-2\. It should implements `RestfulService`  
-3\. Add some annotations to your service, like:   
+2\. It has to implement `RestfulService`  
+3\. Add some annotations to your service method, like:   
 ```Java 
 @AnonymousAccessAllowed 
 @GET("/anonymousTest")
 ```
 4\. Add RestManager and it's dependencies to your managers.xml  
 5\. Start your application  
-6\. **It's done**. Just call your webservice :  [http//:localhost:8088/anonymousTest] (http//:localhost:8088/anonymousTest)
+6\. **It's done**. Just call your Web-service :  [http//:localhost:8088/anonymousTest] (http//:localhost:8088/anonymousTest)
 
-A embedded service `SwaggerRestServices` give you a usefull view of all your services.
+An embedded service `SwaggerRestServices` gives you a useful view of all available services.
 Just call  [http//:localhost:8088/swaggerUi] (http//:localhost:8088/swaggerUi)
 
 ***
@@ -49,10 +47,10 @@ Just call  [http//:localhost:8088/swaggerUi] (http//:localhost:8088/swaggerUi)
 ## Usage reference
 
 ### Code examples :
-You could find a lot of usage examples in test code : [TesterRestServices.java](https://github.com/KleeGroup/vertigo/blob/master/vertigo-vega-impl/src/test/java/io/vertigo/vega/rest/TesterRestServices.java)
+You'll find a lot of usage examples in test code : [TesterRestServices.java](https://github.com/KleeGroup/vertigo/blob/master/vertigo-vega-impl/src/test/java/io/vertigo/vega/rest/TesterRestServices.java)
 
 ### Route path syntax
-When define a new route, you could use `{myParamName}` syntax to delimitate a path variable used as a parameter.  
+When defining a route, you can use `{myParamName}` syntax to declare a path variable used as a parameter.  
 Example:
 ```Java
 @GET("/contact/{id}")
@@ -61,12 +59,12 @@ public Contact getContact(@PathParam("conId") final int contactId) {
 }
 ```
 Will match urls like `http://localhost:8080/contact/134` or `http://localhost:8080/contact/756`  
-and call `getContact(134)` or `getContact(756)`
+and then call `getContact(134)` or `getContact(756)`
 
 
 ### Return object
-Your result will be automatically returned as Json.  
-You could return UiContext object as a composite object. It's a map which can contain a complete page context.
+Your result will be automatically serialized to Json when returned.  
+It works with UiContext object which is a composite object. This map can contain a complete page context.
 ```Java
 @GET("/uiContext/{contactIdFrom}/{contactIdTo}")
 public UiContext testMultiPartBody(@PathParam("contactIdFrom") final long contactIdFrom, @PathParam("contactIdTo") final long contactIdTo) {
@@ -99,38 +97,37 @@ Result :
 ```
 
 
-### ServerSide State
-With _Vertigo-vega/rest_ you can manage a serverSide state of your data.
-The main purpose of this feature, is to answer the need to send as few data as possible client-side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry data. And can't be correctly test).
-Server-side saves are limited in time, linked to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.  
+### Server-side State
+With _Vertigo-vega/rest_ you can manage your data server-side state.
+This feature addresses the need to send as few data as possible client-side (required by security or networks constraints), and to always use plain objects in business services to keep them simple. It also helps testing such services that may have variable contract (variable input or output data). Server-side saves are limited in time, linked to userSession and not modifiable. If needed concurrent modifications must be managed in business layer.  
 With this feature you can : 
 * save object at sending, filter fields to send only those needed
 * at return, vega merges old saved data with those sent by client (and filtered again)
 * use a plain object in business layers.
 
 For this, you have three annotations :
-* `ServerSideSave` : use on method, it keep the result serverSide, reference it with a serverToken id.
-* `ServerSideRead` : use on parameter, it wait a json object with some field and the serverToken reference, and will merge the previous state with datas received. All validations are check like standard calls.
-* `ServerSideConsume` : same as ServerSideRead, but consume serverSide save at call.
+* `ServerSideSave` : apply on method, it stores the result server-side, reference it with a serverToken id.
+* `ServerSideRead` : apply on parameter, it expects a Json object containing some fields and a serverToken reference, it will merge the previous state with received data. All validations are checked like standard calls.
+* `ServerSideConsume` : same as ServerSideRead, but consumes serverSide save at call.
 
 Example : 
 ```Java
 @GET("/contact/{conId}")
 @ExcludedFields({ "birthday", "email", "passport" }) // All secret fields are excluded
-@ServerSideSave  // Full contact datas are keep serverSide, exclude are done on json convert only
+@ServerSideSave  // Full contact data are kept serverSide, exclusion are done on json convert only
 public Contact getContact(@PathParam("conId") final long conId) {
 	return loadContact(conId);
 }
 
 @PUT("/contact/{conId}")
-@ExcludedFields({ "birthday", "email", "passport" }) // All secret fields are re-excluded
-@ServerSideSave //will save the new state, and return a new serverToken id
-public Contact updateFirstNameContact( //
-	@ServerSideRead // will read the previous object state from serverToken send
+@ExcludedFields({ "birthday", "email", "passport" }) //All secret fields are re-excluded
+@ServerSideSave //will save the new state, and returns a new serverToken id
+public Contact updateFirstNameContact(
+	@ServerSideRead //will read the previous object state from sent serverToken
 	@IncludedFields({ "firstName" }) //check accepted/refused fields (or send a forbidden error)
 	final Contact contact) {
-		saveContact(contact); //save a full object, not just the firstName field, this ensure data coherence
-		return loadContact(conId); //return updated contact
+		saveContact(contact); //save a full object, not just the firstName field, this ensure data consistency
+		return loadContact(conId); //returns updated contact
 }
 ```
 
@@ -168,22 +165,21 @@ Response:
 
 
 ### AccessToken security
-This feature provides a limited access token. To managed this token developpers could use three annotations :
-* `AccessTokenPublish` : use on method, it generates a random unique token and send it as response header `x-access-token`.
-* `AccessTokenMandatory` : use on method, it ensures the client sent a valid `x-access-token` as request header. If not the server sends a `HTTP 403 FORBIDDEN` `Invalid access token` error.
-* `AccessTokenConsume` : same as AccessTokenMandatory, but consumes `x-access-token` at call.
+This feature provides a limited access token. To manage this token developers have to use three annotations :
+* `AccessTokenPublish` : apply on method, it generates a random unique token and sets a response header `x-access-token`.
+* `AccessTokenMandatory` : apply on method, it ensures the client sent a valid `x-access-token` as request header. If not the server sends a `HTTP 403 FORBIDDEN` `Invalid access token` error.
+* `AccessTokenConsume` : same as AccessTokenMandatory, but consumes `x-access-token` at call (token invalidation).
 
 
 
 ### Rate-Limit security
-For security purpose all published webServices in _Vertigo-Vega/rest_ are rate-limited.   
-By default there is a limit of 150 calls in a 15 minutes windows by users. Anonymous users shared this limits.  
-Server send informations in response headers:
+For security purpose all published web-services in _Vertigo-Vega/rest_ are rate-limited. By default, the limit is set at 150 calls per 15 minutes (sliding window) per user. That's one call every 6 seconds. Anonymous users share this limit among them.
+Server sends information in response headers:
 * `X-Rate-Limit-Limit` : the rate limit ceiling for that given request
 * `X-Rate-Limit-Remaining` : the number of requests left for the M minute window
 * `X-Rate-Limit-Reset` : the remaining seconds before the rate limit resets
 
-If limit exedeed the server response a `HTTP 429 TOO_MANY_REQUEST` error.  
+If limit is exceeded the server issues a `HTTP 429 TOO_MANY_REQUEST` error. Note also this is a per server instance limit.
 
 ### DtListDelta support
 DtListDelta is a specific object supported by _Vertigo-Vega/rest_ for it's WebService.
