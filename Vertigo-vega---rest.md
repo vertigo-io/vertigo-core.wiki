@@ -65,8 +65,8 @@ and call `getContact(134)` or `getContact(756)`
 
 
 ### Return object
-Your result will be automaticly return as Json.  
-You could return UiContext object as a composite objet. It's a map which can contain a complete page context.
+Your result will be automatically returned as Json.  
+You could return UiContext object as a composite object. It's a map which can contain a complete page context.
 ```Java
 @GET("/uiContext/{contactIdFrom}/{contactIdTo}")
 public UiContext testMultiPartBody(@PathParam("contactIdFrom") final long contactIdFrom, @PathParam("contactIdTo") final long contactIdTo) {
@@ -100,12 +100,12 @@ Result :
 
 
 ### ServerSide State
-With _Vertigo-vega/rest_ you can managed a serverSide state of your datas.   
-The main purpose of this feature, is to response to the need of sending as few as possible datas to client side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry datas. And can't  be correctly test).  
-ServerSide saves are limited in time, link to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.  
+With _Vertigo-vega/rest_ you can manage a serverSide state of your data.
+The main purpose of this feature, is to answer the need to send as few data as possible client-side (motivated by security or networks contraints), and the need to always use plain objects in business services to keep them simpler (it's a plague to make services which accept variable-geometry data. And can't be correctly test).
+Server-side saves are limited in time, linked to userSession and unmodifiable. If needed concurrent modifications must be managed in business layer.  
 With this feature you can : 
 * save object at sending, filter fields to send only those needed
-* at return, vega merge old saved data with those send by client (and filtered again)
+* at return, vega merges old saved data with those sent by client (and filtered again)
 * use a plain object in business layers.
 
 For this, you have three annotations :
@@ -168,10 +168,10 @@ Response:
 
 
 ### AccessToken security
-This feature provided a limited access token. To managed this token developpers could use three annotations :
-* `AccessTokenPublish` : use on method, it generate a random unique token and send it in response header `x-access-token`.
-* `AccessTokenMandatory` : use on method, it ensure the client send a valid `x-access-token` in request header. If not the server send a `HTTP 403 FORBIDDEN` `Invalid access token` error.
-* `AccessTokenConsume` : same as AccessTokenMandatory, but consume `x-access-token` at call.
+This feature provides a limited access token. To managed this token developpers could use three annotations :
+* `AccessTokenPublish` : use on method, it generates a random unique token and send it as response header `x-access-token`.
+* `AccessTokenMandatory` : use on method, it ensures the client sent a valid `x-access-token` as request header. If not the server sends a `HTTP 403 FORBIDDEN` `Invalid access token` error.
+* `AccessTokenConsume` : same as AccessTokenMandatory, but consumes `x-access-token` at call.
 
 
 
