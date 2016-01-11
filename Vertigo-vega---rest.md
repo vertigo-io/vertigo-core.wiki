@@ -182,8 +182,8 @@ Server sends information in response headers:
 If limit is exceeded the server issues a `HTTP 429 TOO_MANY_REQUEST` error. Note also this is a per server instance limit.
 
 ### DtListDelta support
-DtListDelta is a specific object supported by _Vertigo-Vega/rest_ for it's WebService.
-It's use for binding list's modifications : created, updated and deleted objects send from IHM.
+DtListDelta is a specific object supported by _Vertigo-Vega/rest_ for it's web-service.
+It's used for aggregating list modifications : created, updated and deleted objects send from IHM.
 The request Json must respect this format: 
 ```Json
 {
@@ -216,7 +216,7 @@ public String updateContacts( final DtListDelta<Contacts> contactsDelta) {
 ```
 
 ### AutoSortAndPagination support
-AutoSortAndPagination annotation is the simpliest way to publish a service with sorting and paging.  
+AutoSortAndPagination annotation is the simplest way to publish a service with sorting and paging.  
 You just publish a service which return a DtList and add this annotation.  
 
 Example :
@@ -243,7 +243,7 @@ When client sort or change page, it should send :
 * any payloads do you need, just like other services
 
 Note that you can do the same thing within your own service.   
-To keep this API, you should just declared a ``` @QueryParam(".") UiListState uiListState``` for your service.   
+To keep this API, you should just declare a ``` @QueryParam(".") UiListState uiListState``` for your service.   
 UiListState is a representation of sublist state, with `top`, `skip`, `sortFieldName`, `sortDesc` and `listServerToken` fields.   
 
 Example :
@@ -257,12 +257,12 @@ public DtList<Contacts> searchContacts( final ContactCriteria contactCriteria, @
 
 
 ### HTTP Code
-Vertigo use to return some HTTP Code automaticly:
+Vertigo automatically returns HTTP Code :
 * `200 Success` : When things are ok
 * `201 Created` : By convention when things are ok and method name starts with 'create'
 * `204 No Content` : When things are ok but there is no returning data
 * `401 Unauthorized` : No valid session
-* `403 Forbidden` : Not enought rights
+* `403 Forbidden` : Not enough rights
 * `404 Not found` : No service found
 * `400 Bad request` : Default returning code
 * `422 Unprocessable entity` : Validations or business error
@@ -274,34 +274,34 @@ Vertigo use to return some HTTP Code automaticly:
 ## Annotations reference
 
 ### Classes annotations
-* `PathPrefix` : Use to add a prefix to all route of a class
+* `PathPrefix` : Used to add a prefix to all route of a class
 
 ### Methods annotations
-* `Doc` : Add a documentation to your route. Visible when use the default `/catalog` url
-* `AnonymousAccessAllowed` : Allow access for anonymous user (Current UserSession.isAuthenticated() == false)
+* `Doc` : Adds a documentation to your route. Displayed when calling default `/catalog` url
+* `AnonymousAccessAllowed` : Allows access for anonymous user (Current UserSession.isAuthenticated() == false)
 * `SessionLess` : Don't create a new Session when calling this route
-* `SessionInvalidate` : Invalidate Session on call
-* `GET` : Define a `GET` route for this method. `GET` is use for load-like services. `GET` should have only query params, no body and are idempotent (can be call again with same result, if no concurrency of course).
-* `POST` : Define a `POST` route for this method. `POST` is use for save-like services and lots of buisiness services (archived, send, compute, ...). `POST` could have body payload and are not-idempotent (it mainly change the server state). Its a best practice to thing about recall of these services : if necessary a buisiness constraint must say it can't be done.
-* `DELETE` : Define a `DELETE` route for this method. `DELETE` is use for remove-like services. `DELETE` might have body payload and are not-idempotent (it change the server state).
-* `PUT` : Define a `PUT` route for this method. `PUT` is use for update-like services. `PUT` could have body payload and are idempotent (can be call again with same result, if no concurrency of course).
-* `ExcludedFields` : Defined a list of fields to excluded from output response. Its use for security purpose.
-* `IncludedFields` : Defined a list of fields to included from output response (other are rejected). Its use for security purpose.
-* `AccessTokenPublish` : Return a fresh AccessToken in header `x-access-token`. This token could be use for a limited time. The token is bind to one user and can't be use by others. Its use for security purpose.
-* `AccessTokenMandatory` : Defined this service as **AccessTokenProtected** it need a valid AccessToken from header `x-access-token`. Its use for security purpose.
-* `AccessTokenConsume` : Defined this service as **AccessTokenProtected** it need a valid AccessToken from header `x-access-token`. When this service succeded the token is consume and can't be use anymore. Its use for security purpose.
-* `ServerSideSave` : Tell the server to keep a saved version of this object server side. The returned json view is completed with a `serverToken` field. This `serverToken` must be send back by client when interacting with server for this object.
+* `SessionInvalidate` : Invalidates Session on call
+* `GET` : Defines a `GET` route for this method. `GET` is use for load-like services. `GET` should have only query parameters, no body and are idempotent (can be call again with same result, if no concurrency of course).
+* `POST` : Defines a `POST` route for this method. `POST` is used for save-like services and most business services (archive, send, compute, ...). `POST` could have body payload and are not-idempotent (server state is modified). It's a best practice to decide how successive calls from a same origin should behave (browser back feature or user misbehavior like mutiple click). If necessary a business constraint must prevent such executions.
+* `DELETE` : Defines a `DELETE` route for this method. `DELETE` is used for remove-like services. `DELETE` might have body payload and are not-idempotent (it changes the server state).
+* `PUT` : Defines a `PUT` route for this method. `PUT` is used for update-like services. `PUT` could have body payload and are idempotent (can be call again with same result, if no concurrency of course).
+* `ExcludedFields` : Defines fields to be excluded from output response. Use it for security purpose.
+* `IncludedFields` : Defines fields to be included into output response (others are excluded). Use it for security purpose.
+* `AccessTokenPublish` : Returns a new AccessToken as header `x-access-token`. This token may be use for a limited time. The token is bounded to one user and can't be use by others. Use it for security purpose.
+* `AccessTokenMandatory` : Defines this service as **AccessTokenProtected**. The service will require a valid AccessToken from query header `x-access-token`. Use it for security purpose.
+* `AccessTokenConsume` : Defines this service as **AccessTokenProtected**. The service will require a valid AccessToken from query header `x-access-token`. When this service succeeds the token is consumed and can't be reused anymore. Use it for security purpose.
+* `ServerSideSave` : Tells the server to keep a saved version of this object server side. The returned json view is completed with a `serverToken` field. This `serverToken` must be sent back by client when interacting with server for this object.
 
 ### Parameters annotations
-* `PathParam` : map a parameter from url
-* `QueryParam` : map a parameter from query. Can be url params : `url?id=12&name=martin` or http form params.
-* `InnerBodyParam` : map a parameter from a body json field. The body must be a json object.
-* `HeaderParam` : map a parameter from a header field.
-* `Validate` : defined a list of specific `DtObjectValidator`, wich must be passed on modified field before the service call. Errors are added into UiMessageStack and send in a 422 (SC_UNPROCESSABLE_ENTITY) Response.
-* `ExcludedFields` : Defined a list of fields to excluded from input request. Its use for security purpose.
-* `IncludedFields` : Defined a list of fields to accept from input request (other are rejected). Its use for security purpose.
-* `ServerSideRead` : Tell the server to read a previously saved object and merge it with incoming updates. The partial json object must defined a `serverToken` field with the previous token. 
-* `AutoSortAndPagination` : Add a pagination and sort support for a standard `List<?> loadBy(Criteria crit)` service.
+* `PathParam` : maps a parameter from url
+* `QueryParam` : maps a parameter from query. Can be url params : `url?id=12&name=martin` or http form params.
+* `InnerBodyParam` : maps a parameter from a body json field. The body must be a json object.
+* `HeaderParam` : maps a parameter from a header field.
+* `Validate` : defines a list of specific `DtObjectValidator`, which must be passed on modified field before the service call. Errors are added into UiMessageStack and send in a 422 (SC_UNPROCESSABLE_ENTITY) Response.
+* `ExcludedFields` : Defines fields to be excluded from input request. Use it for security purpose.
+* `IncludedFields` : Defines fields to be accept from input request (other are rejected). Use it for security purpose.
+* `ServerSideRead` : Tells the server to read a previously saved object and merge it with incoming updates. The partial json object must defined a `serverToken` field which contains the previously saved object reference token. 
+* `AutoSortAndPagination` : Adds pagination and sort support for a standard `List<?> loadBy(Criteria crit)` service.
 
 ## References
 _Some of motivations and inspirations comes from [OWASP](https://www.owasp.org/index.php/REST_Security_Cheat_Sheet#Input_validation_101) and [@veesahni](http://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api#rate-limiting)_  
