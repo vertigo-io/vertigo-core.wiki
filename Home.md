@@ -6,7 +6,7 @@ Its main purpose is to publish simple and homogeneous APIs over more complex lib
 
 
 #Modules
-__Vertigo__ is splitted into modules.  
+__Vertigo__ is split into modules.  
 
 <table><tbody>
 <tr><td><a href="#vertigo-core">vertigo-core</a></td>
@@ -19,15 +19,13 @@ __Vertigo__ is splitted into modules.
 <td><a href="#vertigo-ccc">vertigo-ccc</a></td></td></tr><tr>
 <td><a href="#vertigo-bundle">vertigo-bundle</a></td>
 <td><a href="#vertigo-parent">vertigo-parent</a></td></td>
-<td><a href="#Licence">Licence</a></td><td></td>
+<td><a href="#Licence">License</a></td><td></td>
 </tr></tbody></table>
 
 ## vertigo-core
 Build and configure your own modules with 
 
-* a set of useful elements such as asserti
-***
-on, option
+* a set of useful elements such as assertion, option
 * a fast, simple and lightweight Dependency Injection
  
 
@@ -49,16 +47,16 @@ A simple data access to your sql/nosql database, including search patterns.
 * __collections__ : collections tools (builtin : fulltext indexation, facetting, filtering)   
 * __database__ : databases handlers (builtin : Oracle, MSSql, Postgresql, Hsql, H2, Hibernate)
 * __domain__ : top-2-bottom POJO to simplify layers communications from Database to GUI/WS
-* __environment__ : initialize your components from differents sources (builtin : powerdesigner, DSL, Java annotations)
-* __export__ : export collections and object to usefull files formats (builtin : CSV, PDF, RTF, XLS)
+* __environment__ : initialize your components from different sources (builtin : powerdesigner, DSL, Java annotations)
+* __export__ : export collections and object to useful files formats (builtin : CSV, PDF, RTF, XLS)
 * __file__ : manage file's creation
 * __kvdatastore__ : key/value datastore
 * __node__ : node of worker for distributed operations
 * __persistence__ : simple persistence layer access (builtin : route by object type, CRUD operations, NN operations, SearchServer integration)
-* __search__ : simple search api
+* __search__ : simple search API
 * __task__ : manage your tasks
-* __transaction__ : simple transaction managment 
-* __work__ : process, shedule or distribute your task
+* __transaction__ : simple transaction management 
+* __work__ : process, schedule or distribute your task
 
 
 ##vertigo-persona 
@@ -68,10 +66,10 @@ A simple managment of users, not only technical.
 
 
 ##vertigo-quarto 
-Publishing managment.
+Publishing management.
 
 * __converter__ : as it says : convert your documents from one format to another
-* __publisher__ : lightweigth publisher tool. Produce documents from a user's defined template and application's datas. Templates are really easy to modified because they just are ODT or DOCX with tags.
+* __publisher__ : lightweight publisher tool. Produce documents from a user's defined template and application's data. Templates are really easy to modified because they just are ODT or DOCX with tags.
 
 
 ##vertigo-vega
@@ -88,7 +86,7 @@ Tools to generate sources, sql, multilingual properties...
 ##vertigo-ccc
 Command & Control Center
 
-Have a total control of your cluster by a json api
+Have a total control of your cluster by a json API
 
  * Config : list and stats about your modules 
  * System : check health of your system   
