@@ -1,19 +1,19 @@
-## Règle de nommage des routes
+## Routes naming convention
 
-- On met le nom de l'entité au pluriel.
-- On ne termine pas une route par `/`
-- Les actions sur une entité sont préfixées par `_`
-- Les paramètres de tri et de pagination sont des paramètres d'`URL`
+- Plural entity name.
+- No final slash `/` to path
+- Action on entity prefixed by an underscore `_`
+- Pagination and sorting parameter listed in `URL`
 
-| Element                       | Action     | format                           | verbe  | exemple                              |
+| Element                       | Action     | Format                           | Verb   | example                              |
 |-------------------------------|------------|----------------------------------|--------|--------------------------------------|
-| Liste                         | Chargement | /entities                        | GET    | /commandes                           |
-| Recherche                     | Chargement | /entities                        | POST   | /commandes?order=desc                |
-| Entité  portant le sujet      | Chargement | /entities/:id                    | GET    | /commandes/123                       |
-| Partie d'une entité           | Chargement | /entities/:id/sub-enitity-detail | GET    | /commandes/123/address               |
-| Liste d'une entité            | Chargement | /entities/:id/sub-enitites       | GET    | /commandes/123/transaction-lines     |
-| Element d'une liste d'entite  | Chargement | /entities/:id/sub-enitites/:sid  | GET    | /commandes/123/transaction-lines/998 |
-| Création d'une entité         | Création   | /entities                        | POST   | /commandes                           |
+| Liste                         | Load       | /entities                        | GET    | /commandes                           |
+| Recherche                     | Load       | /entities                        | POST   | /commandes?order=desc                |
+| Entité  portant le sujet      | Load       | /entities/:id                    | GET    | /commandes/123                       |
+| Partie d'une entité           | Load       | /entities/:id/sub-enitity-detail | GET    | /commandes/123/address               |
+| Liste d'une entité            | Load       | /entities/:id/sub-enitites       | GET    | /commandes/123/transaction-lines     |
+| Element d'une liste d'entite  | Load       | /entities/:id/sub-enitites/:sid  | GET    | /commandes/123/transaction-lines/998 |
+| Création d'une entité         | Creation   | /entities                        | POST   | /commandes                           |
 | Mise à jour d'une entité      | Update     | /entities/:id                    | PUT    | /commandes/123                       |
-| Suppression d'une entité      | Suppression| /entities/:id                    | DELETE | /commandes/123                       |
+| Suppression d'une entité      | Delete     | /entities/:id                    | DELETE | /commandes/123                       |
 | Action sur une entité         | Action     | /entities/:id/_action           | POST   | /commandes/123/_export              |
