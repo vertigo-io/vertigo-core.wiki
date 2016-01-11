@@ -1,6 +1,6 @@
 #Vertigo
 
-A Simple Java Starter  kit for **real projects**.
+A Simple Java Starter  kit for **real-life projects**.
 
 Its main purpose is to publish simple and homogeneous APIs over more complex libraries.
 
@@ -25,7 +25,9 @@ __Vertigo__ is splitted into modules.
 ## vertigo-core
 Build and configure your own modules with 
 
-* a set of usefull elements such as assertion, option
+* a set of useful elements such as asserti
+***
+on, option
 * a fast, simple and lightweight Dependency Injection
  
 
@@ -34,10 +36,10 @@ A set of common tools
 
 * __analytics__ : track your process calls, time & errors
 * __cache__ : keep your objects in memory to improve performance
-* __codec__ : transform object into another. (main builtin : HTML, SHA1, Base64, Compress, Serialize) 
-* __config__ : read configs for your application (overridable, externalizable, aggregate multiple configs)
+* __codec__ : transform an object into another. (main builtin : HTML, SHA1, Base64, Compress, Serialize) 
+* __config__ : read configuration resources (overridable, externalizable, aggregate multiple configs)
 * __parser__ : a simple parser for your [DSL](http://en.wikipedia.org/wiki/Domain-specific_language)
-* __resource__ : a simple access to resource (builtin : lookup into classpath, webapp, filesystem with relative or absolute path)
+* __resource__ : a simple access to resources (builtin : lookup into classpath, webapp, filesystem with relative or absolute path)
 * __script__ : execute String like script (because sometimes you need to merge code and data)
 
 
