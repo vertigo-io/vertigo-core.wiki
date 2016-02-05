@@ -1,3 +1,9 @@
+# from 0.9.0 to 0.9.1
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+_Renaming tool doesn't do all renames, you should do them manually !_
+
+
+
 # from 0.8.3 to 0.9.0
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 _Renaming tool doesn't do all renames, you should do them manually !_
