@@ -1,7 +1,11 @@
 # from 0.9.0 to 0.9.1
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
-_Renaming tool doesn't do all renames, you should do them manually !_
 
+* Added `boolean serializeElements` to DataStoreConfig, you could set it to true by default (false on big/unmodifiable list). And removed `noSerialization` from CachePlugin implementations.
+* Removed SortState. It's simpler : juste a fieldName and an order desc/asc. Its always case insensitive and null first.
+* Renamed `get(uri)` to `read(uri)` on FileStore
+* Renamed `getList(uri)` to `readAll(uri)` on DataStore
+* VSecurityException are now checked exception
 
 
 # from 0.8.3 to 0.9.0
