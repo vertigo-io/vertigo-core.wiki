@@ -4,9 +4,32 @@
 * Added `boolean serializeElements` to DataStoreConfig, you could set it to true by default (false on big/unmodifiable list). And removed `noSerialization` from CachePlugin implementations.
 * Removed SortState. It's simpler : juste a fieldName and an order desc/asc. Its always case insensitive and null first.
 * Renamed `get(uri)` to `read(uri)` on FileStore
-* Renamed `getList(uri)` to `readAll(uri)` on DataStore
-* VSecurityException are now checked exception
+* Removed TextFile. You should create one on your project if need it (but think about it, it's pretty useless)
+[TextFile.java](https://github.com/KleeGroup/vertigo/blob/vertigo-0.9.0/vertigo-dynamo-impl/src/main/java/io/vertigo/dynamo/impl/file/model/TextFile.java)
 
+* Removed `initClass=ManagerInitializer` into managers.xml files. Now you should add them into a `<init>` tag at the end of <config> tag.
+Like this : 
+```Xml
+<init>
+  <initializer class="lollipop.boot.DataBaseInitializer"/>
+  <initializer class="lollipop.boot.MasterDataInitializer"/>
+  <initializer class="lollipop.boot.I18nRessourcesInitializer"/>		
+</init>
+```
+* Removed `inheritance` into managers.xml files
+* Renamed `EventManager` to EventBusManager
+* Removed WorkManager. (in fact moved into another vertigo module, not released yet)
+* Renamed io.vertigo.vega.plugins.webservice.instrospector.annotations.AnnotationsWebServiceIntrospectorPlugin to io.vertigo.vega.plugins.webservice.scanner.annotations.AnnotationsWebServiceScannerPlugin
+* Removed MockConnectionProviderPlugin use io.vertigo.dynamo.plugins.database.connection.c3p0.C3p0ConnectionProviderPlugin instead.
+Need c3p0 dependency in pom.xml:
+```Xml
+<dependency>
+  <groupId>com.mchange</groupId>
+  <artifactId>c3p0</artifactId>
+  <version>0.9.5.2</version>
+  <scope>test</scope>
+</dependency>
+```
 
 # from 0.8.3 to 0.9.0
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
