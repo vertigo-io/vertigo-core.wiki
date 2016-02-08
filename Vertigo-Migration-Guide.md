@@ -32,7 +32,7 @@ Need c3p0 dependency in pom.xml:
 ```
 
 * [Vega] Refactored JsonSerializer for FacetedQueryResultJson v2		
-**Watch out the new search API : **
+**Watch out the new search API :**
 
 Before:
 ```Json
