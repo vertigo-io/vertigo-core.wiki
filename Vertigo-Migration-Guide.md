@@ -31,6 +31,56 @@ Need c3p0 dependency in pom.xml:
 </dependency>
 ```
 
+* [Vega] Refactored JsonSerializer for FacetedQueryResultJson v2		
+**Watch out the new search API : **
+
+Before:
+```Json
+{
+    "groups": {
+        "composer": [ {...composers}, ... ],
+        "actor": [ {...actors}, ... ],
+        "producer": [ {...producers}, ... ]
+    },
+    "facets": {
+        "FCT_PEOPLE_TITLE": {
+            "f":200,
+            "m": 275
+        },
+        "FCT_PEOPLE_PROFESSION": {
+            "composer": 46,
+            "actor": 355,
+            "producer": 74
+        }
+    },
+    "totalCount": 475
+}
+```
+
+After:
+```Json
+{
+    "groups": [
+        { "composer" :[ {...composers}, ... ] },
+        { "actor" :[ {...actors}, ... ] }
+        { "producer" :[ {...producers}, ... ] }
+    ],
+    "facets": [
+    		{ "FCT_PEOPLE_TITLE":[ 
+    			{ "f":200 },
+    			{ "m":275 }] 
+    		},
+    		{ "FCT_PEOPLE_PROFESSION":[ 
+    			{ "composer":46 },
+    			{ "actor":355 },
+    			{ "producer":74 }] 
+    		}
+    ],
+    "totalCount": 475
+}
+```
+
+
 # from 0.8.3 to 0.9.0
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 _Renaming tool doesn't do all renames, you should do them manually !_
