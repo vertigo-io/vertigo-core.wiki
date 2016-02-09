@@ -32,7 +32,7 @@ Need c3p0 dependency in pom.xml:
 ```
 
 * [Dynamo] FileManager add a daemon in order to purge TempFiles. __DaemonManager is mandatory when FileManager was used__.
-
+* SearchLoader change chunk api, and now return a `Iterable<Option<SearchChunk<K>>>` it's a really simple change to do, just to say that `hasNext` isn't reliable before `next` was called.
 * [Vega] Refactored JsonSerializer for FacetedQueryResultJson v2		
 **Watch out the new search API :**
 
