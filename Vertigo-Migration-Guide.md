@@ -31,6 +31,8 @@ Need c3p0 dependency in pom.xml:
 </dependency>
 ```
 
+* [Dynamo] FileManager add a daemon in order to purge TempFiles. __DaemonManager is mandatory when FileManager was used__.
+
 * [Vega] Refactored JsonSerializer for FacetedQueryResultJson v2		
 **Watch out the new search API :**
 
