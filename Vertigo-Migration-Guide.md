@@ -82,6 +82,7 @@ After:
 }
 ```
 
+* Renamed storeName of TaskDefinition to dataSpace
 
 # from 0.8.3 to 0.9.0
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
