@@ -1,6 +1,8 @@
 # from 0.9.0 to 0.9.1
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 
+__Important__ : Use v0.9.1a for vertigo quarto. (0.9.1 have a buggy pom.xml)
+
 * Added `boolean serializeElements` to DataStoreConfig, you could set it to true by default (false on big/unmodifiable list). And removed `noSerialization` from CachePlugin implementations.
 * Removed SortState. It's simpler : juste a fieldName and an order desc/asc. Its always case insensitive and null first.
 * Renamed `get(uri)` to `read(uri)` on FileStore
