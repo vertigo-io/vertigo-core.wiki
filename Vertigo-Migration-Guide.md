@@ -1,3 +1,13 @@
+# from 0.9.1 to 0.9.2
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+* [Core] Aligned vertigo Option api to JDK api. You could use the rename tool, in order to rename previous Option api to the new one rename (`isPresent`, `ofNullable`, `orElse`, `of`, `none`). Note that isEmpty is deprecated and hasn't equivalent in jdk api, replace it by !otp.isPresent()
+* [Core] Splitted App and autoCloseable. You should use try(new AutoCloseableApp() { } in unit tests
+* [Dynamo] Renamed DAOBroker to DAO
+* [Dynamo] Renamed CRUD methods. You should replace some method name `get => read` and `getList => findAll`
+* [Dynamo] Search FacetedQueryResult json v3 (#59). You could select your api version by the parameter `searchApiVersion` param on `GoogleJsonEngine` component in your managers.xml. Added Highlight for search results in FacetedQueryResult json v4
+* [Dynamo] Renamed methods : `toUrn` to `urn`
+* [Dynamo] Create URI public on `DtObjectUtil`
+
 # from 0.9.0 to 0.9.1
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 
