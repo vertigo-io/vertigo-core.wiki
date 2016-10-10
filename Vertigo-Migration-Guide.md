@@ -1,3 +1,19 @@
+# from 0.9.2 to 0.9.3
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+* __[All] Updated to JDK 8__ : Change your JRE in your pom.xml, project IDE config, compile, ant execution, etc...
+* __[All] Renamed vertigo Option to jdk Optional__
+* __[Dynamo] Split DtObject as Entity (persistent) and simple DtObject (non persistent)__ : 
+ * Now persistent property on DtObject aren't usefull. Persistent object had a key, other have none.
+ * Key are mandatory on Entity and forbidden on DtObject
+ * `persistent` property on DtObject should be removed. Add a key field if `persistent:"true"`, remove key field if `persistent:"false"`
+ * URI are URI of Entity : Replace `URI<D extends DtObject>` by `URI<E extends Entity>`
+
+* [Dynamo] AbstractSqlSearchLoader constructor take VTransactionManager, should be added in specific SearchLoaders
+* [Dynamo] SearchLoader should implements  `loadData(final SearchChunk<Person> searchChunk)` instead of `loadData(final List<URI<Utilisateur>> uris)`
+
+
+
+
 # from 0.9.1 to 0.9.2
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 * [Core] Aligned vertigo Option api to JDK api. You could use the rename tool, in order to rename previous Option api to the new one rename (`isPresent`, `ofNullable`, `orElse`, `of`, `none`). Note that isEmpty is deprecated and hasn't equivalent in jdk api, replace it by !otp.isPresent()
