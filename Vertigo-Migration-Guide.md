@@ -7,10 +7,9 @@
  * Key are mandatory on Entity and forbidden on DtObject
  * `persistent` property on DtObject should be removed. Add a key field if `persistent:"true"`, remove key field if `persistent:"false"`
  * URI are URI of Entity : Replace `URI<D extends DtObject>` by `URI<E extends Entity>`
-
 * [Dynamo] AbstractSqlSearchLoader constructor take VTransactionManager, should be added in specific SearchLoaders
 * [Dynamo] SearchLoader should implements  `loadData(final SearchChunk<Person> searchChunk)` instead of `loadData(final List<URI<Utilisateur>> uris)`
-
+* [Dynamo] DtListProcessor is now typed, should create a DtListProcessor with type like `collectionsManager.<MyObj>createDtListProcessor()`
 
 
 
