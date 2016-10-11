@@ -10,7 +10,26 @@
 * [Dynamo] AbstractSqlSearchLoader constructor take VTransactionManager, should be added in specific SearchLoaders
 * [Dynamo] SearchLoader should implements  `loadData(final SearchChunk<Person> searchChunk)` instead of `loadData(final List<URI<Utilisateur>> uris)`
 * [Dynamo] DtListProcessor is now typed, should create a DtListProcessor with type like `collectionsManager.<MyObj>createDtListProcessor()`
-* [Dynamo] __Moved ExportManagerImpl to quarto__
+* [Dynamo] Moved ExportManagerImpl to quarto
+* [Dynamo] Updated ElasticSearch to 2.3.5 : to continue to use ElasticSearch 1.7, you must changes your pom.xml
+
+```XML
+<dependency>
+  <groupId>io.vertigo</groupId>
+  <artifactId>vertigo-dynamo-plugin-elasticsearch_1_7</artifactId>
+  <version>${vertigo.version}</version>
+</dependency>
+```
+and reference the ElasticSearch 1.7 plugins in your managers.xml : (just change the package name)
+```XML
+<plugin class="io.vertigo.dynamo.plugins.search.elasticsearch.transport_1_7.ESTransportSearchServicesPlugin">
+  <param name="servers.names" value="${boot.es.server.names}" />
+  <param name="envIndex" value="${boot.es.env.index}" />
+  <param name="rowsPerQuery" value="50" />
+  <param name="config.file" value="search/elasticsearch.yml" />
+  <param name="cluster.name" value="${boot.es.cluster.name}" />
+</plugin>
+```
 
 
 # from 0.9.1 to 0.9.2
