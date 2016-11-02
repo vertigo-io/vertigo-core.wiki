@@ -12,6 +12,7 @@
 * [Dynamo] DtListProcessor is now typed, should create a DtListProcessor with type like `collectionsManager.<MyObj>createDtListProcessor()`
 * [Dynamo] Moved ExportManagerImpl to quarto
 * [Dynamo] Updated ElasticSearch to 2.3.5 : to continue to use ElasticSearch 1.7, you must changes your pom.xml
+* [Dynamo] ElasticSearch 2.3.5 there is no more standard analyzer by default, for primitive types you should declared an empty analyzer name like `indexType:":integer"`
 
 ```XML
 <dependency>
