@@ -9,6 +9,24 @@
  * URI are URI of Entity : Replace `URI<D extends DtObject>` by `URI<E extends Entity>`
 * [Dynamo] AbstractSqlSearchLoader constructor take VTransactionManager, should be added in specific SearchLoaders
 * [Dynamo] SearchLoader should implements  `loadData(final SearchChunk<Person> searchChunk)` instead of `loadData(final List<URI<Utilisateur>> uris)`
+* [Dynamo] Reindexer job don't start transaction anymore, you should create it in your `SearchLoader::loaData`
+Like
+```Java
+  /** {@inheritDoc} */
+  @Override
+  public List<SearchIndex<Car, Car>> loadData(final SearchChunk<Car> searchChunk) {
+    try (final VTransactionWritable tx = getTransactionManager().createCurrentTransaction()) {
+      final List<SearchIndex<Car, Car>> result = new ArrayList<>();
+      final DtDefinition dtDefinition = DtObjectUtil.findDtDefinition(Car.class);
+      for (final Car car : loadCarList(searchChunk)) {
+        final URI<Car> uri = new URI<>(dtDefinition, car.getId());
+        result.add(SearchIndex.createIndex(indexDefinition, uri, car));
+      }
+      return result;
+    }
+  }
+```
+
 * [Dynamo] DtListProcessor is now typed, should create a DtListProcessor with type like `collectionsManager.<MyObj>createDtListProcessor()`
 * [Dynamo] Moved ExportManagerImpl to quarto
 * [Dynamo] Updated ElasticSearch to 2.3.5 : to continue to use ElasticSearch 1.7, you must changes your pom.xml
@@ -21,7 +39,7 @@
 ```
 and reference the ElasticSearch 1.7 plugins in your managers.xml : (just change the package name)
 ```XML
-<plugin class="io.vertigo.dynamo.plugins.search.elasticsearch.transport_1_7.ESTransportSearchServicesPlugin">
+<plugin class="io.vertigo.dynamo.plugins.search.elasticsearch_1_7.transport.ESTransportSearchServicesPlugin">
   <param name="servers.names" value="${boot.es.server.names}" />
   <param name="envIndex" value="${boot.es.env.index}" />
   <param name="rowsPerQuery" value="50" />
