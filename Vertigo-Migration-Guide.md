@@ -47,6 +47,8 @@ and reference the ElasticSearch 1.7 plugins in your managers.xml : (just change 
   <param name="cluster.name" value="${boot.es.cluster.name}" />
 </plugin>
 ```
+You may need to clear your index directory
+
 * [Dynamo] ElasticSearch 2.3.5 there is no more standard analyzer by default, for primitive types you should declared an empty analyzer name like `indexType:":integer"`
 
 
