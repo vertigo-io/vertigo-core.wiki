@@ -9,6 +9,7 @@
  * URI are URI of Entity : Replace `URI<D extends DtObject>` by `URI<E extends Entity>`
 * [Dynamo] AbstractSqlSearchLoader constructor take VTransactionManager, should be added in specific SearchLoaders
 * [Dynamo] SearchLoader should implements  `loadData(final SearchChunk<Person> searchChunk)` instead of `loadData(final List<URI<Utilisateur>> uris)`
+* [dynamo] SearchLoader should use KeyConcept's URI instead of IndexDtDefinition ones
 * [Dynamo] Reindexer job don't start transaction anymore, you should create it in your `SearchLoader::loaData`
 Like
 ```Java
