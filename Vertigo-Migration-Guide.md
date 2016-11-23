@@ -7,9 +7,10 @@
  * Key are mandatory on Entity and forbidden on DtObject
  * `persistent` property on DtObject should be removed. Add a key field if `persistent:"true"`, remove key field if `persistent:"false"`
  * URI are URI of Entity : Replace `URI<D extends DtObject>` by `URI<E extends Entity>`
+__This change have some impact, keep it in mind if you have some exceptions__ 
 * [Dynamo] AbstractSqlSearchLoader constructor take VTransactionManager, should be added in specific SearchLoaders
 * [Dynamo] SearchLoader should implements  `loadData(final SearchChunk<Person> searchChunk)` instead of `loadData(final List<URI<Utilisateur>> uris)`
-* [dynamo] SearchLoader should use KeyConcept's URI instead of IndexDtDefinition ones
+* [dynamo] SearchLoader should use KeyConcept's URI instead of IndexDtDefinition ones. You may replace `indexDefinition.getIndexDtDefinition()` to `indexDefinition.getKeyConceptDtDefinition()`
 * [Dynamo] Reindexer job don't start transaction anymore, you should create it in your `SearchLoader::loaData`
 Like
 ```Java
