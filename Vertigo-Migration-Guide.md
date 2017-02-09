@@ -420,6 +420,7 @@ Your managers.xml, should now defined these both managers :
   <plugin class="io.vertigo.tempo.plugins.scheduler.basic.BasicSchedulerPlugin" />
 </component>
 ```
+* Renamed withField to addField in quarto ExportSheetBuilder
 
 # from 0.7.4 to 0.7.5
 * Rename KTransaction to VTransaction
