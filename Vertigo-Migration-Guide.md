@@ -1,3 +1,56 @@
+# from 0.9.3 to 0.9.4
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+* Simpler boot declaration in managers.xml. 
+ - Remove all loaderPlugins
+ - Declare Definition providers
+
+Your boot should look like this:
+```XML
+  <boot locales="fr_FR">
+   <plugin class="io.vertigo.core.plugins.resource.classpath.ClassPathResourceResolverPlugin" />
+   <plugin class="io.vertigo.core.plugins.resource.url.URLResourceResolverPlugin" />
+  </boot>
+...
+<module name="definitions">
+<definitions>
+  <provider class="io.vertigo.dynamo.plugins.environment.DynamoDefinitionProvider" >
+   <param name="encoding" value="utf-8" />
+   <resource type ="xmi" path="/project/model/project.xml"/>
+   <resource type="classes" path="my.project.DtDefinitions" />
+   <resource type ="kpr" path="/project/mda/generation.kpr"/>
+  </provider>
+  <provider class="io.vertigo.persona.plugins.security.loaders.SecurityDefinitionProvider" >
+   <resource type="security" path="boot/components/project-auth-config.xml" /> 
+  </provider>
+ </definitions>
+</module>
+```
+* [Dynamo] A DtList can't be optional (especially in Tasks)
+Be sure to make notNull task's attributes of type DtList 
+
+*[Persona] Replaced Security DTD by XSD
+ - Remove the DTD declaration from your security config file
+ - tag <authorisation-config> is now replaced with <authorisationConfig>
+
+* Rename io.vertigo.core.spaces.component.ComponentInitializer in io.vertigo.core.component.ComponentInitializer
+* Rename loadList and getList to findAll
+* Replace FilterCriteriaBuilder with Crieterions
+ For example this code 
+```JAVA
+final FilterCriteriaBuilder<MyEntity> fcb = new FilterCriteriaBuilder<>();
+  fcb.withFilter(MyEntityFields.DCU_ID, dcuId);
+```
+is replaced by 
+```JAVA
+final Criteria<MyEntity> criteria = Criterions.isEqualTo(MyEntityFields.DCU_ID, dcuId);
+```
+
+*[All] Always use WrappedException (wrap & unwrap), and params order changed
+Replace  throw new WrappedException(e); with JAVA throw WrappedException.wrap(e);
+Replace throw WrappedException.wrapIfNeeded(e); with throw WrappedException.wrap(e);
+
+
+
 # from 0.9.2 to 0.9.3
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 * __[All] Updated to JDK 8__ : Change your JRE in your pom.xml, project IDE config, compile, ant execution, etc...
