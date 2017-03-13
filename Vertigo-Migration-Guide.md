@@ -29,7 +29,7 @@ Your boot should look like this:
 * [Dynamo] A DtList can't be optional (especially in Tasks)
 Be sure to make notNull task's attributes of type DtList 
 
-*[Persona] Replaced Security DTD by XSD
+* [Persona] Replaced Security DTD by XSD
  - Remove the DTD declaration from your security config file
  - tag <authorisation-config> is now replaced with <authorisationConfig>
 
@@ -47,7 +47,7 @@ final Criteria<MyEntity> criteria = Criterions.isEqualTo(MyEntityFields.DCU_ID, 
 ```
 You can now chain Criterions with "and" and "or" operators ans operations are extended (see Criterions API)
 
-*[All] Always use WrappedException (wrap & unwrap), and params order changed
+* [All] Always use WrappedException (wrap & unwrap), and params order changed
 Replace  throw new WrappedException(e); with JAVA throw WrappedException.wrap(e);
 Replace throw WrappedException.wrapIfNeeded(e); with throw WrappedException.wrap(e);
 
