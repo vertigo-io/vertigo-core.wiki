@@ -28,6 +28,7 @@ Your boot should look like this:
 ```
 
 * Renamed io.vertigo.lang.Describable to io.vertigo.core.component.Describable
+* Renamed io.vertigo.core.spaces.component.ComponentInfo to io.vertigo.core.component.ComponentInfo
 
 * [Dynamo] A DtList can't be optional (especially in Tasks)
 Be sure to make notNull task's attributes of type DtList 
