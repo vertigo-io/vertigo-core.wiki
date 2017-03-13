@@ -1,7 +1,8 @@
 # from 0.9.3 to 0.9.4
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 * Simpler boot declaration in managers.xml. 
- - Remove all loaderPlugins
+ - Remove all loaderPlugins 
+ - Remove all RegisterPlugins
  - Declare Definition providers
 
 Your boot should look like this:
