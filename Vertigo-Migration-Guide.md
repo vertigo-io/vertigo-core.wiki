@@ -48,8 +48,8 @@ final Criteria<MyEntity> criteria = Criterions.isEqualTo(MyEntityFields.DCU_ID, 
 You can now chain Criterions with "and" and "or" operators ans operations are extended (see Criterions API)
 
 * [All] Always use WrappedException (wrap & unwrap), and params order changed
-Replace  throw new WrappedException(e); with JAVA throw WrappedException.wrap(e);
-Replace throw WrappedException.wrapIfNeeded(e); with throw WrappedException.wrap(e);
+Replace `throw new WrappedException(e);` with `throw WrappedException.wrap(e);`
+Replace `throw WrappedException.wrapIfNeeded(e);` with `throw WrappedException.wrap(e);`
 
 
 
