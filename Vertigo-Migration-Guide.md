@@ -29,6 +29,8 @@ Your boot should look like this:
 
 * Renamed io.vertigo.lang.Describable to io.vertigo.core.component.Describable
 * Renamed io.vertigo.core.spaces.component.ComponentInfo to io.vertigo.core.component.ComponentInfo
+* Renamed io.vertigo.core.component.di.injector.Injector to io.vertigo.core.component.di.injector.DIInjector
+* Renamed io.vertigo.core.spaces.component.ComponentInfo to io.vertigo.core.component.ComponentInfo
 
 * [Dynamo] A DtList can't be optional (especially in Tasks)
 Be sure to make notNull task's attributes of type DtList 
@@ -55,8 +57,24 @@ You can now chain Criterions with "and" and "or" operators ans operations are ex
 Replace `throw new WrappedException(e);` with `throw WrappedException.wrap(e);`
 Replace `throw WrappedException.wrapIfNeeded(e);` with `throw WrappedException.wrap(e);`
 
+*[Dynamo] Refactored Data access (database dialect moved from StoreManager to DataBaseManager)
+ - Use SqlDataStorePlugin instead of OracleDataStorePlugin, PostgresqlDataStorePlugin, etc
+ - Component SqlDataBaseManager must now be declared is the same module as StoreManager
 
-
+Your managers.xml should look like this:
+```XML
+<component api="SqlDataBaseManager" class="io.vertigo.dynamo.impl.database.SqlDataBaseManagerImpl">
+ <plugin class="io.vertigo.dynamo.plugins.database.connection.datasource.DataSourceConnectionProviderPlugin">
+   <param name="source" value="java:/comp/env/jdbc/DataSource" />
+   <param name="classname" value="io.vertigo.dynamo.impl.database.vendor.postgresql.PostgreSqlDataBase" />
+  </plugin>
+</component>
+<component api="StoreManager" class="io.vertigo.dynamo.impl.store.StoreManagerImpl" >
+  <plugin class="io.vertigo.dynamo.plugins.store.datastore.sql.SqlDataStorePlugin">
+   <param name="sequencePrefix" value="SEQ_" />
+  </plugin>
+</component>
+```
 
 
 # from 0.9.2 to 0.9.3
