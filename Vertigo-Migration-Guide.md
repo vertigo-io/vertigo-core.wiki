@@ -3,9 +3,9 @@ __Warning : You must use 0.9.4a version of Studio module !!__
 
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 * Simpler boot declaration in managers.xml. 
- - Remove all loaderPlugins 
- - Remove all RegisterPlugins
- - Declare Definition providers
+  - Remove all loaderPlugins 
+  - Remove all RegisterPlugins
+  - Declare Definition providers
 
 Your boot should look like this:
 ```XML
@@ -37,13 +37,14 @@ Your boot should look like this:
 Be sure to make notNull task's attributes of type DtList 
 
 * [Persona] Replaced Security DTD by XSD
- - Remove the DTD declaration from your security config file
- - tag <authorisation-config> is now replaced with <authorisationConfig>
+  - Remove the DTD declaration from your security config file
+  - tag `<authorisation-config>` is now replaced with `<authorisationConfig>`
 
 * Rename io.vertigo.core.spaces.component.ComponentInitializer in io.vertigo.core.component.ComponentInitializer
 * Rename loadList and getList to findAll
 * Replace FilterCriteriaBuilder with Criterions
- For example this code 
+
+For example this code 
 ```JAVA
 final FilterCriteriaBuilder<MyEntity> fcb = new FilterCriteriaBuilder<>();
   fcb.withFilter(MyEntityFields.DCU_ID, dcuId);
@@ -59,8 +60,8 @@ Replace `throw new WrappedException(e);` with `throw WrappedException.wrap(e);`
 Replace `throw WrappedException.wrapIfNeeded(e);` with `throw WrappedException.wrap(e);`
 
 *[Dynamo] Refactored Data access (database dialect moved from StoreManager to DataBaseManager)
- - Use SqlDataStorePlugin instead of OracleDataStorePlugin, PostgresqlDataStorePlugin, etc
- - Component SqlDataBaseManager must now be declared is the same module as StoreManager
+  - Use SqlDataStorePlugin instead of OracleDataStorePlugin, PostgresqlDataStorePlugin, etc
+  - Component SqlDataBaseManager must now be declared is the same module as StoreManager
 
 Your managers.xml should look like this:
 ```XML
