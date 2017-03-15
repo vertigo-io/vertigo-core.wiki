@@ -1,5 +1,6 @@
 # from 0.9.3 to 0.9.4
-__Warning : You must use 0.9.4a version of Studio module !!__
+
+WARN : There is a blocker issue in vertigo-studio use vertigo-studio v0.9.4a
 
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 * Simpler boot declaration in managers.xml. 
