@@ -1,4 +1,6 @@
 # from 0.9.3 to 0.9.4
+__Warning : You must use 0.9.4a version of Studio module !!__
+
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
 * Simpler boot declaration in managers.xml. 
  - Remove all loaderPlugins 
