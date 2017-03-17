@@ -79,7 +79,7 @@ Your managers.xml should look like this:
 </component>
 ```
 
-* Rename io.vertigo.x.impl.`extension` to io.vertigo.x.`extension`.impl for notification, account, comment, workflow, rules
+* Rename io.vertigo.x.impl.`extension` to io.vertigo.x.`extension`.impl for notification, account, comment, rules
 
 
 # from 0.9.2 to 0.9.3
