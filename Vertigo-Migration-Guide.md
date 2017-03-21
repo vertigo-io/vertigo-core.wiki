@@ -60,7 +60,7 @@ You can now chain Criterions with "and" and "or" operators ans operations are ex
 Replace `throw new WrappedException(e);` with `throw WrappedException.wrap(e);`
 Replace `throw WrappedException.wrapIfNeeded(e);` with `throw WrappedException.wrap(e);`
 
-*[Dynamo] Refactored Data access (database dialect moved from StoreManager to DataBaseManager)
+* [Dynamo] Refactored Data access (database dialect moved from StoreManager to DataBaseManager)
   - Use SqlDataStorePlugin instead of OracleDataStorePlugin, PostgresqlDataStorePlugin, etc
   - Component SqlDataBaseManager must now be declared is the same module as StoreManager
 
@@ -81,6 +81,7 @@ Your managers.xml should look like this:
 
 * Rename io.vertigo.x.impl.`extension` to io.vertigo.x.`extension`.impl for notification, account, comment, rules
 
+* DefinitionSpace.put(Definition) is now hidden, to add Definitions you should add a DefinitionProvider to your managers.xml. It's get() method may returned your definitions
 
 # from 0.9.2 to 0.9.3
 [**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
