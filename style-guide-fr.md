@@ -16,7 +16,7 @@ Vertigo est basé sur quelques principes de développement.
 
 Et de manière plus opérationnelle...
 - Faire des choix afin de proposer le minimum de méthodes publiques (api simple & concise) 
-- Utiliser des interfaces (programmation par copntrat)
+- Utiliser des interfaces (programmation par contrat)
 - Utiliser les assertions (programmation défensive)
 - Utiliser les options (objets null)
 - Utiliser les builders (objets immuables)
