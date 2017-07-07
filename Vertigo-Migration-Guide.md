@@ -1,8 +1,8 @@
 # from 0.9.4 to 1.0.0
 
 A new renaming tool, more powerfull but still in beta is now available.
-[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/https://github.com/KleeGroup/vertigo/blob/develop/replace-1.0.0.jar) _(beta)_<br/>
-The file to use to migrate from 0.9.4 to 1.0.0 [here](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/https://github.com/KleeGroup/vertigo/blob/develop/replace-0.9.4-1.0.0.json)
+[**Renaming tool**](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
+The file to use to migrate from 0.9.4 to 1.0.0 [here](https://github.com/KleeGroup/vertigo/raw/develop/replace-0.9.4-1.0.0.json)
 
 ## usage
 
