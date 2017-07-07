@@ -1,18 +1,122 @@
 # from 0.9.4 to 1.0.0
-[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+
+A new renaming tool, more powerfull but still in beta is available.
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/https://github.com/KleeGroup/vertigo/blob/develop/replace-1.0.0.jar) _(beta)_<br/>
+The file to use to migrate from 0.9.4 to 1.0.0 [here](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/https://github.com/KleeGroup/vertigo/blob/develop/replace-0.9.4-1.0.0.json)
+
+## usage
+
+1. open a commandline at the root of your project
+2. put *replace-1.0.0.jar* and *replace-0.9.4-1.0.0.json* (see above for download) at the root of your project
+3. run the following command : java -jar replace-1.0.0.jar replace-0.9.4-1.0.0.json
+4. finish your migration by hand for the things that cannot be scripted (see below for more detail)
 
 * [vertigo] Builder Refactoring (General use is now : ObjectToBuild.builder() )
 * [core] silent => verbose (silently mode by default)
 * [core] replace new Param with Params.of
 * [core] removed withApi(boolean) on moduleConfigBuilder
 * [core] refactoring MessageText and VUserException (use the added shortcut)
+Before
+```JAVA
+throw new VUserException(new MessageText(messageKey,params))
+```
+After
+```JAVA
+throw new VUserException(messageKey, params)
+```
 * [core] removed describable replaced by HealthCheck and HealthManager
 * [core] components are now definition providers to register definitions from a component
 * [core] move components related classes from io.vertigo.lang to io.vertigo.core.component
 * [core] move locale related classes from io.vertigo.lang to io.vertigo.core.locale
+* [core] changed life cycle : Typical changes implied with SearchLoader
+Before
+```java
+public class RobotSearchLoader extends AbstractSqlSearchLoader<Long, Robot, RobotIndex> {
+
+	private final SearchIndexDefinition indexDefinition;
+	@Inject
+	private RobotPAO robotPAO;
+
+	/**
+	 * Construct an instance of RobotSearchLoader.
+	 *
+	 * @param searchManager
+	 * @param taskManager
+	 * @param transactionManager
+	 */
+	@Inject
+	public RobotSearchLoader(final SearchManager searchManager, final TaskManager taskManager,
+			final VTransactionManager transactionManager) {
+		super(taskManager, transactionManager);
+		indexDefinition = searchManager.findIndexDefinitionByKeyConcept(Robot.class);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public List<SearchIndex<Robot, RobotIndex>> loadData(final SearchChunk<Robot> searchChunk) {
+                [...]
+	}
+```
+
+After
+
+```java
+public class RobotSearchLoader extends AbstractSqlSearchLoader<Long, Robot, RobotIndex> implements Activeable {
+	private SearchIndexDefinition indexDefinition;
+	@Inject
+	private RobotPAO robotPAO;
+	
+	private SearchManager searchManager;
+
+	
+
+	/**
+	 * Construct an instance of RobotSearchLoader.
+	 *
+	 * @param searchManager
+	 * @param taskManager
+	 * @param transactionManager
+	 */
+	@Inject
+	public RobotSearchLoader(final SearchManager searchManager, final TaskManager taskManager,
+			final VTransactionManager transactionManager) {
+		super(taskManager, transactionManager);
+		this.searchManager = searchManager;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public List<SearchIndex<Robot, RobotIndex>> loadData(final SearchChunk<Robot> searchChunk) {
+		...
+	}
+
+	@Override
+	public void start() {
+		indexDefinition = searchManager.findIndexDefinitionByKeyConcept(Robot.class);
+	}
+
+	@Override
+	public void stop() {
+		// NOP
+	}
+```
+
 * [account] To keep using the old persona user session replace inheritance of your userSession from UserSession to PersonaUserSession
 * [commons] you must use the @EventBusSubscribed on a component's method to subscribes to an event type
-* [commons] you must use the @EventBusSubscribed on a component's method to subscribes to an event type
+* [commons] you must use the @DaemonScheduled on a component's method to register a daemon
+For example
+ ```JAVA
+@DaemonScheduled(name = "DMN_DAEMON_NAME", periodInSeconds = 60 )
+public void aMethodName() {
+	//method body
+}
+
+@EventBusSubscribed
+public void aMethodName(final TypeOfEvent event) {
+        //method body
+}
+```
+
 * **[dynamo] removed dynamic behaviour on DtDefinition**
 * [dynamo] replacewith by add in FacetedQueryResultBuilder
 * [dynamo] Renamed FacetedQueryResultBuilder to FacetedQueryResultMerger
@@ -22,6 +126,8 @@
 * **[dynamo] remove SqlCallableStatement and out parameters in sql** Use SqlPreparedStatement instead
 * [dynamo] move database in new module : add it to your pom
 * [tempo] remove module (use vertigo-mail and vertigo-orchestra extensions). Two use vertigo-orchestra use the provided [readme](https://github.com/KleeGroup/vertigo-extensions/tree/develop/vertigo-orchestra)
+
+
 
 # from 0.9.3 to 0.9.4
 
