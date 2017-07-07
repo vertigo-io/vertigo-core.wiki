@@ -126,7 +126,27 @@ public void aMethodName(final TypeOfEvent event) {
 * [dynamo] replaced CollectionsManager by Criterions for ranges and value filtering
 * **[dynamo] remove SqlCallableStatement and out parameters in sql** Use SqlPreparedStatement instead
 * [dynamo] move database in new module : add it to your pom
-* [tempo] remove module (use vertigo-mail and vertigo-orchestra extensions). Two use vertigo-orchestra use the provided [readme](https://github.com/KleeGroup/vertigo-extensions/tree/develop/vertigo-orchestra)
+* [tempo] remove module (use vertigo-mail and vertigo-orchestra extensions). Two use vertigo-orchestra use the provided [readme](https://github.com/KleeGroup/vertigo-extensions/tree/develop/vertigo-orchestra) 
+
+1. transform your old Runnable Job class into a *RunnableActivityEngine*
+ before
+```JAVA
+public final class MyJob implements Runnable {
+   ...
+}
+```
+after
+```JAVA
+public final class MyJob extends RunnableActivityEngine {
+   ...
+}
+```
+
+2. use the legacy builder of processDefinition
+```JAVA
+final ProcessDefinition processDefinition = ProcessDefinition.legacyBuilder("PRO_MY_OLD_TEMPO_JOB_NAME", MYJob.class)
+				.build();
+```
 
 
 
