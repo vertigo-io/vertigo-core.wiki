@@ -1,3 +1,28 @@
+# from 0.9.4 to 1.0.0
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+
+* [vertigo] Builder Refactoring (General use is now : ObjectToBuild.builder() )
+* [core] silent => verbose (silently mode by default)
+* [core] replace new Param with Params.of
+* [core] removed withApi(boolean) on moduleConfigBuilder
+* [core] refactoring MessageText and VUserException (use the added shortcut)
+* [core] removed describable replaced by HealthCheck and HealthManager
+* [core] components are now definition providers to register definitions from a component
+* [core] move components related classes from io.vertigo.lang to io.vertigo.core.component
+* [core] move locale related classes from io.vertigo.lang to io.vertigo.core.locale
+* [account] To keep using the old persona user session replace inheritance of your userSession from UserSession to PersonaUserSession
+* [commons] you must use the @EventBusSubscribed on a component's method to subscribes to an event type
+* [commons] you must use the @EventBusSubscribed on a component's method to subscribes to an event type
+* **[dynamo] removed dynamic behaviour on DtDefinition**
+* [dynamo] replacewith by add in FacetedQueryResultBuilder
+* [dynamo] Renamed FacetedQueryResultBuilder to FacetedQueryResultMerger
+* [dynamo] moved criteria from dynamo/store to dynamo/criteria
+* **[dynamo] Removed elasticSearch1_7 plugin (you must switch to 2.4.5)**
+* [dynamo] replaced CollectionsManager by Criterions for ranges and value filtering
+* **[dynamo] remove SqlCallableStatement and out parameters in sql** Use SqlPreparedStatement instead
+* [dynamo] move database in new module : add it to your pom
+* [tempo] remove module (use vertigo-mail and vertigo-orchestra extensions). Two use vertigo-orchestra use the provided [readme](https://github.com/KleeGroup/vertigo-extensions/tree/develop/vertigo-orchestra)
+
 # from 0.9.3 to 0.9.4
 
 WARN : There is a blocker issue in vertigo-studio use vertigo-studio v0.9.4a
