@@ -147,7 +147,13 @@ public final class MyJob extends RunnableActivityEngine {
 final ProcessDefinition processDefinition = ProcessDefinition.legacyBuilder("PRO_MY_OLD_TEMPO_JOB_NAME", MYJob.class)
 				.build();
 ```
+## Nettoyage
 
+Pour les projets devant passer de la version 1.7 à la version 2.4, l'indexType devient obligatoire pour les type String et BigDecimal : 
+
+- Dans la définitions des domains (.ksp) l'index_type pour tous les domaines de type String devient obligatoire => pour un champ VARCHAR de type code utiliser indexType: "code", pour un champ "CLOB" ou "VARCHAR" de type saisie libre utiliser  "text_fr"
+- Dans la définitions des domains (.ksp) l'index_type pour tous les domaines de type BigDecimal devient obligatoire => utiliser un indexType "double".
+- Dans la définitions des domains (.ksp) pour tous les domaines de type Long, l'index_type NE doit PAS être précisé.
 
 
 # from 0.9.3 to 0.9.4
