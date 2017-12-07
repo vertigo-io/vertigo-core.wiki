@@ -14,9 +14,12 @@ The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGro
 * [Dynamo] VFile use Instant instead of Date, you should replaced new Date() by Instant.now()
 * [Dynamo] Type of field has been changed. Now DtObject and DtList aren't a DataType anymore. You could determined them from domain by using !getScope().isPrimitive() and domain.isMultiple().
 * [Dynamo] Refactored createSearchQueryBuilderContact from DAO to support multi selected facets. Now use a SelectedFacetValues object instead of a List<ListFilter>. Common usage with new ArrayList<ListFilter>() could be replaced by SelectedFacetValues.empty().build()
+SelectedFacetValues could be use from WebServices to DAO.
+
 * [Commons] We changed HealthChecked parameters : `feature` for the global feature checked (like DB, Mail, etc...) and `name` for detailled check done.
 With renaming tool, we set feature to "APP", but you should 
 * [Commons] HealthCheck constructor have new parameters : `module` and `feature`
+
 
 # from 0.9.4 to 1.0.0
 
