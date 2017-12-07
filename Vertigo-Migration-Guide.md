@@ -1,3 +1,23 @@
+# from 1.0.0 to 1.1.0
+
+[**Renaming tool**](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
+The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0-1.1.0.json)
+
+## usage
+
+1. open a commandline at the root of your project
+2. put *replace-1.0.0.jar* and *replace-1.0.0-1.1.0.json* (see above for download) at the root of your project
+3. run the following command : java -jar replace-1.0.0.jar replace-1.0.0-1.1.0.json
+4. finish your migration by hand for the things that cannot be scripted (see below for more detail)
+
+## more detail
+* [Dynamo] VFile use Instant instead of Date, you should replaced new Date() by Instant.now()
+* [Dynamo] Type of field has been changed. Now DtObject and DtList aren't a DataType anymore. You could determined them from domain by using !getScope().isPrimitive() and domain.isMultiple().
+* [Dynamo] Refactored createSearchQueryBuilderContact from DAO to support multi selected facets. Now use a SelectedFacetValues object instead of a List<ListFilter>. Common usage with new ArrayList<ListFilter>() could be replaced by SelectedFacetValues.empty().build()
+* [Commons] We changed HealthChecked parameters : `feature` for the global feature checked (like DB, Mail, etc...) and `name` for detailled check done.
+With renaming tool, we set feature to "APP", but you should 
+* [Commons] HealthCheck constructor have new parameters : `module` and `feature`
+
 # from 0.9.4 to 1.0.0
 
 A new renaming tool, more powerfull but still in beta is now available.
