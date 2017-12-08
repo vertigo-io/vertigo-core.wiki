@@ -16,6 +16,30 @@ The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGro
 * [Dynamo] Refactored createSearchQueryBuilderContact from DAO to support multi selected facets. Now use a SelectedFacetValues object instead of a List<ListFilter>. Common usage with new ArrayList<ListFilter>() could be replaced by SelectedFacetValues.empty().build()
 SelectedFacetValues could be use from WebServices to DAO.
 
+* [Dynamo] changed syntax of parameters in TaskEngineProcBatch : the fake '.0' must be removed
+
+ before : 
+```
+create Task TK_INSERT_COUNTRIES_BATCH {
+    className : "io.vertigo.dynamox.task.TaskEngineProcBatch"
+        request : "
+        	INSERT INTO MY_COUNTRY (COU_ID, NAME) values (#COUNTRY_LIST.0.COU_ID#, #COUNTRY_LIST.0.NAME#) 
+			"
+	attribute COUNTRY_LIST	 	{domain : DO_DT_COUNTRY_DTC		notNull:"true" 	inOut :"in"}
+}
+``` 
+
+ after :
+```
+create Task TK_INSERT_COUNTRIES_BATCH {
+    className : "io.vertigo.dynamox.task.TaskEngineProcBatch"
+        request : "
+        	INSERT INTO MY_COUNTRY (COU_ID, NAME) values (#COUNTRY_LIST.COU_ID#, #COUNTRY_LIST.NAME#) 
+			"
+	attribute COUNTRY_LIST	 	{domain : DO_DT_COUNTRY_DTC		notNull:"true" 	inOut :"in"}
+}
+```
+
 * [Commons] We changed HealthChecked parameters : `feature` for the global feature checked (like DB, Mail, etc...) and `name` for detailled check done.
 With renaming tool, we set feature to "APP", but you should 
 * [Commons] HealthCheck constructor have new parameters : `module` and `feature`
