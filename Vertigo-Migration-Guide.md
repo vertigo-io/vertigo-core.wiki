@@ -2,20 +2,14 @@
 
 [**Renaming tool**](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
 The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0-1.1.0.json)
+See previous migration to see usage : [Usage](#usage-1)
 
-## usage
-
-1. open a commandline at the root of your project
-2. put *replace-1.0.0.jar* and *replace-1.0.0-1.1.0.json* (see above for download) at the root of your project
-3. run the following command : java -jar replace-1.0.0.jar replace-1.0.0-1.1.0.json
-4. finish your migration by hand for the things that cannot be scripted (see below for more detail)
-
-## more detail
+## Detail
 * [Dynamo] VFile use Instant instead of Date, you should replaced new Date() by Instant.now()
 * [Dynamo] Type of field has been changed. Now DtObject and DtList aren't a DataType anymore. You could determined them from domain by using !getScope().isPrimitive() and domain.isMultiple().
 * [Dynamo] Refactored createSearchQueryBuilderContact from DAO to support multi selected facets. Now use a SelectedFacetValues object instead of a List<ListFilter>. Common usage with new ArrayList<ListFilter>() could be replaced by SelectedFacetValues.empty().build()
-SelectedFacetValues could be use from WebServices to DAO.
-
+SelectedFacetValues could be use from WebServices params to DAO.
+If necessary `UiSelectedFacet` api have a `toSelectedFacetValues` method.
 * [Dynamo] changed syntax of parameters in TaskEngineProcBatch : the fake '.0' must be removed
 
  before : 
@@ -43,6 +37,13 @@ create Task TK_INSERT_COUNTRIES_BATCH {
 * [Commons] We changed HealthChecked parameters : `feature` for the global feature checked (like DB, Mail, etc...) and `name` for detailled check done.
 With renaming tool, we set feature to "APP", but you should 
 * [Commons] HealthCheck constructor have new parameters : `module` and `feature`
+
+* [Dynamo] Update ElasticSearch to 5.6, and Lucene to 6.6.0
+This update need some reworks in your project due to a lots of api breaking changes in ElasticSearch.
+- keyword fields aren't tokenized by definition : now you can't use an analyzer for them anymore : you must use a normalizer instead.
+- fields are managed in a new way in ES and can't be use for facet if not configured to (not a FieldData by default in ES). We extends indexType params in domain's definitions to support a `facetable` parameter, it must be use for fields in facets.
+- We added a `sortable` parameter in indexType. This add a duplication of the value with a keyword normalizer. This new field is named from the source field and the `.keyword` suffix. Vertigo switch automatically to this keyword field when necessary for sort or facet. 
+This replace the previous usage of copy field for sort field. Copy fields could be use for aggregate many field in one.
 
 
 # from 0.9.4 to 1.0.0
