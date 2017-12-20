@@ -45,6 +45,7 @@ This update need some reworks in your project due to a lots of api breaking chan
 - We added a `sortable` parameter in indexType. This add a duplication of the value with a keyword normalizer. This new field is named from the source field and the `.keyword` suffix. Vertigo switch automatically to this keyword field when necessary for sort or facet. 
 This replace the previous usage of copy field for sort field. Copy fields could be use for aggregate many field in one.
 
+* [Vega] Some renames link to Search's rework. in WebServices API, UiListState should be replace by DtListState. And UiSelectedFacets should be replace by SelectedFacetValues.
 
 # from 0.9.4 to 1.0.0
 
