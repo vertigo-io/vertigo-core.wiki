@@ -28,7 +28,7 @@ You simply declare Web-service by annotation on a simple Facade class of busines
 
 ## Quick start
 1\. Your services class should be declared as a vertigo component  
-2\. It has to implement `RestfulService`  
+2\. It has to implement [WebServices](https://github.com/KleeGroup/vertigo/blob/master/vertigo-vega-api/src/main/java/io/vertigo/vega/webservice/WebServices.java)  
 3\. Add some annotations to your service method, like:   
 ```Java 
 @AnonymousAccessAllowed 
@@ -38,8 +38,9 @@ You simply declare Web-service by annotation on a simple Facade class of busines
 5\. Start your application  
 6\. **It's done**. Just call your Web-service :  [http//:localhost:8088/anonymousTest] (http//:localhost:8088/anonymousTest)
 
-An embedded service `SwaggerRestServices` gives you a useful view of all available services.
+An embedded WebService class [SwaggerWebServices](https://github.com/KleeGroup/vertigo/blob/master/vertigo-vega-impl/src/main/java/io/vertigo/vega/impl/webservice/catalog/SwaggerWebServices.java)  gives you a useful view of all available services.
 Just call  [http//:localhost:8088/swaggerUi] (http//:localhost:8088/swaggerUi)
+Or for Api : [http//:localhost:8088/swaggerApi] (http//:localhost:8088/swaggerUi)
 
 ***
 
@@ -93,6 +94,71 @@ Result :
 			"firstName":"Marie"
 		},
 	"testLong":12
+}
+```
+
+### Exceptions handler
+In case of exceptions, a HTTP code is fixed and a standard Json result is send. There is not much informations for security reason (no stacktrace for example)
+```Json
+{
+  "globalErrors": "Error message or simple class name"
+}
+```
+
+If a user exception is send (user input or business error), the message is more complete :
+```Json
+{
+  "globalErrors": [ "list of error messages", ...],
+  "globalWarnings": [ "list of warning messages", ...],
+  "globalInfos": [ "list of infos messages", ...],
+  "globalSuccess": [ "list of success messages", ...],
+	
+  "fieldErrors": { 
+    "field1": [ "list of error messages for this field", ...], 
+    "field2": [ ... ], 
+    ... 
+  },
+  "fieldWarnings": { /* same structure than fieldErrors but for warnings */ },
+  "fieldInfos": { /* same structure than fieldErrors but for infos */ },
+
+  "objectFieldErrors": { 
+    "object1": { 
+      "field1": [ "list of error messages for this field", ... ],
+      "field2": [ ... ],
+      ... 
+    },
+    "object2": { 
+      "field1": [ "list of error messages for this field", ... ],
+      ... 
+    },                        
+  "objectFieldWarnings": { /* same structure than objectFieldErrors but for warnings */ },
+  "objectFieldInfos": { /* same structure than objectFieldErrors but for infos*/ },
+}
+```
+
+For Object message, the name of object is the same than the name in request. For object in a list, the name used is : 
+`name of the list in request`+ `idx` + index in list (start at 0)
+Example : 
+```Json
+Request : 
+{ 
+  "persons" : [
+    { "name":"Julius", "isValid":"true" },
+    { "name":"Bob", "isValid":"true" },
+    { "name":"Elmond", "isValid":"false" },
+    { "name":"Mark", "isValid":"false" }
+  ]
+}
+
+Response : 
+{
+  "objectFieldErrors": { 
+    "persons.idx2": { 
+      "isValid": [ "personn must be valid" ]
+    },
+    "persons.idx3": { 
+      "isValid": [ "personn must be valid" ],
+    }
 }
 ```
 
