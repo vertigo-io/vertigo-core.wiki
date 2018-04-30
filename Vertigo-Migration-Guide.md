@@ -1,3 +1,7 @@
+# from 1.1.0 to 1.1.1
+
+This is a minor release with several fixes. We encourage you to update to this version.
+
 # from 1.0.0 to 1.1.0
 
 [**Renaming tool**](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
