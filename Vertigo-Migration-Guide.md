@@ -1,3 +1,8 @@
+# from 1.1.1 to 1.1.2
+
+This is a minor release with several fixes. We encourage you to update to this version.
+Use this version for use in a java9+ project.
+
 # from 1.1.0 to 1.1.1
 
 This is a minor release with several fixes. We encourage you to update to this version.
