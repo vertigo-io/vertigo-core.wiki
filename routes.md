@@ -8,7 +8,7 @@
 | Element                       | Action     | Format                           | Verb   | example                              |
 |-------------------------------|------------|----------------------------------|--------|--------------------------------------|
 | Liste                         | Load       | /entities                        | GET    | /commandes                           |
-| Recherche                     | Load       | /entities                        | POST   | /commandes?order=desc                |
+| Recherche                     | Load       | /entities/_search                | POST   | /commandes/_search?order=desc                |
 | Entité  portant le sujet      | Load       | /entities/:id                    | GET    | /commandes/123                       |
 | Partie d'une entité           | Load       | /entities/:id/sub-enitity-detail | GET    | /commandes/123/address               |
 | Liste d'une entité            | Load       | /entities/:id/sub-enitites       | GET    | /commandes/123/transaction-lines     |
