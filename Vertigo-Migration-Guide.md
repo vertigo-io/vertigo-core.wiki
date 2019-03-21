@@ -1,7 +1,7 @@
 # from 1.1.3 to 2.0.0
 
 
-**[database,dynamo,studio] remove hibernate support**
+* __[database,dynamo,studio] remove hibernate support__
 
 * [core] added conditions to filter abstract classes with discovery
 * [core] Possibility to have an optional parameter in the configuration
