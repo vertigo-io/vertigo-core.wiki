@@ -1,8 +1,9 @@
 # from 1.1.3 to 2.0.0
 
+[**Renaming tool**](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
+The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.1.3-2.0.0.json)
 
 * __[database,dynamo,studio] remove hibernate support__
-
 * [core] added conditions to filter abstract classes with discovery
 * [core] Possibility to have an optional parameter in the configuration
 * [core] tests in junit 5 (AbstractTestCaseJU4 is now deprecated use AbstractTestCaseJU5)
@@ -41,7 +42,6 @@
 * [vega] Removed deprecated UiListState
 * [studio] multi file for sql init of staticmasterdatas 
 * [studio] dt objects can be splitted by feature
-
 * [all] update dependencies
 log4j2 2.11.0 -> 2.11.2 ; cglib-nodep 3.2.6 -> 3.2.10 ; gson 2.8.2 -> 2.8.5 ; c3p0 0.9.5.2 -> 0.9.5.3 ; janino	3.0.8 -> 3.0.12 ; ehcache 2.10.4 -> 2.10.6  ; berkleydb sleepycat je 7.5.11 -> 18.3.12 ; rest-assured 3.0.7 -> 3.3.0 ; freemarker 2.3.23 -> 2.3.28 ; javax-mail 1.6.0 -> 1.6.2 ; h2 1.4.196 -> 1.4.199 ; struts2 2.5.16 -> 2.5.20 ; fr.opensagres.xdocreport.converter.odt.odfdom 2.0.1 -> 2.0.2 ; fr.opensagres.xdocreport.converter.docx.xwpf 2.0.1 -> 2.0.2 ; org.apache.poi 3.16 -> 4.0.1
 
