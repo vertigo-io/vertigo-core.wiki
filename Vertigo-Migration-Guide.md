@@ -3,47 +3,47 @@
 
 **[database,dynamo,studio] remove hibernate support**
 
-[core] added conditions to filter abstract classes with discovery
-[core] Possibility to have an optional parameter in the configuration
-[core] tests in junit 5 (AbstractTestCaseJU4 is now deprecated use AbstractTestCaseJU5)
-[core] add yaml configuration with flippable features
-[core] remove deprecated Date DataType + remove all use of java.util.Date
-[core] More specific temp dir for TempFiles
-[database] add timeseries in database module
-[dynamo] key is replaced by id in ksp
-[dynamo] URI is replaced by UID
-[dynamo] Made FacetedQueryResult serializable
-[dynamo] Modified date pattern for es query (breaking change)
-[dynamo] localdate support in query
-[dynamo] es : added optional param for embeded
-[dynamo] Fixed reindexall task when removed old elements
-[dynamo] Fixed index urn type (bug on removeAll)
-[dynamo] From io.File to nio.Path
-[dynamo] DtListState.of
-[dynamo] Changed default charset ok Ksp loader from iso-8859-1 to utf-8
-[dynamo] Fixed Search user DSL to escape bad syntax instead of VUser
-[dynamo] remove es 2.4 plugin
-[dynamo] Added ElasticSearch plugin for v5.6
-[dynamo] Upgraded ES version from 5.6.8 to 6.6.0, and Lucene from 6.6.1 to 7.6.0
-[dynamo] Added clustering to CollectionsManager
-[account] allow comments in textauthentication plugin
-[account] Fixed account store plugin and null value
-[account] Need a formatter on ID for convertion
-[account] Removed deprecated persona VSecurityManager
-[account] Removed definition prefix from authorization aspect
-[vega] Added support of '.' in exclude and include fieldname
-[vega] Added Instant and LocalDate support to SwaggerApi
-[vega] UID Json encoding now send only key part, and use generics for found entity class
-[vega] Set attribute 'SessionExpired' true in case of session expiration
-[vega] Fixed iterator of uiListModifiable : remove change the expected count
-[vega] Inactive CacheControlFilter when Cache-Control header is already set
-[vega] Removed securityCheck of URL : may use @secured on WS
-[vega] Removed deprecated UiListState
-[studio] multi file for sql init of staticmasterdatas 
-[studio] dt objects can be splitted by feature
+- [core] added conditions to filter abstract classes with discovery
+- [core] Possibility to have an optional parameter in the configuration
+- [core] tests in junit 5 (AbstractTestCaseJU4 is now deprecated use AbstractTestCaseJU5)
+- [core] add yaml configuration with flippable features
+- [core] remove deprecated Date DataType + remove all use of java.util.Date
+- [core] More specific temp dir for TempFiles
+- [database] add timeseries in database module
+- [dynamo] key is replaced by id in ksp
+- [dynamo] URI is replaced by UID
+- [dynamo] Made FacetedQueryResult serializable
+- [dynamo] Modified date pattern for es query (breaking change)
+- [dynamo] localdate support in query
+- [dynamo] es : added optional param for embeded
+- [dynamo] Fixed reindexall task when removed old elements
+- [dynamo] Fixed index urn type (bug on removeAll)
+- [dynamo] From io.File to nio.Path
+- [dynamo] DtListState.of
+- [dynamo] Changed default charset ok Ksp loader from iso-8859-1 to utf-8
+- [dynamo] Fixed Search user DSL to escape bad syntax instead of VUser
+- [dynamo] remove es 2.4 plugin
+- [dynamo] Added ElasticSearch plugin for v5.6
+- [dynamo] Upgraded ES version from 5.6.8 to 6.6.0, and Lucene from 6.6.1 to 7.6.0
+- [dynamo] Added clustering to CollectionsManager
+- [account] allow comments in textauthentication plugin
+- [account] Fixed account store plugin and null value
+- [account] Need a formatter on ID for convertion
+- [account] Removed deprecated persona VSecurityManager
+- [account] Removed definition prefix from authorization aspect
+- [vega] Added support of '.' in exclude and include fieldname
+- [vega] Added Instant and LocalDate support to SwaggerApi
+- [vega] UID Json encoding now send only key part, and use generics for found entity class
+- [vega] Set attribute 'SessionExpired' true in case of session expiration
+- [vega] Fixed iterator of uiListModifiable : remove change the expected count
+- [vega] Inactive CacheControlFilter when Cache-Control header is already set
+- [vega] Removed securityCheck of URL : may use @secured on WS
+- [vega] Removed deprecated UiListState
+- [studio] multi file for sql init of staticmasterdatas 
+- [studio] dt objects can be splitted by feature
 
-[all] update dependencies
-      log4j2 2.11.0 -> 2.11.2 ; cglib-nodep 3.2.6 -> 3.2.10 ; gson 2.8.2 -> 2.8.5 ; c3p0 0.9.5.2 -> 0.9.5.3 ; janino	3.0.8 -> 3.0.12 ; ehcache 2.10.4 -> 2.10.6  ; berkleydb sleepycat je 7.5.11 -> 18.3.12 ; rest-assured 3.0.7 -> 3.3.0 ; freemarker 2.3.23 -> 2.3.28 ; javax-mail 1.6.0 -> 1.6.2 ; h2 1.4.196 -> 1.4.199 ; struts2 2.5.16 -> 2.5.20 ; fr.opensagres.xdocreport.converter.odt.odfdom 2.0.1 -> 2.0.2 ; fr.opensagres.xdocreport.converter.docx.xwpf 2.0.1 -> 2.0.2 ; org.apache.poi 3.16 -> 4.0.1
+- [all] update dependencies
+log4j2 2.11.0 -> 2.11.2 ; cglib-nodep 3.2.6 -> 3.2.10 ; gson 2.8.2 -> 2.8.5 ; c3p0 0.9.5.2 -> 0.9.5.3 ; janino	3.0.8 -> 3.0.12 ; ehcache 2.10.4 -> 2.10.6  ; berkleydb sleepycat je 7.5.11 -> 18.3.12 ; rest-assured 3.0.7 -> 3.3.0 ; freemarker 2.3.23 -> 2.3.28 ; javax-mail 1.6.0 -> 1.6.2 ; h2 1.4.196 -> 1.4.199 ; struts2 2.5.16 -> 2.5.20 ; fr.opensagres.xdocreport.converter.odt.odfdom 2.0.1 -> 2.0.2 ; fr.opensagres.xdocreport.converter.docx.xwpf 2.0.1 -> 2.0.2 ; org.apache.poi 3.16 -> 4.0.1
 
 # from 1.1.2 to 1.1.3
 
