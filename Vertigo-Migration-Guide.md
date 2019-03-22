@@ -4,10 +4,11 @@
 The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.1.3-2.0.0.json)
 
 * __[database,dynamo,studio] remove hibernate support__
+* __[core] refactored AppConfig -> Renamed in NodeConfig__
 * [core] added conditions to filter abstract classes with discovery
 * [core] Possibility to have an optional parameter in the configuration
 * [core] tests in junit 5 (AbstractTestCaseJU4 is now deprecated use AbstractTestCaseJU5)
-* [core] add yaml configuration with flippable features
+* __[core] add yaml configuration with flippable features__
 * [core] remove deprecated Date DataType + remove all use of java.util.Date
 * [core] More specific temp dir for TempFiles
 * [database] add timeseries in database module
