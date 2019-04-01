@@ -64,7 +64,7 @@ This is a minor release with several fixes. We encourage you to update to this v
 
 [**Renaming tool**](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
 The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/KleeGroup/vertigo/raw/develop/replace-1.0.0-1.1.0.json)
-See previous migration to see usage : [Usage](#usage-1)
+See previous migration to see usage : [Usage](#usage)
 
 ## Detail
 * [Dynamo] VFile use Instant instead of Date, you should replaced new Date() by Instant.now()
