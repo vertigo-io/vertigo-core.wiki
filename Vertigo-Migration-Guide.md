@@ -1,5 +1,13 @@
 # from 1.1.3 to 2.0.0
 
+[**Renaming tool**](https://raw.githubusercontent.com/KleeGroup/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+This tools is a set of ant's tasks. In case of this 2.0, it comes with two usefull targets :
+
+- CONST Java Entity to CamelCase java : Replace old java definitions to CamelCase definition new in vertigo 2.0
+- CONST KSP to CamelCase ksp : Replace old ksp definitions to CamelCase definition new in vertigo 2.0
+
+Replacements are generated in folders : `generated-java` and `generated-ksp`
+
 * [all] tests in junit 5 (use AbstractTestCaseJU5)
 * __[all] Migrate from CONST_CASE to UpperCamelCase everywhere except in SQL databases__ a tool is provided to help migration
 * __[core] all definitions are UpperCamelCase__
