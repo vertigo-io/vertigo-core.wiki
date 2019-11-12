@@ -1,5 +1,6 @@
 # from 2.0.0 to 2.1.0
 
+* __[extensions/ui] Upgrade to quasar 0.17 to 1.4.1 for migration also follow Quasar's upgrade guide available here : https://quasar.dev/start/upgrade-guide#Upgrading-from-0.x-to-v1 __
 * [core] add support of flag negation in yaml config
 * [commons] commands WIP
 * [commons] analytics better logger name
