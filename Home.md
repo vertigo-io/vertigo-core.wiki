@@ -1,11 +1,11 @@
-#Vertigo
+# Vertigo
 
 A Simple Java Starter  kit for **real-life projects**.
 
 Its main purpose is to publish simple and homogeneous APIs over more complex libraries.
 
 
-#Modules
+# Modules
 __Vertigo__ is split into modules.  
 
 <table><tbody>
@@ -29,7 +29,7 @@ Build and configure your own modules with
 * a fast, simple and lightweight Dependency Injection
  
 
-##vertigo-commons
+## vertigo-commons
 A set of common tools 
 
 * __analytics__ : track your process calls, time & errors
@@ -41,7 +41,7 @@ A set of common tools
 * __script__ : execute String like script (because sometimes you need to merge code and data)
 
 
-##vertigo-dynamo
+## vertigo-dynamo
 A simple data access to your sql/nosql database, including search patterns.
   
 * __collections__ : collections tools (builtin : fulltext indexation, facetting, filtering)   
@@ -59,31 +59,31 @@ A simple data access to your sql/nosql database, including search patterns.
 * __work__ : process, schedule or distribute your task
 
 
-##vertigo-persona 
+## vertigo-persona 
 A simple managment of users, not only technical.
 
 * __security__ : userSession and security tools to check resources access (by user roles and/or datas properties)   
 
 
-##vertigo-quarto 
+## vertigo-quarto 
 Publishing management.
 
 * __converter__ : as it says : convert your documents from one format to another
 * __publisher__ : lightweight publisher tool. Produce documents from a user's defined template and application's data. Templates are really easy to modified because they just are ODT or DOCX with tags.
 
 
-##vertigo-vega
+## vertigo-vega
 Push your apps to others.
 
 * __[[rest|Vertigo-vega---rest]]__ : Add a rest access to your application. Mainly oriented for production-ready Single-Page-Application. And production's security ready.
 * Convention name on [routes](routes)
 
-##vertigo-studio
+## vertigo-studio
 Model Driven  Architecture
 
 Tools to generate sources, sql, multilingual properties...
 
-##vertigo-ccc
+## vertigo-ccc
 Command & Control Center
 
 Have a total control of your cluster by a json API
@@ -92,15 +92,15 @@ Have a total control of your cluster by a json API
  * System : check health of your system   
   
 
-##vertigo-bundle
+## vertigo-bundle
 A bundle of all these modules
 
 
-##vertigo-parent
+## vertigo-parent
 just the parent pom
 
 -----
-#License
+# License
                 Copyright (C) 2014, KleeGroup, direction.technique@kleegroup.com (http://www.kleegroup.com)
                 KleeGroup, Centre d'affaire la Boursidiere - BP 159 - 92357 Le Plessis Robinson Cedex - France
                 
