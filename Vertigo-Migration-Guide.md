@@ -42,7 +42,7 @@
 
 # from 1.1.3 to 2.0.0
 
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/vertigo-2.0.0/update-renaming-tool.xml) _(beta)_<br/>
 This tools is a set of ant's tasks. In case of this 2.0, it comes with two usefull targets :
 
 - CONST Java Entity to CamelCase java : Replace old java definitions to CamelCase definition new in vertigo 2.0
@@ -133,8 +133,8 @@ This is a minor release with several fixes. We encourage you to update to this v
 
 # from 1.0.0 to 1.1.0
 
-[**Renaming tool**](https://github.com/vertigo-io/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
-The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/vertigo-io/vertigo/raw/develop/replace-1.0.0-1.1.0.json)
+[**Renaming tool**](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-1.0.0.jar) _(beta)_<br/>
+The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-1.0.0-1.1.0.json)
 See previous migration to see usage : [Usage](#usage)
 
 ## Detail
