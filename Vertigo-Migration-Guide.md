@@ -308,8 +308,11 @@ public void aMethodName(final TypeOfEvent event) {
 * [dynamo] replaced CollectionsManager by Criterions for ranges and value filtering
 * **[dynamo] remove SqlCallableStatement and out parameters in sql** Use SqlPreparedStatement instead
 * [dynamo] move database in new module : add it to your pom
+* **[Vega] DtObject Json serialization now use the field's getter. It won't work if it send a exception. Previous usage of search copy_to fields sent exception and must be rewrite.**
 * [tempo] remove module (use vertigo-mail and vertigo-orchestra extensions). Two use vertigo-orchestra use the provided [readme](https://github.com/vertigo-io/vertigo-extensions/tree/develop/vertigo-orchestra) 
-* **[Vega] DtObject Json serialization now use the field's getter. It won't work if it send a exception. Previous usage of search copy_to fields sent exception and must be rewrite.** 
+
+For simpler refactoring from Tempo to Orchestra you may use the memory plugins:
+`MemoryProcessExecutorPlugin`, `MemoryProcessSchedulerPlugin`, `MemoryProcessDefinitionStorePlugin`
 
 1. transform your old Runnable Job class into a *RunnableActivityEngine*
  before
@@ -330,6 +333,7 @@ public final class MyJob extends RunnableActivityEngine {
 final ProcessDefinition processDefinition = ProcessDefinition.legacyBuilder("PRO_MY_OLD_TEMPO_JOB_NAME", MYJob.class)
 				.build();
 ```
+
 ## Nettoyage
 
 Pour les projets devant passer de la version 1.7 à la version 2.4, l'indexType devient obligatoire pour les type String et BigDecimal : 
