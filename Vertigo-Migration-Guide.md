@@ -139,6 +139,8 @@ See previous migration to see usage : [Usage](#usage)
 
 ## Detail
 * [Dynamo] VFile use Instant instead of Date, you should replaced new Date() by Instant.now()
+* [Dynamo] Removed deprecated `getListByDtField`, use `getListByDtFieldName` instead
+* [Dynamo] Refactor Domain, moved `DtField.getDomain().getFormatter().valueToString` to `DtField.getDomain().valueToString`
 * [Dynamo] Type of field has been changed. Now DtObject and DtList aren't a DataType anymore. You could determined them from domain by using !getScope().isPrimitive() and domain.isMultiple().
 * [Dynamo] Refactored createSearchQueryBuilderContact from DAO to support multi selected facets. Now use a SelectedFacetValues object instead of a List<ListFilter>. Common usage with new ArrayList<ListFilter>() could be replaced by SelectedFacetValues.empty().build()
 SelectedFacetValues could be use from WebServices params to DAO.
@@ -177,7 +179,7 @@ This update need some reworks in your project due to a lots of api breaking chan
 - fields are managed in a new way in ES and can't be use for facet if not configured to (not a FieldData by default in ES). We extends indexType params in domain's definitions to support a `facetable` parameter, it must be use for fields in facets.
 - We added a `sortable` parameter in indexType. This add a duplication of the value with a keyword normalizer. This new field is named from the source field and the `.keyword` suffix. Vertigo switch automatically to this keyword field when necessary for sort or facet. 
 This replace the previous usage of copy field for sort field. Copy fields could be use for aggregate many field in one.
-
+* **[Studio] Moved Tasks with only one input of data-object from xxModuleNamexxPAO to xxObjectxxDAO.**
 * [Vega] Some renames link to Search's rework. in WebServices API, UiListState should be replace by DtListState. And UiSelectedFacets should be replace by SelectedFacetValues.
 
 # from 0.9.4 to 1.0.0
