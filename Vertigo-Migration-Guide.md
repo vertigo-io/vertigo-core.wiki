@@ -1,3 +1,9 @@
+# from 3.0.0 to 3.1.0
+
+# from 2.1.0 to 3.0.0
+* [Commons] Assertion refactor API isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue
+* [Ui] Url mandatory on fileUpload component
+
 # from 2.0.0 to 2.1.0
 
 * __[extensions/ui] Upgrade to quasar 0.17 to 1.4.1 for migration also follow Quasar's upgrade guide available here :__ https://quasar.dev/start/upgrade-guide#Upgrading-from-0.x-to-v1 
