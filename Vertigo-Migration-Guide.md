@@ -1,6 +1,57 @@
 # from 3.0.0 to 3.1.0
 
 # from 2.1.0 to 3.0.0
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
+* **[Dynamo] Split Dynamo to multiple module : DataStore, DataModel, DataBase, DataFactory**
+* [Core] Rename io.vertigo.app to io.vertigo.core.node
+* [Core] Rename io.vertigo.core.component to io.vertigo.core.node.component
+* [Core] Rename io.vertigo.lang to io.vertigo.core.lang
+* [Core] Rename io.vertigo.util to io.vertigo.core.util
+* [Core] Added support of connectors (plugin could use a connector to obtain a singleton client); connectors open the raw API to project fore more specific usage
+* [Search] Rename search envIndex param to envIndexPrefix (change your myapp.yaml)
+* [Model] Change field required property to cardinality (1, * or ?) : change your ksp or Java DtObject @Field annotation
+* [Dynamo] With the split of dynamo your yaml should change, standard DynamoFeatures may look like this 
+```yaml
+  io.vertigo.datamodel.DataModelFeatures:
+  io.vertigo.datastore.DataStoreFeatures:
+    features:
+      - store:
+      - kvStore:
+    featuresConfig:
+      - store.data.sql:
+      - store.data.sql:
+          dataSpace: orchestra
+      - store.file.db:
+          storeDtName: DtMediaFileInfo
+      - kvStore.berkeley:
+          collections: VViewContext;TTL=43200
+          dbFilePath: ${java.io.tmpdir}/vertigo-ui/MarsVViewContext
+  io.vertigo.datafactory.DataFactoryFeatures:
+    features:
+      - search:
+    featuresConfig:
+      - collections.luceneIndex:
+      - search.elasticsearch.restHL:
+          envIndexPrefix: mars
+          rowsPerQuery: 50
+          config.file: search/elasticsearch.yml
+```
+
+* [Dynamo] Rename io.vertigo.dynamo.domain.model.FileInfoURI to io.vertigo.dynamo.file.model.FileInfoURI
+* [Dynamo] Rename io.vertigo.dynamo.domain.model.EnumVAccessor to io.vertigo.dynamo.impl.store.datastore.EnumStoreVAccessor
+* [Dynamo] Rename io.vertigo.dynamo.domain.model.VAccessor to io.vertigo.dynamo.impl.store.datastore.StoreVAccessor
+* [Dynamo] Rename io.vertigo.dynamo.collections to io.vertigo.datafactory.collections
+* [Dynamo] Rename io.vertigo.dynamo.search to io.vertigo.datafactory.search
+* [Dynamo] Rename io.vertigo.dynamox.domain.constraint to io.vertigo.datamodel.impl.smarttype.constraint
+* [Dynamo] Rename io.vertigo.dynamox.domain.formatter to io.vertigo.datamodel.impl.smarttype.formatter
+* [Social] Rename io.vertigo.social.services.* to io.vertigo.social.*
+* [Social] Rename io.vertigo.social.services.notification.NotificationServices to io.vertigo.social.notification.NotificationManager
+* [Social] Rename io.vertigo.social.services.comment.CommentServices to io.vertigo.social.comment.CommentManager
+* [Social] Rename io.vertigo.social.services.handle.HandleServices to io.vertigo.social.handle.HandleManager
+* [Geo] Rename io.vertigo.geo.services.* to io.vertigo.geo.*
+* [Geo] Rename io.vertigo.geo.services.geosearch.GeoSearchServices to io.vertigo.geo.geosearch.GeoSearchManager
+
+* [Commons] Move cache from module commons to module DataStore
 * [Commons] Assertion refactor API isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue
 * [Ui] Url mandatory on fileUpload component
 
