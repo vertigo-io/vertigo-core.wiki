@@ -3,10 +3,14 @@
 # from 2.1.0 to 3.0.0
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 * **[Dynamo] Split Dynamo to multiple module : DataStore, DataModel, DataBase, DataFactory**
-* [Core] Rename io.vertigo.app to io.vertigo.core.node
-* [Core] Rename io.vertigo.core.component to io.vertigo.core.node.component
-* [Core] Rename io.vertigo.lang to io.vertigo.core.lang
-* [Core] Rename io.vertigo.util to io.vertigo.core.util
+* [Core] Update to Java 11
+* [Core] Lots of renames
+  * io.vertigo.app to io.vertigo.core.node
+  * io.vertigo.app.Home to io.vertigo.core.node.Node
+  * io.vertigo.app.AutoCloseableApp to io.vertigo.core.node.AutoCloseableNode
+  * io.vertigo.core.component to io.vertigo.core.node.component
+  * io.vertigo.lang to io.vertigo.core.lang
+  * io.vertigo.util to io.vertigo.core.util
 * [Core] Added support of connectors (plugin could use a connector to obtain a singleton client); connectors open the raw API to project fore more specific usage
 * [Search] Rename search envIndex param to envIndexPrefix (change your myapp.yaml)
 * [Model] Change field required property to cardinality (1, * or ?) : change your ksp or Java DtObject @Field annotation
@@ -37,23 +41,53 @@
           config.file: search/elasticsearch.yml
 ```
 
-* [Dynamo] Rename io.vertigo.dynamo.domain.model.FileInfoURI to io.vertigo.dynamo.file.model.FileInfoURI
-* [Dynamo] Rename io.vertigo.dynamo.domain.model.EnumVAccessor to io.vertigo.dynamo.impl.store.datastore.EnumStoreVAccessor
-* [Dynamo] Rename io.vertigo.dynamo.domain.model.VAccessor to io.vertigo.dynamo.impl.store.datastore.StoreVAccessor
-* [Dynamo] Rename io.vertigo.dynamo.collections to io.vertigo.datafactory.collections
-* [Dynamo] Rename io.vertigo.dynamo.search to io.vertigo.datafactory.search
-* [Dynamo] Rename io.vertigo.dynamox.domain.constraint to io.vertigo.datamodel.impl.smarttype.constraint
-* [Dynamo] Rename io.vertigo.dynamox.domain.formatter to io.vertigo.datamodel.impl.smarttype.formatter
-* [Social] Rename io.vertigo.social.services.* to io.vertigo.social.*
-* [Social] Rename io.vertigo.social.services.notification.NotificationServices to io.vertigo.social.notification.NotificationManager
-* [Social] Rename io.vertigo.social.services.comment.CommentServices to io.vertigo.social.comment.CommentManager
-* [Social] Rename io.vertigo.social.services.handle.HandleServices to io.vertigo.social.handle.HandleManager
-* [Geo] Rename io.vertigo.geo.services.* to io.vertigo.geo.*
-* [Geo] Rename io.vertigo.geo.services.geosearch.GeoSearchServices to io.vertigo.geo.geosearch.GeoSearchManager
+* [All] Lots of renames (you should use renaming tools)
+  * io.vertigo.dynamo.domain.model.FileInfoURI to io.vertigo.dynamo.file.model.FileInfoURI
+  * io.vertigo.dynamo.domain.model.EnumVAccessor to io.vertigo.dynamo.impl.store.datastore.EnumStoreVAccessor
+  * io.vertigo.dynamo.domain.model.VAccessor to io.vertigo.dynamo.impl.store.datastore.StoreVAccessor
+  * io.vertigo.dynamo.collections to io.vertigo.datafactory.collections
+  * io.vertigo.dynamo.search to io.vertigo.datafactory.search
+  * io.vertigo.dynamox.domain.constraint to io.vertigo.datamodel.impl.smarttype.constraint
+  * io.vertigo.dynamox.domain.formatter to io.vertigo.datamodel.impl.smarttype.formatter
+  * io.vertigo.social.services.* to io.vertigo.social.*
+  * io.vertigo.social.services.notification.NotificationServices to io.vertigo.social.notification.NotificationManager
+  * io.vertigo.social.services.comment.CommentServices to io.vertigo.social.comment.CommentManager
+  * io.vertigo.social.services.handle.HandleServices to io.vertigo.social.handle.HandleManager
+  * io.vertigo.geo.services.* to io.vertigo.geo.*
+  * io.vertigo.geo.services.geosearch.GeoSearchServices to io.vertigo.geo.geosearch.GeoSearchManager
+  * io.vertigo.datamodel.smarttype.ModelDefinitionProvider to io.vertigo.datamodel.impl.smarttype.ModelDefinitionProvider
+  * ModelManager to SmartTypeManager
+  * io.vertigo.dynamo.plugins.environment.StudioDefinitionProvider to io.vertigo.studio.plugins.metamodel.vertigo.StudioDefinitionProvider
 
-* [Commons] Move cache from module commons to module DataStore
-* [Commons] Assertion refactor API isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue
+* [Studio] Change how resource are registered (there are MetamodelResource and not DefinitionProvider). Check sample on [mars/mda](https://github.com/vertigo-io/vertigo-mars/tree/v3.0.0/src/main/java/io/mars/support/mda)
+Studio use a specific studio-config.yaml like this : 
+```yaml
+resources: 
+  - { type: kpr, path: src/main/resources/io/mars/application.kpr}
+  - { type: security, path: src/main/resources/io/mars/basemanagement/base-auth-config.json}
+  - { type: security, path: src/main/resources/io/mars/hr/hr-auth-config.json}
+mdaConfig:
+  projectPackageName: io.mars
+  targetGenDir : src/main/
+  properties: 
+    vertigo.domain.java: true
+    vertigo.domain.java.generateDtResources: false
+    vertigo.domain.sql: true
+    vertigo.domain.sql.targetSubDir: javagen/sqlgen
+    vertigo.domain.sql.baseCible: H2
+    vertigo.domain.sql.generateDrop: true
+    vertigo.domain.sql.generateMasterData: true
+    vertigo.task: true
+    vertigo.search: true
+    vertigo.authorization: true
+    mermaid: true
+```
+* [Commons] Move Cache from module commons to module DataStore (change in `yourConfig.yaml` from CmmonsFeatures to DataStoreFeatures)
+* [Commons] Assertion refactor API checkXXX->check().xxx isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue; 
+* [Commons] Rename StringUtil.isEmpty to StringUtil.isBlank
 * [Ui] Url mandatory on fileUpload component
+* [Ui] Move VUi.methods.httpPostAjax to VUiPage.httpPostAjax
+* [Ui] componentStates are no in VUiPage.$data.componentStates
 
 # from 2.0.0 to 2.1.0
 
