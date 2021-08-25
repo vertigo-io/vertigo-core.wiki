@@ -18,35 +18,37 @@
 ```yaml
   io.vertigo.datamodel.DataModelFeatures:
   io.vertigo.datastore.DataStoreFeatures:
-    features:
-      - store:
-      - kvStore:
-    featuresConfig:
-      - store.data.sql:
-      - store.data.sql:
-          dataSpace: orchestra
-      - store.file.db:
-          storeDtName: DtMediaFileInfo
-      - kvStore.berkeley:
-          collections: VViewContext;TTL=43200
-          dbFilePath: ${java.io.tmpdir}/vertigo-ui/MarsVViewContext
+  features:
+    - store:
+    - kvStore:
+  featuresConfig:
+    - store.data.sql:
+    - store.data.sql:
+      dataSpace: orchestra
+    - store.file.db:
+      storeDtName: DtMediaFileInfo
+    - kvStore.berkeley:
+      collections: VViewContext;TTL=43200
+      dbFilePath: ${java.io.tmpdir}/vertigo-ui/MarsVViewContext
   io.vertigo.datafactory.DataFactoryFeatures:
-    features:
-      - search:
-    featuresConfig:
-      - collections.luceneIndex:
-      - search.elasticsearch.restHL:
-          envIndexPrefix: mars
-          rowsPerQuery: 50
-          config.file: search/elasticsearch.yml
+  features:
+    - search:
+  featuresConfig:
+    - collections.luceneIndex:
+    - search.elasticsearch.restHL:
+      envIndexPrefix: mars
+      rowsPerQuery: 50
+      config.file: search/elasticsearch.yml
 ```
-
+* [Datastore] Remove FileManager. It used to be use to create Files, you should use `StreamFile.of(...` or `FSFile.of(...` instead
 * [All] Lots of renames (you should use renaming tools)
   * io.vertigo.dynamo.domain.model.FileInfoURI to io.vertigo.dynamo.file.model.FileInfoURI
   * io.vertigo.dynamo.domain.model.EnumVAccessor to io.vertigo.dynamo.impl.store.datastore.EnumStoreVAccessor
   * io.vertigo.dynamo.domain.model.VAccessor to io.vertigo.dynamo.impl.store.datastore.StoreVAccessor
   * io.vertigo.dynamo.collections to io.vertigo.datafactory.collections
   * io.vertigo.dynamo.search to io.vertigo.datafactory.search
+  * io.vertigo.dataxxx.yyy.metamodel to io.vertigo.dataxxx.yyy.definitions
+  * io.vertigo.database.timeseries.TimeSeriesDataBaseManager to io.vertigo.database.timeseries.TimeSeriesManager;
   * io.vertigo.dynamox.domain.constraint to io.vertigo.datamodel.impl.smarttype.constraint
   * io.vertigo.dynamox.domain.formatter to io.vertigo.datamodel.impl.smarttype.formatter
   * io.vertigo.social.services.* to io.vertigo.social.*
@@ -58,6 +60,10 @@
   * io.vertigo.datamodel.smarttype.ModelDefinitionProvider to io.vertigo.datamodel.impl.smarttype.ModelDefinitionProvider
   * ModelManager to SmartTypeManager
   * io.vertigo.dynamo.plugins.environment.StudioDefinitionProvider to io.vertigo.studio.plugins.metamodel.vertigo.StudioDefinitionProvider
+  * *.smarttype.constraint.Constraint to io.vertigo.basics.constraint.Constraint
+  * *.smarttype.formatter.Formatter to io.vertigo.basics.formatter.Formatter
+  * io.vertigo.dynamox.task.TaskEngineSelect to io.vertigo.basics.task.TaskEngineSelect
+  * io.vertigo.dynamox.search.AbstractSqlSearchLoader to io.vertigo.datafactory.impl.search.loader.AbstractSqlSearchLoader
 
 * [Studio] Change how resource are registered (there are MetamodelResource and not DefinitionProvider). Check sample on [mars/mda](https://github.com/vertigo-io/vertigo-mars/tree/v3.0.0/src/main/java/io/mars/support/mda)
 Studio use a specific studio-config.yaml like this : 
@@ -70,21 +76,60 @@ mdaConfig:
   projectPackageName: io.mars
   targetGenDir : src/main/
   properties: 
-    vertigo.domain.java: true
-    vertigo.domain.java.generateDtResources: false
-    vertigo.domain.sql: true
-    vertigo.domain.sql.targetSubDir: javagen/sqlgen
-    vertigo.domain.sql.baseCible: H2
-    vertigo.domain.sql.generateDrop: true
-    vertigo.domain.sql.generateMasterData: true
-    vertigo.task: true
-    vertigo.search: true
-    vertigo.authorization: true
-    mermaid: true
+  vertigo.domain.java: true
+  vertigo.domain.java.generateDtResources: false
+  vertigo.domain.sql: true
+  vertigo.domain.sql.targetSubDir: javagen/sqlgen
+  vertigo.domain.sql.baseCible: H2
+  vertigo.domain.sql.generateDrop: true
+  vertigo.domain.sql.generateMasterData: true
+  vertigo.task: true
+  vertigo.search: true
+  vertigo.authorization: true
+  mermaid: true
+```
+* [Studio] StaticMasterData support values writed in declaration, example :
+```
+create DtDefinition DtTicketStatus {
+  stereotype: "StaticMasterData"
+  id ticketStatusId {domain: DoCode label:"Id"}
+  field label {domain: DoLabel label:"Status Label" }
+  values : `{
+  "open": { "ticketStatusId":"OPEN", "label":"Open"},
+  "assigned": { "ticketStatusId":"ASSIGNED", "label":"Assigned"},
+  "closed": { "ticketStatusId" : "CLOSED", "label":"Closed"}}`
+}
 ```
 * [Commons] Move Cache from module commons to module DataStore (change in `yourConfig.yaml` from CmmonsFeatures to DataStoreFeatures)
 * [Commons] Assertion refactor API checkXXX->check().xxx isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue; 
 * [Commons] Rename StringUtil.isEmpty to StringUtil.isBlank
+* [Vega] Switch from sparkjava to javalin
+In yaml conf : 
+```yaml
+io.vertigo.connectors.javalin.JavalinFeatures:
+  features:
+    - standalone:
+io.vertigo.vega.VegaFeatures:
+  features:
+    - webservices:
+  featuresConfig:
+    - webservices.javalin:
+        apiPrefix: /api
+``` 
+
+in web.xml : 
+```xml
+  <filter>
+    <filter-name>VegaFilter</filter-name>
+    <filter-class>io.vertigo.vega.plugins.webservice.webserver.javalin.VegaJavalinFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>VegaFilter</filter-name>
+    <url-pattern>/api/*</url-pattern>
+  </filter-mapping>
+```
+
+
 * [Ui] Url mandatory on fileUpload component
 * [Ui] Move VUi.methods.httpPostAjax to VUiPage.httpPostAjax
 * [Ui] componentStates are no in VUiPage.$data.componentStates
@@ -112,24 +157,24 @@ mdaConfig:
 * [vega] Updated swagger ui site to v3.24.0
 * [studio] fix generated javadoc for xAO
 * [all] Updated libs versions
-    * junit-jupiter 5.4.2 -> 5.5.2
-    * freemarker 2.3.28 -> 2.3.29
-    * spark 2.8.0 -> 2.9.1
-    * rest-assured 3.3.0 -> 4.1.2
-    * log4j-core 2.11.2 -> 2.12.1
-    * slf4j 1.7.25 -> 1.7.28
-    * cglib 3.2.10 -> 3.3.0
-    * gson 2.8.5 -> 2.8.6
-    * snakeyaml 1.23 -> 1.25
-    * servlet-api 3.1.0 -> 4.0.1
-    * h2       1.4.199 -> 1.4.200
-    * postgresql 42.2.5 -> 42.2.8
-    * c3p0   0.9.5.3 -> 0.9.5.4
-    * janino 3.0.8 -> 3.1.0
-    * ehcache 2.10.6 -> 3.8.1
-    * jedis 2.9.0 -> 3.1.0
-    * lucene 8.0.0 -> 8.2.0
-    * elasticsearch 7.1.0 -> 7.4.1
+  * junit-jupiter 5.4.2 -> 5.5.2
+  * freemarker 2.3.28 -> 2.3.29
+  * spark 2.8.0 -> 2.9.1
+  * rest-assured 3.3.0 -> 4.1.2
+  * log4j-core 2.11.2 -> 2.12.1
+  * slf4j 1.7.25 -> 1.7.28
+  * cglib 3.2.10 -> 3.3.0
+  * gson 2.8.5 -> 2.8.6
+  * snakeyaml 1.23 -> 1.25
+  * servlet-api 3.1.0 -> 4.0.1
+  * h2     1.4.199 -> 1.4.200
+  * postgresql 42.2.5 -> 42.2.8
+  * c3p0   0.9.5.3 -> 0.9.5.4
+  * janino 3.0.8 -> 3.1.0
+  * ehcache 2.10.6 -> 3.8.1
+  * jedis 2.9.0 -> 3.1.0
+  * lucene 8.0.0 -> 8.2.0
+  * elasticsearch 7.1.0 -> 7.4.1
 
 # from 1.1.3 to 2.0.0
 
@@ -205,7 +250,7 @@ Replacements are generated in folders : `generated-java` and `generated-ksp`
 * [studio] created a SearchClient component dedicated to search access
 * [studio] Drop if exists
 * [studio] Removed sequences for non numeric PK
-* [all] update dependencies log4j2 2.11.0 -> 2.11.2 ; cglib-nodep 3.2.6 -> 3.2.10 ; gson 2.8.2 -> 2.8.5 ; c3p0 0.9.5.2 -> 0.9.5.3 ; janino	3.0.8 -> 3.0.12 ; ehcache 2.10.4 -> 2.10.6 ; berkleydb sleepycat je 7.5.11 -> 18.3.12 ; rest-assured 3.0.7 -> 3.3.0 ; freemarker 2.3.23 -> 2.3.28 ; javax-mail 1.6.0 -> 1.6.2 ; h2 1.4.196 -> 1.4.199 ; struts2 2.5.16 -> 2.5.20 ; fr.opensagres.xdocreport.converter.odt.odfdom 2.0.1 -> 2.0.2 ; fr.opensagres.xdocreport.converter.docx.xwpf 2.0.1 -> 2.0.2 ; org.apache.poi 3.16 -> 4.0.1
+* [all] update dependencies log4j2 2.11.0 -> 2.11.2 ; cglib-nodep 3.2.6 -> 3.2.10 ; gson 2.8.2 -> 2.8.5 ; c3p0 0.9.5.2 -> 0.9.5.3 ; janino  3.0.8 -> 3.0.12 ; ehcache 2.10.4 -> 2.10.6 ; berkleydb sleepycat je 7.5.11 -> 18.3.12 ; rest-assured 3.0.7 -> 3.3.0 ; freemarker 2.3.23 -> 2.3.28 ; javax-mail 1.6.0 -> 1.6.2 ; h2 1.4.196 -> 1.4.199 ; struts2 2.5.16 -> 2.5.20 ; fr.opensagres.xdocreport.converter.odt.odfdom 2.0.1 -> 2.0.2 ; fr.opensagres.xdocreport.converter.docx.xwpf 2.0.1 -> 2.0.2 ; org.apache.poi 3.16 -> 4.0.1
 
 
 # from 1.1.2 to 1.1.3
@@ -241,22 +286,22 @@ If necessary `UiSelectedFacet` api have a `toSelectedFacetValues` method.
  before : 
 ```
 create Task TK_INSERT_COUNTRIES_BATCH {
-    className : "io.vertigo.dynamox.task.TaskEngineProcBatch"
-        request : "
-        	INSERT INTO MY_COUNTRY (COU_ID, NAME) values (#COUNTRY_LIST.0.COU_ID#, #COUNTRY_LIST.0.NAME#) 
-			"
-	attribute COUNTRY_LIST	 	{domain : DO_DT_COUNTRY_DTC		notNull:"true" 	inOut :"in"}
+  className : "io.vertigo.dynamox.task.TaskEngineProcBatch"
+    request : "
+      INSERT INTO MY_COUNTRY (COU_ID, NAME) values (#COUNTRY_LIST.0.COU_ID#, #COUNTRY_LIST.0.NAME#) 
+      "
+  attribute COUNTRY_LIST     {domain : DO_DT_COUNTRY_DTC    notNull:"true"   inOut :"in"}
 }
 ``` 
 
  after :
 ```
 create Task TK_INSERT_COUNTRIES_BATCH {
-    className : "io.vertigo.dynamox.task.TaskEngineProcBatch"
-        request : "
-        	INSERT INTO MY_COUNTRY (COU_ID, NAME) values (#COUNTRY_LIST.COU_ID#, #COUNTRY_LIST.NAME#) 
-			"
-	attribute COUNTRY_LIST	 	{domain : DO_DT_COUNTRY_DTC		notNull:"true" 	inOut :"in"}
+  className : "io.vertigo.dynamox.task.TaskEngineProcBatch"
+    request : "
+      INSERT INTO MY_COUNTRY (COU_ID, NAME) values (#COUNTRY_LIST.COU_ID#, #COUNTRY_LIST.NAME#) 
+      "
+  attribute COUNTRY_LIST     {domain : DO_DT_COUNTRY_DTC    notNull:"true"   inOut :"in"}
 }
 ```
 
@@ -309,72 +354,72 @@ Before
 ```java
 public class RobotSearchLoader extends AbstractSqlSearchLoader<Long, Robot, RobotIndex> {
 
-	private final SearchIndexDefinition indexDefinition;
-	@Inject
-	private RobotPAO robotPAO;
+  private final SearchIndexDefinition indexDefinition;
+  @Inject
+  private RobotPAO robotPAO;
 
-	/**
-	 * Construct an instance of RobotSearchLoader.
-	 *
-	 * @param searchManager
-	 * @param taskManager
-	 * @param transactionManager
-	 */
-	@Inject
-	public RobotSearchLoader(final SearchManager searchManager, final TaskManager taskManager,
-			final VTransactionManager transactionManager) {
-		super(taskManager, transactionManager);
-		indexDefinition = searchManager.findIndexDefinitionByKeyConcept(Robot.class);
-	}
+  /**
+   * Construct an instance of RobotSearchLoader.
+   *
+   * @param searchManager
+   * @param taskManager
+   * @param transactionManager
+   */
+  @Inject
+  public RobotSearchLoader(final SearchManager searchManager, final TaskManager taskManager,
+      final VTransactionManager transactionManager) {
+    super(taskManager, transactionManager);
+    indexDefinition = searchManager.findIndexDefinitionByKeyConcept(Robot.class);
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public List<SearchIndex<Robot, RobotIndex>> loadData(final SearchChunk<Robot> searchChunk) {
-                [...]
-	}
+  /** {@inheritDoc} */
+  @Override
+  public List<SearchIndex<Robot, RobotIndex>> loadData(final SearchChunk<Robot> searchChunk) {
+        [...]
+  }
 ```
 
 After
 
 ```java
 public class RobotSearchLoader extends AbstractSqlSearchLoader<Long, Robot, RobotIndex> implements Activeable {
-	private SearchIndexDefinition indexDefinition;
-	@Inject
-	private RobotPAO robotPAO;
-	
-	private SearchManager searchManager;
+  private SearchIndexDefinition indexDefinition;
+  @Inject
+  private RobotPAO robotPAO;
+  
+  private SearchManager searchManager;
 
-	
+  
 
-	/**
-	 * Construct an instance of RobotSearchLoader.
-	 *
-	 * @param searchManager
-	 * @param taskManager
-	 * @param transactionManager
-	 */
-	@Inject
-	public RobotSearchLoader(final SearchManager searchManager, final TaskManager taskManager,
-			final VTransactionManager transactionManager) {
-		super(taskManager, transactionManager);
-		this.searchManager = searchManager;
-	}
+  /**
+   * Construct an instance of RobotSearchLoader.
+   *
+   * @param searchManager
+   * @param taskManager
+   * @param transactionManager
+   */
+  @Inject
+  public RobotSearchLoader(final SearchManager searchManager, final TaskManager taskManager,
+      final VTransactionManager transactionManager) {
+    super(taskManager, transactionManager);
+    this.searchManager = searchManager;
+  }
 
-	/** {@inheritDoc} */
-	@Override
-	public List<SearchIndex<Robot, RobotIndex>> loadData(final SearchChunk<Robot> searchChunk) {
-		...
-	}
+  /** {@inheritDoc} */
+  @Override
+  public List<SearchIndex<Robot, RobotIndex>> loadData(final SearchChunk<Robot> searchChunk) {
+    ...
+  }
 
-	@Override
-	public void start() {
-		indexDefinition = searchManager.findIndexDefinitionByKeyConcept(Robot.class);
-	}
+  @Override
+  public void start() {
+    indexDefinition = searchManager.findIndexDefinitionByKeyConcept(Robot.class);
+  }
 
-	@Override
-	public void stop() {
-		// NOP
-	}
+  @Override
+  public void stop() {
+    // NOP
+  }
 ```
 
 * [account] To keep using the old persona user session replace inheritance of your userSession from UserSession to PersonaUserSession
@@ -384,12 +429,12 @@ For example
  ```JAVA
 @DaemonScheduled(name = "DMN_DAEMON_NAME", periodInSeconds = 60 )
 public void aMethodName() {
-	//method body
+  //method body
 }
 
 @EventBusSubscribed
 public void aMethodName(final TypeOfEvent event) {
-        //method body
+    //method body
 }
 ```
 
@@ -424,7 +469,7 @@ public final class MyJob extends RunnableActivityEngine {
 2. use the legacy builder of processDefinition
 ```JAVA
 final ProcessDefinition processDefinition = ProcessDefinition.legacyBuilder("PRO_MY_OLD_TEMPO_JOB_NAME", MYJob.class)
-				.build();
+        .build();
 ```
 
 ## Nettoyage
@@ -540,15 +585,15 @@ Like
   /** {@inheritDoc} */
   @Override
   public List<SearchIndex<Car, Car>> loadData(final SearchChunk<Car> searchChunk) {
-    try (final VTransactionWritable tx = getTransactionManager().createCurrentTransaction()) {
-      final List<SearchIndex<Car, Car>> result = new ArrayList<>();
-      final DtDefinition dtDefinition = DtObjectUtil.findDtDefinition(Car.class);
-      for (final Car car : loadCarList(searchChunk)) {
-        final URI<Car> uri = new URI<>(dtDefinition, car.getId());
-        result.add(SearchIndex.createIndex(indexDefinition, uri, car));
-      }
-      return result;
+  try (final VTransactionWritable tx = getTransactionManager().createCurrentTransaction()) {
+    final List<SearchIndex<Car, Car>> result = new ArrayList<>();
+    final DtDefinition dtDefinition = DtObjectUtil.findDtDefinition(Car.class);
+    for (final Car car : loadCarList(searchChunk)) {
+    final URI<Car> uri = new URI<>(dtDefinition, car.getId());
+    result.add(SearchIndex.createIndex(indexDefinition, uri, car));
     }
+    return result;
+  }
   }
 ```
 
@@ -604,7 +649,7 @@ Like this :
 <init>
   <initializer class="lollipop.boot.DataBaseInitializer"/>
   <initializer class="lollipop.boot.MasterDataInitializer"/>
-  <initializer class="lollipop.boot.I18nRessourcesInitializer"/>		
+  <initializer class="lollipop.boot.I18nRessourcesInitializer"/>    
 </init>
 ```
 * Removed `inheritance` into managers.xml files
@@ -624,52 +669,52 @@ Need c3p0 dependency in pom.xml:
 
 * [Dynamo] FileManager add a daemon in order to purge TempFiles. __DaemonManager is mandatory when FileManager was used__.
 * SearchLoader change chunk api, and now return a `Iterable<Option<SearchChunk<K>>>` it's a really simple change to do, just to say that `hasNext` isn't reliable before `next` was called.
-* [Vega] Refactored JsonSerializer for FacetedQueryResultJson v2		
+* [Vega] Refactored JsonSerializer for FacetedQueryResultJson v2    
 **Watch out the new search API :**
 
 Before:
 ```Json
 {
-    "groups": {
-        "composer": [ {...composers}, ... ],
-        "actor": [ {...actors}, ... ],
-        "producer": [ {...producers}, ... ]
+  "groups": {
+    "composer": [ {...composers}, ... ],
+    "actor": [ {...actors}, ... ],
+    "producer": [ {...producers}, ... ]
+  },
+  "facets": {
+    "FCT_PEOPLE_TITLE": {
+      "f":200,
+      "m": 275
     },
-    "facets": {
-        "FCT_PEOPLE_TITLE": {
-            "f":200,
-            "m": 275
-        },
-        "FCT_PEOPLE_PROFESSION": {
-            "composer": 46,
-            "actor": 355,
-            "producer": 74
-        }
-    },
-    "totalCount": 475
+    "FCT_PEOPLE_PROFESSION": {
+      "composer": 46,
+      "actor": 355,
+      "producer": 74
+    }
+  },
+  "totalCount": 475
 }
 ```
 
 After:
 ```Json
 {
-    "groups": [
-        { "composer" :[ {...composers}, ... ] },
-        { "actor" :[ {...actors}, ... ] }
-        { "producer" :[ {...producers}, ... ] }
-    ],
-    "facets": [
-    		{ "FCT_PEOPLE_TITLE":[ 
-    			{ "f":200 },
-    			{ "m":275 }] 
-    		},
-    		{ "FCT_PEOPLE_PROFESSION":[ 
-    			{ "composer":46 },
-    			{ "actor":355 },
-    			{ "producer":74 }] 
-    		}
-    ],
-    "totalCount": 475
+  "groups": [
+    { "composer" :[ {...composers}, ... ] },
+    { "actor" :[ {...actors}, ... ] }
+    { "producer" :[ {...producers}, ... ] }
+  ],
+  "facets": [
+      { "FCT_PEOPLE_TITLE":[ 
+        { "f":200 },
+        { "m":275 }] 
+      },
+      { "FCT_PEOPLE_PROFESSION":[ 
+        { "composer":46 },
+        { "actor":355 },
+        { "producer":74 }] 
+      }
+  ],
+  "totalCount": 475
 }
 ```
 
@@ -747,9 +792,9 @@ paramManager.getStringValue("mail.from");
 Before : 
 ```XML
 <application-config>
-	<config name="file.store">
-		<property name="path" value="/var/tmp/" />
-	</config>
+  <config name="file.store">
+    <property name="path" value="/var/tmp/" />
+  </config>
 </application-config>
 ```
 
@@ -757,7 +802,7 @@ After :
 ```XML
 <config>
   <path name="file.store">
-    <param name="path" value="/var/tmp/" />
+  <param name="path" value="/var/tmp/" />
    </path>
 </config>
 ```
@@ -793,7 +838,7 @@ and if your project use ParamContainerManager (it's native yet) replaced 'conf:x
 ```XML
 <filter>
   <filter-name>SparkFilter</filter-name>
-  <filter-class>io.vertigo.vega.plugins.webservice.webserver.sparkjava.VegaSparkFilter</filter-class>    
+  <filter-class>io.vertigo.vega.plugins.webservice.webserver.sparkjava.VegaSparkFilter</filter-class>  
 </filter>
 ```
 
@@ -807,28 +852,28 @@ and if your project use ParamContainerManager (it's native yet) replaced 'conf:x
 ```XML
 <module name="vertigo-vega" api="false" inheritance="java.lang.Object">
   <component api="WebServiceManager" class="io.vertigo.vega.impl.webservice.WebServiceManagerImpl">
-        <plugin class="io.vertigo.vega.plugins.webservice.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.webserver.sparkjava.SparkJavaServletFilterWebServerPlugin" />
-        <!-- Handlers -->
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.ExceptionWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.CorsAllowerWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.SessionInvalidateWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.SessionWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.RateLimitingWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.SecurityWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.AccessTokenWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.JsonConverterWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.ServerSideStateWebServiceHandlerPlugin" /> <!-- optional -->
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.AccessTokenWebServiceHandlerPlugin" /> <!-- optional -->
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.PaginatorAndSortWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.RateLimitingWebServiceHandlerPlugin" /> <!-- optional -->
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.ValidatorWebServiceHandlerPlugin" />
-        <plugin class="io.vertigo.vega.plugins.webservice.handler.RestfulServiceWebServiceHandlerPlugin" />
-    </component>
-    <component api="JsonEngine" class="io.vertigo.vega.engines.webservice.json.GoogleJsonEngine"/>
-    <component api="TokenManager" class="io.vertigo.vega.impl.token.TokenManagerImpl">
-        <param name="dataStoreName" value="demo-tokens" />
-    </component>
+    <plugin class="io.vertigo.vega.plugins.webservice.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.webserver.sparkjava.SparkJavaServletFilterWebServerPlugin" />
+    <!-- Handlers -->
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.ExceptionWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.CorsAllowerWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.SessionInvalidateWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.SessionWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.RateLimitingWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.SecurityWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.AccessTokenWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.JsonConverterWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.ServerSideStateWebServiceHandlerPlugin" /> <!-- optional -->
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.AccessTokenWebServiceHandlerPlugin" /> <!-- optional -->
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.PaginatorAndSortWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.RateLimitingWebServiceHandlerPlugin" /> <!-- optional -->
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.ValidatorWebServiceHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.webservice.handler.RestfulServiceWebServiceHandlerPlugin" />
+  </component>
+  <component api="JsonEngine" class="io.vertigo.vega.engines.webservice.json.GoogleJsonEngine"/>
+  <component api="TokenManager" class="io.vertigo.vega.impl.token.TokenManagerImpl">
+    <param name="dataStoreName" value="demo-tokens" />
+  </component>
 </module>
 ```
 
@@ -864,38 +909,38 @@ Now your managers.xml may looks like:
 <?xml version =  '1.0' encoding = 'UTF-8'?>
 <config>
   <boot>
-    <component api="LocaleManager" class="io.vertigo.core.impl.locale.LocaleManagerImpl" >
-      <param name="locales" value="fr_FR" />
+  <component api="LocaleManager" class="io.vertigo.core.impl.locale.LocaleManagerImpl" >
+    <param name="locales" value="fr_FR" />
+  </component>
+  <component api="ResourceManager" class="io.vertigo.core.impl.resource.ResourceManagerImpl">
+    <plugin class="io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin" />
+    <plugin class="io.vertigo.commons.plugins.resource.url.URLResourceResolverPlugin" />
+  </component>
+  <component api="EnvironmentManager" class="io.vertigo.core.impl.environment.EnvironmentManagerImpl">
+      <plugin class="io.vertigo.dynamo.plugins.environment.loaders.poweramc.OOMLoaderPlugin" />
+      <plugin class="io.vertigo.dynamo.plugins.environment.loaders.kpr.KprLoaderPlugin" >
+        <param name="encoding" value="UTF-8" />
+      </plugin>
+      <plugin class="io.vertigo.dynamo.plugins.environment.registries.domain.DomainDynamicRegistryPlugin" />
+      <plugin class="io.vertigo.dynamo.plugins.environment.registries.task.TaskDynamicRegistryPlugin" />
+      <plugin class="io.vertigo.dynamo.plugins.environment.registries.search.SearchDynamicRegistryPlugin" />
+      <plugin class="io.vertigo.dynamo.plugins.environment.registries.file.FileDynamicRegistryPlugin" />
     </component>
-    <component api="ResourceManager" class="io.vertigo.core.impl.resource.ResourceManagerImpl">
-      <plugin class="io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin" />
-      <plugin class="io.vertigo.commons.plugins.resource.url.URLResourceResolverPlugin" />
-    </component>
-    <component api="EnvironmentManager" class="io.vertigo.core.impl.environment.EnvironmentManagerImpl">
-          <plugin class="io.vertigo.dynamo.plugins.environment.loaders.poweramc.OOMLoaderPlugin" />
-          <plugin class="io.vertigo.dynamo.plugins.environment.loaders.kpr.KprLoaderPlugin" >
-              <param name="encoding" value="UTF-8" />
-          </plugin>
-          <plugin class="io.vertigo.dynamo.plugins.environment.registries.domain.DomainDynamicRegistryPlugin" />
-          <plugin class="io.vertigo.dynamo.plugins.environment.registries.task.TaskDynamicRegistryPlugin" />
-          <plugin class="io.vertigo.dynamo.plugins.environment.registries.search.SearchDynamicRegistryPlugin" />
-          <plugin class="io.vertigo.dynamo.plugins.environment.registries.file.FileDynamicRegistryPlugin" />
-      </component>
   </boot>
   
   <module name="model">
-    <definitions>
-      <resource type ="oom" path="file:./src/main/database/model/yourmodel.oom"/>
-      <resource type ="kpr" path="file:./src/main/resources/mda/generation.kpr"/>       
-    </definitions>
+  <definitions>
+    <resource type ="oom" path="file:./src/main/database/model/yourmodel.oom"/>
+    <resource type ="kpr" path="file:./src/main/resources/mda/generation.kpr"/>     
+  </definitions>
   </module> 
 
   <module name="vertigo-dynamo">
-      <!-- dynamo components declarations -->
+    <!-- dynamo components declarations -->
   </module>
 
   <module name="<!-- other modules -->">
-    <!-- components declarations -->
+  <!-- components declarations -->
   </module> 
 </config>
 ```
@@ -955,40 +1000,40 @@ Your managers.xml, should now defined these both managers :
 Notes complémentaires
 * Ajout du paramètre targetSubDir dans les différents *GeneratorPlugin :
 ```XML
-	    <component api="MdaManager" class="io.vertigo.studio.impl.mda.MdaManagerImpl">
-	        <param name ="targetGenDir" value="src/main/javagen/"/>
-            <param name ="encoding" value="UTF-8"/>
-            <param name ="projectPackageName" value="fr.dgac.stitch"/>
-	    
-	        <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
-	        	<param name="targetSubDir" value="."/>
-	            <param name="generateDtResources" value="false" /><!-- FALSE -->
-	            <param name="generateDtDefinitions" value="true" />
-	            <param name="generateDtObject" value="true" />
-	            <param name="generateJpaAnnotations" value="false" /><!-- FALSE -->
-	        </plugin>
-	         
-	        <plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
-	        	<param name="targetSubDir" value="sqlgen"/>
-	            <param name="baseCible" value="PostgreSql" />
-	            <param name="generateDrop" value="false" />
-	        </plugin>
-	        <plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
-	        	<param name="targetSubDir" value="."/>
-	            <param name="generateDtResourcesJS" value="true" />
-	            <param name="generateJsDtDefinitions" value="true" />
-	        </plugin>
-	        <plugin class="io.vertigo.studio.plugins.mda.task.TaskGeneratorPlugin">
-	        	<param name="targetSubDir" value="."/>
-	        </plugin>
-	        <!-- plugin class="io.vertigo.studio.plugins.mda.search.SearchGeneratorPlugin"/  -->
-	        <plugin class="io.vertigo.studio.plugins.mda.file.FileInfoGeneratorPlugin">
-	        	<param name="targetSubDir" value="."/>
-	        </plugin>
-	        <plugin class="io.vertigo.studio.plugins.mda.security.SecurityGeneratorPlugin">	        
-	        	<param name="targetSubDir" value="."/>
-	        </plugin>
-	    </component> 
+    <component api="MdaManager" class="io.vertigo.studio.impl.mda.MdaManagerImpl">
+      <param name ="targetGenDir" value="src/main/javagen/"/>
+      <param name ="encoding" value="UTF-8"/>
+      <param name ="projectPackageName" value="fr.dgac.stitch"/>
+    
+      <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
+        <param name="targetSubDir" value="."/>
+        <param name="generateDtResources" value="false" /><!-- FALSE -->
+        <param name="generateDtDefinitions" value="true" />
+        <param name="generateDtObject" value="true" />
+        <param name="generateJpaAnnotations" value="false" /><!-- FALSE -->
+      </plugin>
+       
+      <plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
+        <param name="targetSubDir" value="sqlgen"/>
+        <param name="baseCible" value="PostgreSql" />
+        <param name="generateDrop" value="false" />
+      </plugin>
+      <plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
+        <param name="targetSubDir" value="."/>
+        <param name="generateDtResourcesJS" value="true" />
+        <param name="generateJsDtDefinitions" value="true" />
+      </plugin>
+      <plugin class="io.vertigo.studio.plugins.mda.task.TaskGeneratorPlugin">
+        <param name="targetSubDir" value="."/>
+      </plugin>
+      <!-- plugin class="io.vertigo.studio.plugins.mda.search.SearchGeneratorPlugin"/  -->
+      <plugin class="io.vertigo.studio.plugins.mda.file.FileInfoGeneratorPlugin">
+        <param name="targetSubDir" value="."/>
+      </plugin>
+      <plugin class="io.vertigo.studio.plugins.mda.security.SecurityGeneratorPlugin">      
+        <param name="targetSubDir" value="."/>
+      </plugin>
+    </component> 
 ```
 * io.vertigo.dynamo.impl.persistence.util.DAOBroker : suppression du "getOption(P).get()", on fait directement un get(P).
 * Suppression du RouteHandler et du SessionHandler. En cas de surcharge du SessionHandler, il faut créer à la place un SessionRestHandlerPlugin à passer au RestManagerImpl
@@ -1002,17 +1047,17 @@ Notes complémentaires
 Exemple :
 ```java
 protected AppConfig buildAppConfig() {
-        final Properties prop = new Properties();
-        prop.putAll(properties);
-        final String[] managersXml;
-        if (prop.containsKey("boot.applicationConfiguration")) {
-            managersXml = prop.getProperty("boot.applicationConfiguration").split(";");
-            prop.remove("boot.applicationConfiguration");
-        } else {
-            managersXml = getManagersXmlFileName();
-        }
-        return new XMLAppConfigBuilder().withSilence(true).withModules(getClass(), prop, managersXml).build();
+    final Properties prop = new Properties();
+    prop.putAll(properties);
+    final String[] managersXml;
+    if (prop.containsKey("boot.applicationConfiguration")) {
+      managersXml = prop.getProperty("boot.applicationConfiguration").split(";");
+      prop.remove("boot.applicationConfiguration");
+    } else {
+      managersXml = getManagersXmlFileName();
     }
+    return new XMLAppConfigBuilder().withSilence(true).withModules(getClass(), prop, managersXml).build();
+  }
 ```
 * Modifications sur ElasticSearchHandler : entre autre, la recherche prend désormais un DtListState pour prendre en compte la pagination et le tri dans la requête envoyée à ES.
 
@@ -1022,26 +1067,26 @@ protected AppConfig buildAppConfig() {
 * managers.xml : (Vega only) Add restHandlerPlugins. Vega module looks like :
 ```XML
 <module name="vertigo-vega" api="false" inheritance="java.lang.Object">
-	<component api="RestManager" class="io.vertigo.vega.impl.rest.RestManagerImpl">
-		<plugin class="io.vertigo.vega.plugins.rest.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.routesregister.sparkjava.SparkJavaRoutesRegisterPlugin" />
-		<!-- Handlers -->
-		<plugin class="io.vertigo.vega.plugins.rest.handler.ExceptionRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.CorsAllowerRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.SessionInvalidateRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.SessionRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.RateLimitingRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.SecurityRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.AccessTokenRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.JsonConverterRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.PaginatorAndSortRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.ValidatorRestHandlerPlugin" />
-		<plugin class="io.vertigo.vega.plugins.rest.handler.RestfulServiceRestHandlerPlugin" />
-	</component>
-	<component api="JsonEngine" class="io.vertigo.vega.rest.engine.GoogleJsonEngine"/>
-	<component api="TokenManager" class="io.vertigo.vega.impl.token.TokenManagerImpl">
-		<param name="dataStoreName" value="lollipop-tokens" />
-	</component>
+  <component api="RestManager" class="io.vertigo.vega.impl.rest.RestManagerImpl">
+    <plugin class="io.vertigo.vega.plugins.rest.instrospector.annotations.AnnotationsEndPointIntrospectorPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.routesregister.sparkjava.SparkJavaRoutesRegisterPlugin" />
+    <!-- Handlers -->
+    <plugin class="io.vertigo.vega.plugins.rest.handler.ExceptionRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.CorsAllowerRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.SessionInvalidateRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.SessionRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.RateLimitingRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.SecurityRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.AccessTokenRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.JsonConverterRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.PaginatorAndSortRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.ValidatorRestHandlerPlugin" />
+    <plugin class="io.vertigo.vega.plugins.rest.handler.RestfulServiceRestHandlerPlugin" />
+  </component>
+  <component api="JsonEngine" class="io.vertigo.vega.rest.engine.GoogleJsonEngine"/>
+  <component api="TokenManager" class="io.vertigo.vega.impl.token.TokenManagerImpl">
+    <param name="dataStoreName" value="lollipop-tokens" />
+  </component>
 </module>
 ```
 * managers.xml : Rename vertigoimpl.commons to vertigo.commons.impl
@@ -1055,12 +1100,12 @@ protected AppConfig buildAppConfig() {
 * web.xml : (Vega only) Rename SparkApplication to VegaSparkApplication. Filter looks like : 
 ```XML
 <filter>
-    <filter-name>SparkFilter</filter-name>
-    <filter-class>spark.servlet.SparkFilter</filter-class>
-    <init-param>
-        <param-name>applicationClass</param-name>
-        <param-value>io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication</param-value>
-    </init-param>
+  <filter-name>SparkFilter</filter-name>
+  <filter-class>spark.servlet.SparkFilter</filter-class>
+  <init-param>
+    <param-name>applicationClass</param-name>
+    <param-value>io.vertigo.vega.plugins.rest.routesregister.sparkjava.VegaSparkApplication</param-value>
+  </init-param>
 </filter>
 ```
 
@@ -1071,26 +1116,26 @@ protected AppConfig buildAppConfig() {
 * managers-mda.xml : MdaManager refactored, exemple : 
 ```XML
 <component api="MdaManager" class="io.vertigo.studio.impl.mda.MdaManagerImpl">
-	<param name="projectPackageName" value="io.vertigo.dynamock" />
-	<param name="targetGenDir" value="target/javagen/" />
-	<param name="encoding" value="utf8" />
-	<plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
-		<param name="generateDtResources" value="true" />
-		<param name="generateJpaAnnotations" value="true" />
-		<param name="generateDtDefinitions" value="true" />
-		<param name="generateDtObject" value="true" />
-	</plugin>	
-	<plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
-		<param name="baseCible" value="PostgreSql" />
-		<param name="generateDrop" value="true" />
-	</plugin>	
-	<plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
-		<param name="generateDtResourcesJS" value="true" />
-		<param name="generateJsDtDefinitions" value="true" />
-	</plugin>
-	<plugin class="io.vertigo.studio.plugins.mda.task.TaskGeneratorPlugin" />
-	<!-- plugin class="io.vertigo.studio.plugins.mda.search.SearchGeneratorPlugin"/ -->
-	<plugin class="io.vertigo.studio.plugins.mda.file.FileInfoGeneratorPlugin"/>
+  <param name="projectPackageName" value="io.vertigo.dynamock" />
+  <param name="targetGenDir" value="target/javagen/" />
+  <param name="encoding" value="utf8" />
+  <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
+    <param name="generateDtResources" value="true" />
+    <param name="generateJpaAnnotations" value="true" />
+    <param name="generateDtDefinitions" value="true" />
+    <param name="generateDtObject" value="true" />
+  </plugin>  
+  <plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
+    <param name="baseCible" value="PostgreSql" />
+    <param name="generateDrop" value="true" />
+  </plugin>  
+  <plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
+    <param name="generateDtResourcesJS" value="true" />
+    <param name="generateJsDtDefinitions" value="true" />
+  </plugin>
+  <plugin class="io.vertigo.studio.plugins.mda.task.TaskGeneratorPlugin" />
+  <!-- plugin class="io.vertigo.studio.plugins.mda.search.SearchGeneratorPlugin"/ -->
+  <plugin class="io.vertigo.studio.plugins.mda.file.FileInfoGeneratorPlugin"/>
 </component>
 ```
 
@@ -1101,7 +1146,7 @@ protected AppConfig buildAppConfig() {
 * FileInfo ksp : remove `storeName` attribute in fileInfo definition : 
 ```Javascript
 create FileInfo FI_FILE_INFO_STD {
- 	root : "DT_KX_FILE_INFO"
+   root : "DT_KX_FILE_INFO"
 }
 ```
 * managers.xml : Moved all DataStorePlugin from `io.vertigo.dynamo.plugins.persistence` to `io.vertigo.dynamo.plugins.persistence.datastore`
@@ -1109,32 +1154,32 @@ create FileInfo FI_FILE_INFO_STD {
 * app-services.xml : `<module>` renamed to `<config>`
 * app-services.xml : Moved DaoBroker, this could change your inheritance attribute.<br/>Exemple:
 ```XML
-<module name="dao" api="false" inheritance="io.vertigo.dynamo.impl.persistence.util.DAOBroker">	
+<module name="dao" api="false" inheritance="io.vertigo.dynamo.impl.persistence.util.DAOBroker">  
 ```
 
 # from 0.7.0 to 0.7.1
 * managers.xml : Split `DomainGeneratorPlugin` into more specific plugin. <br/>Exemple:
 ```XML
 <plugin class="io.vertigo.studio.plugins.mda.domain.DomainGeneratorPlugin">
-	<param name="generateDtResources" value="true" />
-	<param name="generateJpaAnnotations" value="true" />
-	<param name="generateDtDefinitions" value="true" />
-	<param name="generateDtObject" value="true" />
-</plugin>	
+  <param name="generateDtResources" value="true" />
+  <param name="generateJpaAnnotations" value="true" />
+  <param name="generateDtDefinitions" value="true" />
+  <param name="generateDtObject" value="true" />
+</plugin>  
 <plugin class="io.vertigo.studio.plugins.mda.domain.SqlGeneratorPlugin">
-	<param name="baseCible" value="PostgreSql" />
-	<param name="generateDrop" value="true" />
-</plugin>	
+  <param name="baseCible" value="PostgreSql" />
+  <param name="generateDrop" value="true" />
+</plugin>  
 <plugin class="io.vertigo.studio.plugins.mda.domain.JSGeneratorPlugin">
-	<param name="generateDtResourcesJS" value="true" />
-	<param name="generateJsDtDefinitions" value="true" />
+  <param name="generateDtResourcesJS" value="true" />
+  <param name="generateJsDtDefinitions" value="true" />
 </plugin>
 ```
 * services.xml : Changed aspect declaration, more simple. Must be declared before Services. <br/>Exemple:
 ```XML 
 <module name="aspects" inheritance="java.lang.Object" >
-	<aspect class="io.vertigo.dynamo.impl.transaction.KTransactionAspect"/>
-	<aspect class="io.vertifo.demo.util.ComponentLoggerAspect"/>
+  <aspect class="io.vertigo.dynamo.impl.transaction.KTransactionAspect"/>
+  <aspect class="io.vertifo.demo.util.ComponentLoggerAspect"/>
 </module>
 ```
 
@@ -1147,8 +1192,8 @@ create FileInfo FI_FILE_INFO_STD {
 * web.xml : If you override some ftl tags, you should set a context param to your template's path. <br/>Exemple :
 ```XML
 <context-param>
-	<param-name>TemplatePath</param-name>
-	<param-value>webapp://WEB-INF/classes/</param-value>
+  <param-name>TemplatePath</param-name>
+  <param-value>webapp://WEB-INF/classes/</param-value>
 </context-param>
 ```
 * managers.xml : Syntaxe change, rename `<modules>` to `<config>`
@@ -1163,13 +1208,13 @@ create FileInfo FI_FILE_INFO_STD {
 ```Java
 final DtList<D> dtList = resultsRef.readDtList();
 final Export export = new ExportBuilder(ExportFormat.CSV, "ExportDossier")
-		.beginSheet(dtList, "dossiers")
-		.withField(DossierFields.CODE)
-		.withField(DossierFields.TITLE)
-		.withField(DossierFields.MANAGER)
-		.withField(DossierFields.STATE)
-		.withField(DossierFields.CREATION_DATE)
-		.endSheet()
-		.build();
+    .beginSheet(dtList, "dossiers")
+    .withField(DossierFields.CODE)
+    .withField(DossierFields.TITLE)
+    .withField(DossierFields.MANAGER)
+    .withField(DossierFields.STATE)
+    .withField(DossierFields.CREATION_DATE)
+    .endSheet()
+    .build();
 return exportManager.createExportFile(export);
 ```
