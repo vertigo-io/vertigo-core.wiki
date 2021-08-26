@@ -1,5 +1,8 @@
+# from 3.1.1 to 3.2.0
+This version contains mostly fixes and have very few effects on project code
+
 # from 3.1.0 to 3.1.1
-This version contains mostly fixes and have few effect on project code : 
+This version contains mostly fixes and have few effects on project code : 
 * [Ui] Refactor UploadFile component; you may update your FileUploadControler (check [mars FileUploadController](https://github.com/vertigo-io/vertigo-mars/blob/v3.1.1/src/main/java/io/mars/support/controllers/FileUploadController.java)
 * [Ui] Changed how components are override. If you had some, declare their path in your WebConfig
 ```java
