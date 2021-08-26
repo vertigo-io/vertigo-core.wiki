@@ -4,7 +4,7 @@
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 * **[Dynamo] Split Dynamo to multiple module : DataStore, DataModel, DataBase, DataFactory**
 * [Core] Update to Java 11
-* [Core] Lots of renames
+* [Core] Lots of renames (you should use renaming tools)
   * io.vertigo.app to io.vertigo.core.node
   * io.vertigo.app.Home to io.vertigo.core.node.Node
   * io.vertigo.app.AutoCloseableApp to io.vertigo.core.node.AutoCloseableNode
