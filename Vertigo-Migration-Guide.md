@@ -1,4 +1,20 @@
+# from 3.1.0 to 3.1.1
+This version contains mostly fixes and have few effect on project code : 
+* [Ui] Refactor UploadFile component; you may update your FileUploadControler (check [mars FileUploadController](https://github.com/vertigo-io/vertigo-mars/blob/v3.1.1/src/main/java/io/mars/support/controllers/FileUploadController.java)
+* [Ui] Changed how components are override. If you had some, declare their path in your WebConfig
+```java
+@Override
+protected String getCustomComponentsPathPrefix() {
+  return "io/mars/ui/";
+}
+```
+* [Ui] Added Server side rendering, which can be use to comply with a strict CSP.
+* [Ui] Added a thymeleaf vu:text for render escaped text
+
+
 # from 3.0.0 to 3.1.0
+
+**We encourage to upgrade to 3.1.1 version it contains some important fix**
 
 # from 2.1.0 to 3.0.0
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
