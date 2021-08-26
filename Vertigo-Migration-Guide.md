@@ -100,6 +100,106 @@ create DtDefinition DtTicketStatus {
   "closed": { "ticketStatusId" : "CLOSED", "label":"Closed"}}`
 }
 ```
+* **[Studio] Domains aren't defined in ksp anymore. There are renamed by SmartTypes and are declared in a java enum**
+
+Before : 
+```
+create Domain DoId {
+  dataType : Long
+  formatter : FmtId
+  storeType : "NUMERIC"
+}
+
+create Domain DoInstant {
+  dataType : Instant
+  formatter : FmtDateHeure
+  storeType : "TIMESTAMP"
+}
+
+create Domain DoLocaldate {
+  dataType : LocalDate
+  formatter : FmtDate
+  storeType : "DATE"
+}
+
+create Domain DoCurrency {
+  dataType : BigDecimal
+  formatter : FmtCurrency
+  unit : "$"
+  storeType: "NUMERIC(12,2)"
+}
+
+create Domain DoHealth {
+  dataType: Integer
+  formatter : FmtDefault
+  constraint : [CkMinHealthValue0, CkMaxHealthValue100]
+  storeType : "NUMERIC"
+}
+
+create Domain DoLabel {
+  dataType : String
+  formatter : FmtDefault
+  constraint : [CkMaxLength100]
+  storeType : "VARCHAR(100)"
+  indexType : "text_fr:sortable"
+}
+
+create Domain DoEmail {
+  dataType : String
+  formatter : FmtDefault
+  constraint : [CkEmail, CkMaxLength150]
+  storeType : "VARCHAR(150)"
+}
+```
+
+After: 
+```java
+public enum MarsSmartTypes {
+
+  @SmartTypeDefinition(Long.class)
+  @Formatter(clazz = FormatterId.class, arg = "")
+  @SmartTypeProperty(property = "storeType", value = "NUMERIC")
+  Id,
+
+  @SmartTypeDefinition(Instant.class)
+  @Formatter(clazz = FormatterDate.class, arg = "dd/MM/yyyy ' ' HH'h'mm")
+  @SmartTypeProperty(property = "storeType", value = "TIMESTAMP")
+  Instant,
+
+  @SmartTypeDefinition(LocalDate.class)
+  @Formatter(clazz = FormatterDate.class, arg = "dd/MM/yyyy")
+  @SmartTypeProperty(property = "storeType", value = "DATE")
+  Localdate,
+
+  @SmartTypeDefinition(BigDecimal.class)
+  @Formatter(clazz = FormatterDefault.class)
+  @SmartTypeProperty(property = "storeType", value = "NUMERIC(12,2)")
+  @SmartTypeProperty(property = "unit", value = "$")
+  Currency,
+
+  @SmartTypeDefinition(Integer.class)
+  @Formatter(clazz = FormatterDefault.class)
+  @Constraint(clazz = ConstraintNumberMinimum.class, arg = "0", msg = "")
+  @Constraint(clazz = ConstraintNumberMaximum.class, arg = "100", msg = "")
+  @SmartTypeProperty(property = "storeType", value = "NUMERIC")
+  Health,
+
+  @SmartTypeDefinition(String.class)
+  @Formatter(clazz = FormatterDefault.class)
+  @Constraint(clazz = ConstraintStringLength.class, arg = "100", msg = "")
+  @SmartTypeProperty(property = "storeType", value = "VARCHAR(100)")
+  @SmartTypeProperty(property = "indexType", value = "text_fr:sortable")
+  Label,
+
+  @SmartTypeDefinition(String.class)
+  @Formatter(clazz = FormatterDefault.class)
+  @Constraint(clazz = ConstraintRegex.class, arg = "^[_a-zA-Z0-9-]+(\\.[_a-zA-Z0-9-]+)*@[a-zA-Z0-9-]+(\\.[_a-zA-Z0-9-]+)*(\\.[a-zA-Z0-9-]{2,3})+$", msg = "L'email n'est pas valide")
+  @Constraint(clazz = ConstraintStringLength.class, arg = "150", msg = "")
+  @SmartTypeProperty(property = "storeType", value = "VARCHAR(150)")
+  Email,
+}
+```
+
 * [Commons] Move Cache from module commons to module DataStore (change in `yourConfig.yaml` from CmmonsFeatures to DataStoreFeatures)
 * [Commons] Assertion refactor API checkXXX->check().xxx isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue; 
 * [Commons] Rename StringUtil.isEmpty to StringUtil.isBlank
@@ -128,8 +228,7 @@ in web.xml :
     <url-pattern>/api/*</url-pattern>
   </filter-mapping>
 ```
-
-
+* [Vega] Removed AutoSortAndPagination, but it's easier to do it. You cou use DtListState into collectionsManager or storeManager
 * [Ui] Url mandatory on fileUpload component
 * [Ui] Move VUi.methods.httpPostAjax to VUiPage.httpPostAjax
 * [Ui] componentStates are no in VUiPage.$data.componentStates
