@@ -635,7 +635,6 @@ Your boot should look like this:
 * Rename io.vertigo.lang.Describable to io.vertigo.core.component.Describable
 * Rename io.vertigo.core.spaces.component.ComponentInfo to io.vertigo.core.component.ComponentInfo
 * Rename io.vertigo.core.component.di.injector.Injector to io.vertigo.core.component.di.injector.DIInjector
-* Rename io.vertigo.commons.plugins.resource.url.URLResourceResolverPlugin to io.vertigo.core.plugins.resource.url.URLResourceResolverPlugin
 
 * [Dynamo] A DtList can't be optional (especially in Tasks)
 Be sure to make notNull task's attributes of type DtList 
@@ -892,6 +891,7 @@ alter DtDefintion DT_DATA_TO_IMPORT {
 </plugin>
 ```
 * Renamed io.vertigo.commons.plugins.resource.java.ClassPathResourceResolverPlugin to io.vertigo.core.plugins.resource.classpath.ClassPathResourceResolverPlugin
+* Renamed io.vertigo.commons.plugins.resource.url.URLResourceResolverPlugin to io.vertigo.core.plugins.resource.url.URLResourceResolverPlugin
 * Renamed `Home.getComponentSpace()` to `Home.getApp().getComponentSpace()`
 * Renamed `Home.getDefinitionSpace()` to `Home.getApp().getDefinitionSpace()`
 * Moved some class from `io.vertigo.core` to `io.vertigo.app` : Home, App, AppListener, Boot, Logo
