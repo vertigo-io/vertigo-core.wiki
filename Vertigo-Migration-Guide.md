@@ -387,9 +387,10 @@ This is a minor release with several fixes. We encourage you to update to this v
 
 # from 1.0.0 to 1.1.0
 
-[**Renaming tool**](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-1.0.0.jar) _(beta)_<br/>
+A new [**Renaming tool**](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-1.0.0.jar) _(beta)_<br/>
 The file to use to migrate from 1.0.0 to 1.1.0 [here](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-1.0.0-1.1.0.json)
 See previous migration to see usage : [Usage](#usage)
+*(this one isn't the ant file)*
 
 ## Detail
 * [Dynamo] VFile use Instant instead of Date, you should replaced new Date() by Instant.now()
@@ -603,10 +604,10 @@ Pour les projets devant passer de la version 1.7 à la version 2.4, l'indexType 
 
 WARN : There is a blocker issue in vertigo-studio use vertigo-studio v0.9.4a
 
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 * Simpler boot declaration in managers.xml. 
   - Remove all loaderPlugins 
-  - Remove all RegisterPlugins
+  - Remove all RegistryPlugin
   - Declare Definition providers
 
 Your boot should look like this:
@@ -685,7 +686,7 @@ Your managers.xml should look like this:
 * DefinitionSpace.put(Definition) is now hidden, to add Definitions you should add a DefinitionProvider to your managers.xml. It's get() method may returned your definitions
 
 # from 0.9.2 to 0.9.3
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 * __[All] Updated to JDK 8__ : Change your JRE in your pom.xml, project IDE config, compile, ant execution, etc...
 * __[All] Renamed vertigo Option to jdk Optional__
 * __[Dynamo] Split DtObject as Entity (persistent) and simple DtObject (non persistent)__ : 
@@ -741,7 +742,7 @@ You may need to clear your index directory
 
 
 # from 0.9.1 to 0.9.2
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 * [Core] Aligned vertigo Option api to JDK api. You could use the rename tool, in order to rename previous Option api to the new one rename (`isPresent`, `ofNullable`, `orElse`, `of`, `none`). Note that isEmpty is deprecated and hasn't equivalent in jdk api, replace it by !otp.isPresent()
 * [Core] Splitted App and autoCloseable. You should use try(new AutoCloseableApp() { } in unit tests
 * [Dynamo] Renamed DAOBroker to DAO
@@ -751,7 +752,7 @@ You may need to clear your index directory
 * [Dynamo] Create URI public on `DtObjectUtil`
 
 # from 0.9.0 to 0.9.1
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 
 __Important__ : Use v0.9.1a for vertigo quarto. (0.9.1 have a buggy pom.xml)
 
@@ -839,7 +840,7 @@ After:
 * Renamed storeName of TaskDefinition to dataSpace
 
 # from 0.8.3 to 0.9.0
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 _Renaming tool doesn't do all renames, you should do them manually !_
 
 * Added params storeDtName to DbFileStorePlugin.
@@ -937,13 +938,13 @@ and if your project use ParamContainerManager (it's native yet) replaced 'conf:x
 * Refactored ElasticSearch plugins : ``cores`` params is deprecated, and should be replaced by `envIndex` whith the name of this environment (like : `myApp-prod`)
 
 # from 0.8.2 to 0.8.3
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_
 
 * In your index definitions ksp, use DslListFilterBuilder instead of RegExpListFilterBuilder (before named DefaultListFilterBuilder)
 
 
 # from 0.8.1 to 0.8.2
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/develop/update-renaming-tool.xml) _(beta)_
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_
 
 * Renamed io.vertigo.vega.rest.* to io.vertigo.vega.webservice.* (like io.vertigo.vega.rest.model.UiListState to io.vertigo.vega.webservice.model.UiListState)
 * Renamed io.vertigo.vega.plugins.rest.* to io.vertigo.vega.plugins.webservice.* 
