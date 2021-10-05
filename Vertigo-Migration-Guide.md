@@ -567,6 +567,7 @@ public void aMethodName(final TypeOfEvent event) {
 * [dynamo] move database in new module : add it to your pom
 * **[Vega] DtObject Json serialization now use the field's getter. It won't work if it send a exception. Previous usage of search copy_to fields sent exception and must be rewrite.**
 * [tempo] remove module (use vertigo-mail and vertigo-orchestra extensions). Two use vertigo-orchestra use the provided [readme](https://github.com/vertigo-io/vertigo-extensions/tree/develop/vertigo-orchestra) 
+* [tempo] Rename io.vertigo.tempo.mail to io.vertigo.mail
 
 For simpler refactoring from Tempo to Orchestra you may use the memory plugins:
 `MemoryProcessExecutorPlugin`, `MemoryProcessSchedulerPlugin`, `MemoryProcessDefinitionStorePlugin`
