@@ -1,3 +1,18 @@
+# from 3.2.0 to 3.3.0
+* [Datafactory] Change FacetedQueryDefinition linked to DtIndex instead KeyConcept (support multiple indices)
+* [Datafactory] Upgraded loadList api to search into multiple indices
+* [Account] Rename api withCriteria to withSecurityKeys
+* [Ui] Add ViewContext update security : only allow data with a writeable input in UI : 
+Vertigo Ui inputs components are updated, but you may check if you use direclty `vu:include-data`, add `modifiable` attribute if you send this data to server.
+
+* [Ui] Param name of selectedFacets is now defined by `@ViewAttribut("paramName")` (was 'selectedFacets' by default)
+Check if you specify a `paramName, ensure it's the same name in the html page.
+
+* [DataFactory] Rename `innerWriteTo` of customAggregation to `_innerWriteTo`
+* [All] Remove log4j2 conf by default in vertigo jar
+Check you have provided one
+
+
 # from 3.1.1 to 3.2.0
 This version contains mostly fixes and have very few effects on project code
 
