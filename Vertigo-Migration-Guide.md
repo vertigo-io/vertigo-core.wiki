@@ -1,5 +1,6 @@
 # from 3.2.0 to 3.3.0
-* **[Datafactory] Change FacetedQueryDefinition linked to DtIndex instead KeyConcept (support multiple indices)**
+* **[Datafactory] Change FacetedQueryDefinition linked to DtIndex instead KeyConcept (support multiple indices)** 
+* **[Studio] Generated SearchClient are generated per DtIndex instead of KeyConcept.**
 * [Datafactory] Upgraded loadList api to search into multiple indices
 * [Account] Rename api withCriteria to withSecurityKeys
 * **[Ui] Add ViewContext update security : only allow data with a writeable input in UI** : 
