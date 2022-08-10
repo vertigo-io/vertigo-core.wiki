@@ -456,8 +456,8 @@ This replace the previous usage of copy field for sort field. Copy fields could 
 # from 0.9.4 to 1.0.0
 
 A new renaming tool, more powerfull but still in beta is now available.
-[**Renaming tool**](https://github.com/vertigo-io/vertigo/raw/develop/replace-1.0.0.jar) _(beta)_<br/>
-The file to use to migrate from 0.9.4 to 1.0.0 [here](https://github.com/vertigo-io/vertigo/raw/develop/replace-0.9.4-1.0.0.json)
+[**Renaming tool**](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-1.0.0.jar) _(beta)_<br/>
+The file to use to migrate from 0.9.4 to 1.0.0 [here](https://github.com/vertigo-io/vertigo/raw/vertigo-1.1.3/replace-0.9.4-1.0.0.json)
 
 ## usage
 
