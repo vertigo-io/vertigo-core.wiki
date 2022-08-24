@@ -311,7 +311,7 @@ in web.xml :
 
 # from 1.1.3 to 2.0.0
 
-[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo/vertigo-2.0.0/update-renaming-tool.xml) _(beta)_<br/>
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 This tools is a set of ant's tasks. In case of this 2.0, it comes with two usefull targets :
 
 - CONST Java Entity to CamelCase java : Replace old java definitions to CamelCase definition new in vertigo 2.0
