@@ -378,6 +378,7 @@ Replacements are generated in folders : `generated-java` and `generated-ksp`
 * [vega] Removed securityCheck of URL : may use @secured on WS
 * [vega] Removed deprecated UiListState
 * [studio] multiple files for sql init of staticmasterdatas
+* [studio] MasterDataManager is now mandatory
 * [studio] dt objects can be splitted by feature
 * [studio] fix dao import when dt_index = keyconcept
 * [studio] created a SearchClient component dedicated to search access
