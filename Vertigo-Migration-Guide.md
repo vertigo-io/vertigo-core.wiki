@@ -1,3 +1,14 @@
+# from 3.3.0 to 3.4.0
+* **[Core] ParamManager return Optional param values** 
+* **[database] Switch postgre to GENERATED_COLUMNS ()**
+Previously we used `generated_keys`, but this don't work with PostGresql if PK isn't the first column.
+But with `GENERATED_COLUMNS` postgre's jdbc driver add a the column **case-sensitive**, this **break** vertigo insert queries.
+We need to add a parameter in the jdbc url : `quoteReturningIdentifiers=false`
+* [Ui] @RequestMapping are now mandatory, add them if missing on controllers
+* [vega] Rename package auth -> authentication
+
+The other changes are added features or fixes that can be updated seamlessly.
+
 # from 3.2.0 to 3.3.0
 * **[Datafactory] Change FacetedQueryDefinition linked to DtIndex instead KeyConcept (support multiple indices)** 
 * **[Studio] Generated SearchClient are generated per DtIndex instead of KeyConcept.**
