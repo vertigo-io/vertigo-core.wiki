@@ -3,7 +3,7 @@
 * **[database] Switch postgre to GENERATED_COLUMNS ()**
 Previously we used `generated_keys`, but this don't work with PostGresql if PK isn't the first column.
 But with `GENERATED_COLUMNS` postgre's jdbc driver add a the column **case-sensitive**, this **break** vertigo insert queries.
-We need to add a parameter in the jdbc url : `quoteReturningIdentifiers=false`
+We need to add a parameter in the jdbc url : `quoteReturningIdentifiers=false`. You may update the jdbc driver version.
 * [Ui] @RequestMapping are now mandatory, add them if missing on controllers
 * [vega] Rename package auth -> authentication
 
