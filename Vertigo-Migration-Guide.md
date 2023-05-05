@@ -1,3 +1,18 @@
+# from 3.5.0 to 3.6.0
+WIP
+* [Core] Protect URL resolver only accept file, classpath or jar url.
+If you use other unsafe protocols you may use UnsafeURLResourceResolverPlugin 
+* **[Ui] Quasar fix the usage of `q-table__control` for table's slots** (before it add a q-table-control which doesnt exists) : check rendering if you use slots or subtitles.
+
+To roolback to old rendering, you may add a `<div class="column">` or switch flex direction to `column` of `q-table__control` when necessary
+
+
+# from 3.4.0 to 3.5.0
+WIP
+* [Audit] Refactoring api
+* [vega] CSP : Rename parameter externalUrl to cspFrameAncestor
+* [Ui] Add support to link activation of SpringMvcConfig to Vertigo Modules : now you could active Spring controller with the same rules as your vertigo modules
+
 # from 3.3.0 to 3.4.0
 * **[Core] ParamManager return Optional param values** 
 * **[database] Switch postgre to GENERATED_COLUMNS ()**
