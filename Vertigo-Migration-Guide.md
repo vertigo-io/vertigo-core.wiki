@@ -6,6 +6,10 @@ If you use other unsafe protocols you may use UnsafeURLResourceResolverPlugin
 
 To roolback to old rendering, you may add a `<div class="column">` or switch flex direction to `column` of `q-table__control` when necessary
 
+* **[Ui] Add xxx_content_slot on input components to define specific vue's slots (xxx = input, date, or time)**
+Check usage of content for input tags in edit mode. Search for `</vu:`. If you passed content to inputs component put this content into a `<vu:slot name="xxx_content_slot">`
+**Use `edit_content_slot`** for : `autocomplete-edit`, `autocomplete-multiple-edit`, `checkbox-edit`, `checkbox-multiple-edit`, `chips-autocomplete-edit`, `datetime-edit`, `knob-edit`, `radio-edit`, `select-edit`, `select-multiple-edit`, `slider-edit`, `text-area-edit`, `text-editor-edit`, `text-field-edit`     
+**Use `date_content_slot`** for : `date-edit`
 
 # from 3.4.0 to 3.5.0
 WIP
