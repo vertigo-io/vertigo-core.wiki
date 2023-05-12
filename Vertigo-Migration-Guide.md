@@ -4,7 +4,7 @@ WIP
 If you use other unsafe protocols you may use UnsafeURLResourceResolverPlugin 
 * **[Ui] Quasar fix the usage of `q-table__control` for table's slots** (before it add a q-table-control which doesnt exists) : check rendering if you use slots or subtitles.
 
-To roolback to old rendering, you may add a `<div class="column">` or switch flex direction to `column` of `q-table__control` when necessary
+To rollback to old rendering, you may add a `<div class="column">` or switch flex direction to `column` of `q-table__control` when necessary
 
 * **[Ui] Add xxx_content_slot on input components to define specific vue's slots (xxx = input, date, or time)**
 Check usage of content for input tags in edit mode. Search for `</vu:`. If you passed content to inputs component put this content into a `<vu:slot name="xxx_content_slot">`
