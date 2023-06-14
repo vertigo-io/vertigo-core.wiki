@@ -15,7 +15,7 @@ Check usage of content for input tags in edit mode. Search for `</vu:`. If you p
 WIP
 * [Audit] Refactoring api
 * [vega] CSP : Rename parameter externalUrl to cspFrameAncestor
-* [Ui] Add support to link activation of SpringMvcConfig to Vertigo Modules : now you could active Spring controller with the same rules as your vertigo modules
+* [Ui] Add support to link activation of SpringMvcConfig to Vertigo Modules : now you could active Spring controller with the same rules as your vertigo modules : **check your module's feature with Spring controllers extends DefaultUiModuleFeatures**.
 
 # from 3.3.0 to 3.4.0
 * **[Core] ParamManager return Optional param values** 
