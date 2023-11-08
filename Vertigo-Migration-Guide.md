@@ -1,3 +1,14 @@
+# from 4.0.0 to 4.1.0
+WIP
+* [Ui] with new kvStorePlugin : berkeleyDb isn't embedded with vertigo-datastore anymore : you should add needed lib for your kvStorePlugin into your pom.xm
+
+# from 3.6.0 to 4.0.0
+* [Core] Update to JDK17
+* [Core] Rename MessageText to LocaleMessageText
+* [Core] Rename @Analytics to @Trace
+* [Core] Rename Tuple.getValX() to Tuple.valX()
+* [Core] Rename record's getter from getMyProperty to myProperty()
+
 # from 3.5.0 to 3.6.0
 WIP
 * [Core] Protect URL resolver only accept file, classpath or jar url.
