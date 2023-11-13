@@ -1,6 +1,17 @@
 # from 4.0.0 to 4.1.0
 WIP
 * [Ui] with new kvStorePlugin : berkeleyDb isn't embedded with vertigo-datastore anymore : you should add needed lib for your kvStorePlugin into your pom.xm
+* [Ui] Change namedComponent parametre encode : check you use `th:` prefix for thymeleaf, (before param value may be interpreted even without `th:`)
+
+Example, before `th:` not needed : 
+```html
+<vu:select object="myObj" field="id" labelField="label" list="elements" @update:model-value="|httpPostAjax('@{_reload}',vueDataParams(['myObj']))|"/>
+```
+  now `th:` needed :
+```html
+<vu:select object="myObj" field="id" labelField="label" list="elements" th:@update:model-value="|httpPostAjax('@{_reload}',vueDataParams(['myObj']))|"/>
+```
+				    
 
 # from 3.6.0 to 4.0.0
 * [Core] Update to JDK17
@@ -10,7 +21,6 @@ WIP
 * [Core] Rename record's getter from getMyProperty to myProperty()
 
 # from 3.5.0 to 3.6.0
-WIP
 * [Core] Protect URL resolver only accept file, classpath or jar url.
 If you use other unsafe protocols you may use UnsafeURLResourceResolverPlugin 
 * **[Ui] Quasar fix the usage of `q-table__control` for table's slots** (before it add a q-table-control which doesnt exists) : check rendering if you use slots or subtitles.
