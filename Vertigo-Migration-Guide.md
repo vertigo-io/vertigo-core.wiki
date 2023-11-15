@@ -19,6 +19,11 @@ Example, before `th:` not needed :
 * [Core] Rename @Analytics to @Trace
 * [Core] Rename Tuple.getValX() to Tuple.valX()
 * [Core] Rename record's getter from getMyProperty to myProperty()
+* **[Ui, Vega] jakarta namespace : Spring 6, Javalin 5, Jetty 11**
+* **[Ui] Quasar v1 to v2** (see https://quasar.dev/start/upgrade-guide/)
+* **[Ui] Vue2 -> Vue3** (see https://v3-migration.vuejs.org/)
+  - use `@vue:mounted` instead of `@hook:mounted`
+* **[Ui] Replace buttons attribute ariaLabel to title** (aria-label wasn't use for a11y in button, title was)
 
 # from 3.5.0 to 3.6.0
 * [Core] Protect URL resolver only accept file, classpath or jar url.
