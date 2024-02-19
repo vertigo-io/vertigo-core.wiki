@@ -11,7 +11,9 @@ Example, before `th:` not needed :
 ```html
 <vu:select object="myObj" field="id" labelField="label" list="elements" th:@update:model-value="|httpPostAjax('@{_reload}',vueDataParams(['myObj']))|"/>
 ```
-				    
+* AbstractSqlSearchLoader : 1st generic attribute is removed
+* OIDCAppLoginHandler : `doLogin` last parameter, change from `AuthorizationSuccessResponse` to `OIDCTokens`
+* ElasticSearchFeatures, restHL feature (RestHighLevelElasticSearchConnector) have now mandatory boolean parameter `ssl` 
 
 # from 3.6.0 to 4.0.0
 * [Core] Update to JDK17
@@ -20,10 +22,17 @@ Example, before `th:` not needed :
 * [Core] Rename Tuple.getValX() to Tuple.valX()
 * [Core] Rename record's getter from getMyProperty to myProperty()
 * **[Ui, Vega] jakarta namespace : Spring 6, Javalin 5, Jetty 11**
+  - use `jakarta` package instead of `javax`
 * **[Ui] Quasar v1 to v2** (see https://quasar.dev/start/upgrade-guide/)
+  - The color CSS variable names in Quasar have changed (cf link), somes was defined by Vertigo and have changed too :
+    - `--q-color-primary-invert` => `--v-primary-invert`
+    - `--q-color-secondary-invert` => `--v-secondary-invert`
+    - `--q-color-accent-invert` => `--v-accent-invert`
 * **[Ui] Vue2 -> Vue3** (see https://v3-migration.vuejs.org/)
   - use `@vue:mounted` instead of `@hook:mounted`
+  - Attributes on `<img>` are more strict, width and height must not contains unit (eg: px) or it will be set to 0
 * **[Ui] Replace buttons attribute ariaLabel to title** (aria-label wasn't use for a11y in button, title was)
+  - if `icon` attribute is set, `title` is mandatory
 
 # from 3.5.0 to 3.6.0
 * [Core] Protect URL resolver only accept file, classpath or jar url.
