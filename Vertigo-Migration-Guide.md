@@ -1,3 +1,12 @@
+# from 4.1.0 to 4.2.0
+WIP
+* **[DataModel] Renamings** :
+  - `DtObject` to `DataObject`
+  - `DtField` to `DataField`
+  - `DtFieldName` to `DataFieldName`
+  - `DtDefinition` to `DataDefinition`
+  - `DtObjectUtil` to `DataModelUtil`
+
 # from 4.0.0 to 4.1.0
 WIP
 * [Ui] with new kvStorePlugin : berkeleyDb isn't embedded with vertigo-datastore anymore : you should add needed lib for your kvStorePlugin into your pom.xm
@@ -33,6 +42,7 @@ Example, before `th:` not needed :
   - Attributes on `<img>` are more strict, width and height must not contains unit (eg: px) or it will be set to 0
 * **[Ui] Replace buttons attribute ariaLabel to title** (aria-label wasn't use for a11y in button, title was)
   - if `icon` attribute is set, `title` is mandatory
+* [Quarto] Rename feature `export` to `exporter`
 
 # from 3.5.0 to 3.6.0
 * [Core] Protect URL resolver only accept file, classpath or jar url.
