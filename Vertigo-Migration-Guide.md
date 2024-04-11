@@ -698,7 +698,7 @@ Pour les projets devant passer de la version 1.7 à la version 2.4, l'indexType 
 WARN : There is a blocker issue in vertigo-studio use vertigo-studio v0.9.4a
 
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
-* Simpler boot declaration in managers.xml. 
+* Simpler boot declaration in managers.xml *(not in renaming tool)*. 
   - Remove all loaderPlugins 
   - Remove all RegistryPlugin
   - Declare Definition providers
