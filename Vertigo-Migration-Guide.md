@@ -832,6 +832,7 @@ and reference the ElasticSearch 1.7 plugins in your managers.xml : (just change 
 You may need to clear your index directory
 
 * [Dynamo] ElasticSearch 2.3.5 there is no more standard analyzer by default, for primitive types you should declared an empty analyzer name like `indexType:":integer"`
+* [Dynamo] Attributes `DTC notNull:"false"` aren't accepted anymore : A list is never optional
 
 
 # from 0.9.1 to 0.9.2
