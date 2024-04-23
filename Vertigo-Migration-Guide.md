@@ -684,14 +684,12 @@ final ProcessDefinition processDefinition = ProcessDefinition.legacyBuilder("PRO
         .build();
 ```
 
-## Nettoyage
+## Cleaning
+For projects that need to transition from version 1.7 to version 2.4, the indexType becomes mandatory for String and BigDecimal types:
 
-Pour les projets devant passer de la version 1.7 à la version 2.4, l'indexType devient obligatoire pour les type String et BigDecimal : 
-
-- Dans la définitions des domains (.ksp) l'index_type pour tous les domaines de type String devient obligatoire => pour un champ VARCHAR de type code utiliser indexType: "code", pour un champ "CLOB" ou "VARCHAR" de type saisie libre utiliser  "text_fr"
-- Dans la définitions des domains (.ksp) l'index_type pour tous les domaines de type BigDecimal devient obligatoire => utiliser un indexType "double".
-- Dans la définitions des domains (.ksp) pour tous les domaines de type Long, l'index_type NE doit PAS être précisé.
-
+- In the domain definitions (.ksp), the index_type for all domains of type String becomes mandatory => for a VARCHAR field of type code use indexType: “code”, for a “CLOB” or “VARCHAR” field of free entry type use “text_fr”
+- In the domain definitions (.ksp), the index_type for all domains of type BigDecimal becomes mandatory => use an indexType “double”.
+- In the domain definitions (.ksp) for all domains of type Long, the index_type SHOULD NOT be specified.
 
 # from 0.9.3 to 0.9.4
 
