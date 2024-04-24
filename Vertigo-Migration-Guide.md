@@ -523,11 +523,78 @@ With renaming tool, we set feature to "APP", but you should
 * [Dynamo] Update ElasticSearch to 5.6, and Lucene to 6.6.0
 This update need some reworks in your project due to a lots of api breaking changes in ElasticSearch.
 - keyword fields aren't tokenized by definition : now you can't use an analyzer for them anymore : you must use a normalizer instead.
-- fields are managed in a new way in ES and can't be use for facet if not configured to (not a FieldData by default in ES). We extends indexType params in domain's definitions to support a `facetable` parameter, it must be use for fields in facets.
+
+before : 
+```YAML
+index :
+    analysis :
+        analyzer :
+            code :
+                tokenizer : keyword
+                filter : [standard]
+            multiple_code :
+                tokenizer : piped_keywords
+                filter : [standard]
+            sortable :
+                tokenizer : keyword
+                filter : [lowercase, asciifolding]
+            text_fr :
+                tokenizer : standard
+                filter : [standard, lowercase, snowball, elision]
+        tokenizer :
+            keyword :
+                type : keyword
+            piped_keywords :
+                type : pattern
+                pattern : '([|])'
+        filter :
+            snowball:
+                type : snowball
+                language: French
+            elision:
+                type : elision
+                articles: [l, m, t, qu, n, s, j, d]
+```
+
+after : 
+```YAML
+index :
+    analysis :
+        normalizer :
+            code :
+                type : custom
+            sortable :
+                type : custom
+                filter : ["lowercase", "asciifolding"]  
+        analyzer :
+            multiple_code :
+                tokenizer : piped_keywords
+                filter : [standard]
+            text_fr :
+                tokenizer : standard
+                filter : [standard, lowercase, snowball, elision]
+        tokenizer :
+            keyword :
+                type : keyword
+            piped_keywords :
+                type : pattern
+                pattern : '([|])'
+        filter :
+            snowball:
+                type : snowball
+                language: French
+            elision:
+                type : elision
+                articles: [l, m, t, qu, n, s, j, d]
+```
+
+- fields are managed in a new way in ES and can't be use for facet if not configured to (not a FieldData by default in ES). We extends indexType params in domain's definitions to support a `facetable` parameter, it must be use for fields in facets. (fieldType look like : `indexType: "string:facetable"`)
+
+
 - We added a `sortable` parameter in indexType. This add a duplication of the value with a keyword normalizer. This new field is named from the source field and the `.keyword` suffix. Vertigo switch automatically to this keyword field when necessary for sort or facet. 
-This replace the previous usage of copy field for sort field. Copy fields could be use for aggregate many field in one.
+This replace the previous usage of copy field for sort field (like `*_not_analyzed` fields). Copy fields could be use for aggregate many fields in one.
 * **[Studio] Moved Tasks with only one input of data-object from xxModuleNamexxPAO to xxObjectxxDAO.**
-* [Vega] Some renames link to Search's rework. in WebServices API, UiListState should be replace by DtListState. And UiSelectedFacets should be replace by SelectedFacetValues.
+* [Vega] Some renames link to Search's rework. In WebServices API, UiListState should be replace by DtListState. And UiSelectedFacets should be replace by SelectedFacetValues.
 
 # from 0.9.4 to 1.0.0
 
