@@ -267,36 +267,30 @@ public enum MarsSmartTypes {
 
   @SmartTypeDefinition(Long.class)
   @Formatter(clazz = FormatterId.class, arg = "")
-  @SmartTypeProperty(property = "storeType", value = "NUMERIC")
   Id,
 
   @SmartTypeDefinition(Instant.class)
   @Formatter(clazz = FormatterDate.class, arg = "dd/MM/yyyy ' ' HH'h'mm")
-  @SmartTypeProperty(property = "storeType", value = "TIMESTAMP")
   Instant,
 
   @SmartTypeDefinition(LocalDate.class)
   @Formatter(clazz = FormatterDate.class, arg = "dd/MM/yyyy")
-  @SmartTypeProperty(property = "storeType", value = "DATE")
   Localdate,
 
   @SmartTypeDefinition(BigDecimal.class)
   @Formatter(clazz = FormatterDefault.class)
   @SmartTypeProperty(property = "storeType", value = "NUMERIC(12,2)")
-  @SmartTypeProperty(property = "unit", value = "$")
   Currency,
 
   @SmartTypeDefinition(Integer.class)
   @Formatter(clazz = FormatterDefault.class)
   @Constraint(clazz = ConstraintNumberMinimum.class, arg = "0", msg = "")
   @Constraint(clazz = ConstraintNumberMaximum.class, arg = "100", msg = "")
-  @SmartTypeProperty(property = "storeType", value = "NUMERIC")
   Health,
 
   @SmartTypeDefinition(String.class)
   @Formatter(clazz = FormatterDefault.class)
   @Constraint(clazz = ConstraintStringLength.class, arg = "100", msg = "")
-  @SmartTypeProperty(property = "storeType", value = "VARCHAR(100)")
   @SmartTypeProperty(property = "indexType", value = "text_fr:sortable")
   Label,
 
@@ -304,10 +298,52 @@ public enum MarsSmartTypes {
   @Formatter(clazz = FormatterDefault.class)
   @Constraint(clazz = ConstraintRegex.class, arg = "^[_a-zA-Z0-9-]+(\\.[_a-zA-Z0-9-]+)*@[a-zA-Z0-9-]+(\\.[_a-zA-Z0-9-]+)*(\\.[a-zA-Z0-9-]{2,3})+$", msg = "L'email n'est pas valide")
   @Constraint(clazz = ConstraintStringLength.class, arg = "150", msg = "")
-  @SmartTypeProperty(property = "storeType", value = "VARCHAR(150)")
   Email,
 }
 ```
+
+In KSP, keep dataType and storeType only (used by generations).
+```
+create Domain DoId {
+  dataType : Long
+  storeType : "NUMERIC"
+}
+
+create Domain DoInstant {
+  dataType : Instant
+  storeType : "TIMESTAMP"
+}
+
+create Domain DoLocaldate {
+  dataType : LocalDate
+  storeType : "DATE"
+}
+
+create Domain DoCurrency {
+  dataType : BigDecimal
+  storeType: "NUMERIC(12,2)"
+}
+
+create Domain DoHealth {
+  dataType: Integer
+  storeType : "NUMERIC"
+}
+
+create Domain DoLabel {
+  dataType : String
+  storeType : "VARCHAR(100)"
+}
+
+create Domain DoEmail {
+  dataType : String
+  storeType : "VARCHAR(150)"
+}
+```
+
+You could use this regexp to start your ProjectSmartTypes.java file (you must finished manually) :
+`create Domain Do(.*)\s*\{(\r?\n)\s*dataType\s*:\s*(\w+)\r?\n([^}]*\r?\n)*\s*\}`
+replaced by 
+`@SmartTypeDefinition(\3.class)\2@Formatter(clazz = FormatterDefault.class)\2\1,`
 
 * [Commons] Move Cache from module commons to module DataStore (change in `yourConfig.yaml` from CmmonsFeatures to DataStoreFeatures)
 * [Commons] Assertion refactor API checkXXX->check().xxx isEmpty -> IsBlank; argNotEmpty -> isNotBlank; isNotNull, isTrue; 
