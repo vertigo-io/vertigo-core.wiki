@@ -279,7 +279,6 @@ public enum MarsSmartTypes {
 
   @SmartTypeDefinition(BigDecimal.class)
   @Formatter(clazz = FormatterDefault.class)
-  @SmartTypeProperty(property = "storeType", value = "NUMERIC(12,2)")
   Currency,
 
   @SmartTypeDefinition(Integer.class)
