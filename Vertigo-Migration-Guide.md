@@ -158,6 +158,7 @@ protected String getCustomComponentsPathPrefix() {
   * io.vertigo.dynamo.search to io.vertigo.datafactory.search
   * io.vertigo.dataxxx.yyy.metamodel to io.vertigo.dataxxx.yyy.definitions
   * io.vertigo.database.timeseries.TimeSeriesDataBaseManager to io.vertigo.database.timeseries.TimeSeriesManager;
+  * io.vertigo.dynamox.search.AbstractSqlSearchLoader to io.vertigo.datafactory.impl.search.loader.AbstractSqlSearchLoader
   * io.vertigo.dynamox.domain.constraint to io.vertigo.datamodel.impl.smarttype.constraint
   * io.vertigo.dynamox.domain.formatter to io.vertigo.datamodel.impl.smarttype.formatter
   * io.vertigo.social.services.* to io.vertigo.social.*
@@ -173,6 +174,7 @@ protected String getCustomComponentsPathPrefix() {
   * *.smarttype.formatter.Formatter to io.vertigo.basics.formatter.Formatter
   * io.vertigo.dynamox.task.TaskEngineSelect to io.vertigo.basics.task.TaskEngineSelect
   * io.vertigo.dynamox.search.AbstractSqlSearchLoader to io.vertigo.datafactory.impl.search.loader.AbstractSqlSearchLoader
+  * StoreManager is split in two Managers : storeManager.getDataStore() to EntityStoreManager, and storeManager.getFileStore() to FileStoreManager
 
 * [Studio] Change how resource are registered (there are MetamodelResource and not DefinitionProvider). Check sample on [mars/mda](https://github.com/vertigo-io/vertigo-mars/tree/v3.0.0/src/main/java/io/mars/support/mda)
 Studio use a specific studio-config.yaml like this : 
