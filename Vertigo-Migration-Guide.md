@@ -1,5 +1,4 @@
 # from 4.1.0 to 4.2.0
-WIP
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 
 * **[DataModel] Renamings** : (use renaming tool)
@@ -10,7 +9,6 @@ WIP
   - `DtObjectUtil` to `DataModelUtil`
 
 # from 4.0.0 to 4.1.0
-WIP
 * [Ui] with new kvStorePlugin : berkeleyDb isn't embedded with vertigo-datastore anymore : you should add needed lib for your kvStorePlugin into your pom.xm
 * [Ui] Change namedComponent parametre encode : check you use `th:` prefix for thymeleaf, (before param value may be interpreted even without `th:`)
 
