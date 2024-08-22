@@ -1,6 +1,8 @@
 # from 4.1.0 to 4.2.0
 WIP
-* **[DataModel] Renamings** :
+[**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
+
+* **[DataModel] Renamings** : (use renaming tool)
   - `DtObject` to `DataObject`
   - `DtField` to `DataField`
   - `DtFieldName` to `DataFieldName`
