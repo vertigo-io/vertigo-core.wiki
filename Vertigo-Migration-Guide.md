@@ -7,6 +7,7 @@
   - `DtFieldName` to `DataFieldName`
   - `DtDefinition` to `DataDefinition`
   - `DtObjectUtil` to `DataModelUtil`
+* [Ui] : modal component now have `width` and `height` parameter. If you were using `iframe_width` and `iframe_height`, you must change to the new parameters.
 
 # from 4.0.0 to 4.1.0
 * [Ui] with new kvStorePlugin : berkeleyDb isn't embedded with vertigo-datastore anymore : you should add needed lib for your kvStorePlugin into your pom.xm
