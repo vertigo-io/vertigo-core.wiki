@@ -7,6 +7,18 @@
   - `DtFieldName` to `DataFieldName`
   - `DtDefinition` to `DataDefinition`
   - `DtObjectUtil` to `DataModelUtil`
+* **[Ui] Add better handling of missing context with a redirectUrl** 
+
+There is a new mandatory KVCollection to set in your configuration : `VViewInitContext`. It keep the initContext parameters of each page, when the context is missing, Vertigo try to reload the initContext of the page with these parameters. The TTL of this KVCollection should be greater or equals to the `VViewContext` TTL.
+
+For berkeley db, it may look like this : 
+
+```Yaml
+        - kvStore.berkeley:
+          collections: VViewContext;TTL=3600, VViewInitContext;TTL=3600 #=1h
+          dbFilePath: ${java.io.tmpdir}/vertigo-ui/ViewContext
+```
+
 * [Ui] : modal component now have `width` and `height` parameter. If you were using `iframe_width` and `iframe_height`, you must change to the new parameters.
 
 # from 4.0.0 to 4.1.0
