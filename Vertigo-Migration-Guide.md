@@ -10,7 +10,8 @@
 
 * **[Ui] Add better handling of missing context with a redirectUrl** 
 
-There is a new mandatory KVCollection to set in your configuration : `VViewInitContext`. It keep the initContext parameters of each page, when the context is missing, Vertigo try to reload the initContext of the page with these parameters. The TTL of this KVCollection should be greater or equals to the `VViewContext` TTL.
+There is a new mandatory KVCollection to set in your configuration : `VViewInitContext`. It keep the initContext parameters of each page. When the context is missing, Vertigo try to reload the initContext of the page with these parameters. 
+The TTL of this KVCollection should be greater or equals to the `VViewContext` TTL.
 
 For berkeley db, it may look like this : 
 
