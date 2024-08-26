@@ -7,6 +7,7 @@
   - `DtFieldName` to `DataFieldName`
   - `DtDefinition` to `DataDefinition`
   - `DtObjectUtil` to `DataModelUtil`
+
 * **[Ui] Add better handling of missing context with a redirectUrl** 
 
 There is a new mandatory KVCollection to set in your configuration : `VViewInitContext`. It keep the initContext parameters of each page, when the context is missing, Vertigo try to reload the initContext of the page with these parameters. The TTL of this KVCollection should be greater or equals to the `VViewContext` TTL.
