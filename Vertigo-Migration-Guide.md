@@ -1,3 +1,20 @@
+# from 4.2.0 to 4.3.0
+
+* **[Ui] `vu:page` attributes moved to `vu:head` : `vuiDevMode`, `vuejsDevMode`, `quasarVersion`, `vertigoUiVersion`**
+* [Ui] when using SSR, `vu:head` needs the `vuiSsr` attribute to the same value as `<vu:page>`
+* [Ui] `vu:page` slot `libraries_slot` no longer exists, move your declarations to your `<head>`
+* [Ui] Quasar js file is now included with defer attribute, you may need to listen for vui events to trigger your code after vue initialization (eg: using `Quasar.dom.ready` method)
+
+Reminder : Since 4.0.0, `vertigo-ui-mpa.js` trigger events at different initializations point :
+- vui-before-app-create
+- vui-before-plugins
+- vui-before-page-mounted
+- vui-after-page-mounted
+
+You can use them for example to register vue components :
+
+`window.addEventListener('vui-before-page-mounted', function(event) { Vue.use(xxx); })`
+
 # from 4.1.0 to 4.2.0
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 
