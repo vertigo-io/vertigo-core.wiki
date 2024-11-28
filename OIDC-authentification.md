@@ -1,15 +1,14 @@
 First of all, you need to configure your OIDC connector in your application yaml file.
 
-Mandatory parameters are in bold.
 
 ```yaml
   io.vertigo.connectors.oidc.OIDCFeatures:
     features:
       - oidc:
           name: Name of the connector, default 'main'
-          **clientName**: Client name as defined in your SSO
+          clientName: Mandatory. Client name as defined in your SSO
           clientSecret: Client name as defined in your SSO (recommended)
-          **url**: URL of your SSO provider
+          url: Mandatory. URL of your SSO provider
           metadataFile: File containing the SSO provider metadata, if not present the metadata will be fetched from the SSO provider on his wellknown url
           jwsAlgorithm: Algorithm used to sign the id token, default 'RS256'
           usePKCE: Use PKCE for the authorization code flow, default 'true'
