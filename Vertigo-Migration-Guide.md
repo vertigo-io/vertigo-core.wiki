@@ -19,6 +19,9 @@ You can use them for example to register vue components :
 `window.addEventListener('vui-before-page-mounted', function(event) { Vue.use(xxx); })`
 
 # from 4.1.0 to 4.2.0
+
+⚠️ Do not use 4.2.0 of vertigo-studio, use 4.2.0a instead
+
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/master/migration-tools/update-renaming-tool.xml) _(beta)_<br/>
 
 * **[DataModel] Renamings** : (use renaming tool)
