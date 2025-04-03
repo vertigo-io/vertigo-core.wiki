@@ -85,6 +85,7 @@ Example, before `th:` not needed :
 # from 3.5.0 to 3.6.0
 * [Core] Protect URL resolver only accept file, classpath or jar url.
 If you use other unsafe protocols you may use UnsafeURLResourceResolverPlugin 
+* **[Vega]** `authentication` feature no longer have `defaultRedirectUrl` parameter. Redirect Url must be provided through the `doLogin` method of the `appLoginHandler`. Redirect Url after logout is provided with the new `doLogout` method.
 * **[Ui] Quasar fix the usage of `q-table__control` for table's slots** (before it add a q-table-control which doesnt exists) : check rendering if you use slots or subtitles.
 
 To rollback to old rendering, you may add a `<div class="column">` or switch flex direction to `column` of `q-table__control` when necessary
