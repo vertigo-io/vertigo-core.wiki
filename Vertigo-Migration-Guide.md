@@ -5,6 +5,14 @@
 * [Ui] `vu:messages-dsfr` renamed to `vu:dsfr-messages`
 * [Ui] when using SSR, `vu:head` needs the `vuiSsr` attribute to the same value as `<vu:page>`
 * [Ui] `vu:page` slot `libraries_slot` no longer exists, move your declarations to your `<head>`
+If your script need `Quasar`, you should could use an event to wait libs to load.
+Example for iconSet :
+```JavaScript
+window.addEventListener('vui-before-plugins', function(event) {
+    Quasar.iconSet.set( { /** all icon set data **/ });
+});
+```
+
 * [Ui] Quasar js file is now included with defer attribute, you may need to listen for vui events to trigger your code after vue initialization (eg: using `Quasar.dom.ready` method)
 * [Vega][OIDC] `OIDCDeploymentConnector` (OIDCFeatures in yaml config) `scopes` and `externalUrl` parameters moved to `OIDCWebAuthenticationPlugin` (VegaFeatures -> authentication.oidc parameters in yaml config)
 * [Vega][OIDC] `OIDCDeploymentConnector` (OIDCFeatures in yaml config) `loginLocaleParamName` parameter renamed to `localeParamNameOpt`
