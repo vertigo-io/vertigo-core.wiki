@@ -5,7 +5,7 @@
 * [Ui] `vu:messages-dsfr` renamed to `vu:dsfr-messages`
 * [Ui] when using SSR, `vu:head` needs the `vuiSsr` attribute to the same value as `<vu:page>`
 * [Ui] `vu:page` slot `libraries_slot` no longer exists, move your declarations to your `<head>`
-If your script need `Quasar`, you should could use an event to wait libs to load.
+If your script need `Quasar` (check browser console), you should could use an event to wait libs to load.
 Example for iconSet :
 ```JavaScript
 window.addEventListener('vui-before-plugins', function(event) {
