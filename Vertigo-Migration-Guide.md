@@ -27,6 +27,11 @@ You can use them for example to register vue components :
 
 `window.addEventListener('vui-before-page-mounted', function(event) { Vue.use(xxx); })`
 
+* [Planning] Some refactoring to support new features
+- If lots of changes, you may use `AgendaControllerHelper` instead of AbstractController
+- `AbstractAgendaController.initContext` add param modeTranchesHoraire, use `false` for older behaviour
+- `PlanningServices.createPlageHoraire` use List<UID<Agenda>> and add param maxWeekDaysNumber
+
 # from 4.1.0 to 4.2.0
 
 ⚠️ Do not use 4.2.0 of vertigo-studio, use 4.2.0a instead
