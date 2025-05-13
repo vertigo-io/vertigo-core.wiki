@@ -12,7 +12,7 @@ window.addEventListener('vui-before-plugins', function(event) {
     Quasar.iconSet.set( { /** all icon set data **/ });
 });
 ```
-
+* [Ui] When we added dsfr components, we moved legacy ui components to `io/vertigo/ui/components/quasar/` base path. You may have use this path, if you declared ResourceBundleMessageSource basenames. (then replace `"io/vertigo/ui/components/` by `"io/vertigo/ui/components/quasar/`)
 * [Ui] Quasar js file is now included with defer attribute, you may need to listen for vui events to trigger your code after vue initialization (eg: using `Quasar.dom.ready` method)
 * [Vega][OIDC] `OIDCDeploymentConnector` (OIDCFeatures in yaml config) `scopes` and `externalUrl` parameters moved to `OIDCWebAuthenticationPlugin` (VegaFeatures -> authentication.oidc parameters in yaml config)
 * [Vega][OIDC] `OIDCDeploymentConnector` (OIDCFeatures in yaml config) `loginLocaleParamName` parameter renamed to `localeParamNameOpt`
