@@ -1,7 +1,7 @@
 # from 4.2.0 to 4.3.0
 
 * **[Ui] `vu:page` attributes moved to `vu:head` : `vuiDevMode`, `vuejsDevMode`, `quasarVersion`, `vertigoUiVersion`**
-* **[Ui] Default format for date is now iso: `yyyy-MM-dd`. You may change some of your js code. If needed you can include data formatted with suffix `_fmt`**
+* **[Ui] Default format for date is now iso: `YYYY-MM-DD`. You may change some of your js code. If needed you can include data formatted with suffix `_fmt`**
 
 Example: 
 ```Javascript
