@@ -19,7 +19,7 @@ Example:
 * **[DataFactory] Elastic *deprecated* Transport protocol renamed maven artifact from `transport` to `x-pack-transport`**
 * [Ui] `vu:messages-dsfr` renamed to `vu:dsfr-messages`
 * [Ui] when using SSR, `vu:head` needs the `vuiSsr` attribute to the same value as `<vu:page>`
-* [Ui] Add wysiwyg editor based on tiptap (quasar editor is renamed q-text-editor)
+* [Ui] Add wysiwyg editor based on tiptap (**quasar editor is renamed q-text-editor**, you may rename it in your pages if using it)
 * [Ui] usage of `v-modal` class for dialog, make the dialog to be fullscreen and may broke your layout
 * [Ui] `vu:page` slot `libraries_slot` no longer exists, move your declarations to your `<head>`
 If your script need `Quasar` (check browser console), you should could use an event to wait libs to load.
