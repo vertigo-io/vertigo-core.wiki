@@ -1,3 +1,9 @@
+# from 4.3.0 to 4.3.1
+This is a version with multiple fix and added features.. only few changes..
+* **[Studio] Fix name multiSelectable in FacetDefinition** (multi**s**electable before)
+* [Ui][Quasar] Add Reactive components for select, text-field and text-editor (use th:with="reactive=true")
+You may need it, if you have some input component in table. It force a `vue-js client side` reactive version.
+
 # from 4.2.0 to 4.3.0
 
 * **[Ui] `vu:page` attributes moved to `vu:head` : `vuiDevMode`, `vuejsDevMode`, `quasarVersion`, `vertigoUiVersion`**
