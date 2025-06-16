@@ -3,6 +3,7 @@ This is a version with multiple fix and added features.. only few changes..
 * **[Studio] Fix name multiSelectable in FacetDefinition** (multi**s**electable before)
 * [Ui][Quasar] Add Reactive components for select, text-field and text-editor (use th:with="reactive=true")
 You may need it, if you have some input component in table. It force a `vue-js client side` reactive version.
+* [Ui] Update Spring 6.2.5 -> 6.2.8. You may update your versions, if using other spring modules (like spring-test)
 
 # from 4.2.0 to 4.3.0
 
