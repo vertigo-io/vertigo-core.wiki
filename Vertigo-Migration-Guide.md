@@ -1,3 +1,10 @@
+# from 4.3.x to 5.0.0
+* **[Vega] ContentSecurityPolicyFilter ${..} are now resolved by the paramManager. Old syntax must be updated :**
+  - `${cspFrameAncestor}` => `${CSP_FRAME_ANCESTOR}`
+  - `${cspParam1}` => `${CSP_PARAM1}`
+  - `${cspParam2}` => `${CSP_PARAM2}`
+  - `${cspParam3}` => `${CSP_PARAM3}`
+
 # from 4.3.0 to 4.3.1
 This is a version with multiple fix and added features.. only few changes..
 * **[Studio] Fix name multiSelectable in FacetDefinition** (multi**s**electable before)
