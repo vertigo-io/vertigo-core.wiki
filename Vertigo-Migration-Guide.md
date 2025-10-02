@@ -24,6 +24,7 @@ Example:
 ```
 
 * **[DataFactory] Elastic *deprecated* Transport protocol renamed maven artifact from `transport` to `x-pack-transport`**
+* [Ui] Remove `UiRequestUtil.removeCurrentUiMessageStack`, you may use `UiRequestUtil.setCurrentUiMessageStack(new VSpringMvcUiMessageStack());` instead
 * [Ui] `vu:messages-dsfr` renamed to `vu:dsfr-messages`
 * [Ui] when using SSR, `vu:head` needs the `vuiSsr` attribute to the same value as `<vu:page>`
 * [Ui] Add wysiwyg editor based on tiptap (**quasar editor is renamed q-text-editor**, you may rename it in your pages if using it)
