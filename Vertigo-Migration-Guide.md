@@ -56,6 +56,7 @@ You can use them for example to register vue components :
 - If lots of changes, you may use `AgendaControllerHelper` instead of AbstractController
 - `AbstractAgendaController.initContext` add param modeTranchesHoraire, use `false` for older behaviour
 - `PlanningServices.createPlageHoraire` use List<UID<Agenda>> and add param maxWeekDaysNumber
+* [Core] If you have testing activeFlags via paramManager (`VERTIGO_BOOT_ACTIVE_FLAGS`), you may prefer to use `Node.getNode().getNodeConfig().activeFlags()`
 
 # from 4.1.0 to 4.2.0
 
