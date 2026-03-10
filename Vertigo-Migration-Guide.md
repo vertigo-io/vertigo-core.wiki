@@ -1,11 +1,17 @@
 # from 4.3.x to 5.0.0
+
 * **[Vega] ContentSecurityPolicyFilter ${..} are now resolved by the paramManager. Old syntax must be updated :**
   - `${cspFrameAncestor}` => `${CSP_FRAME_ANCESTOR}`
   - `${cspParam1}` => `${CSP_PARAM1}`
   - `${cspParam2}` => `${CSP_PARAM2}`
   - `${cspParam3}` => `${CSP_PARAM3}`
 
+# from 4.3.1 to 4.3.2
+
+* [Vega] JsonEngine `fromJson` with String in first parameter now need extra parameters. Add `, Collections.emptySet(), Collections.emptySet()` to keep old behavior.
+
 # from 4.3.0 to 4.3.1
+
 This is a version with multiple fix and added features.. only few changes..
 * **[Studio] Fix name multiSelectable in FacetDefinition** (multi**s**electable before)
 * [Ui][Quasar] Add Reactive components for select, text-field and text-editor (use th:with="reactive=true")
