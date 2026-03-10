@@ -24,6 +24,7 @@ Example:
 ```
 
 * **[DataFactory] Elastic *deprecated* Transport protocol renamed maven artifact from `transport` to `x-pack-transport`**
+* [commons] `Base64Codec` renamed to `Base64UrlCodec` (and add `Base64LegacyCodec` if needed)
 * [Ui] Remove `UiRequestUtil.removeCurrentUiMessageStack`, you may use `UiRequestUtil.setCurrentUiMessageStack(new VSpringMvcUiMessageStack());` instead
 * [Ui] `vu:messages-dsfr` renamed to `vu:dsfr-messages`
 * [Ui] when using SSR, `vu:head` needs the `vuiSsr` attribute to the same value as `<vu:page>`
