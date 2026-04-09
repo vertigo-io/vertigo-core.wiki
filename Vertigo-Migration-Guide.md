@@ -6,6 +6,10 @@
   - `${cspParam2}` => `${CSP_PARAM2}`
   - `${cspParam3}` => `${CSP_PARAM3}`
 
+# from 4.3.2 to 4.4.0
+
+* [Ui] Remove specific css rules from vertigo-ui.css affecting projects that uses quasar components and dsfr css (more detail, see https://github.com/vertigo-io/vertigo-libs/commit/1e4d857028171a81c02f26bd1b280fe6c9b383f0)
+
 # from 4.3.1 to 4.3.2
 
 * [Vega] JsonEngine `fromJson` with String in first parameter now need extra parameters. Add `, Collections.emptySet(), Collections.emptySet()` to keep old behavior.
