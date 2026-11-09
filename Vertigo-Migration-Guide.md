@@ -11,13 +11,14 @@
 * **[All] Dependency injection switched from `javax.inject` to `jakarta.inject`.** Replace all `javax.inject.Inject` imports by `jakarta.inject.Inject` in your code.
 * **[All] Web stack upgraded : Jetty 11 -> 12, Javalin 6 -> 7, Spring 6 -> 7.** Update your own spring modules versions accordingly (spring-test, spring-security...). Jetty websocket maven artifact is renamed `websocket-jetty-server` -> `jetty-websocket-jetty-server`.
 * **[App] Embedded Jetty + JSP (ex: web.xml error pages) : replace the `org.eclipse.jetty:apache-jsp` dependency by `org.eclipse.jetty.ee10:jetty-ee10-apache-jsp`** (artifact moved with jetty 12). Without it JSP support silently disappears and every server error shows up as a bare 404 instead of your error page.
-* **[Connectors] ElasticSearch 7 support dropped** : `vertigo-elasticsearch_7_17-connector` module is removed, only the ES 9 connector remains (stay on vertigo 4.x LTS if you need ES 7).
+* **[Connectors] ElasticSearch 7 support dropped** : the `vertigo-elasticsearch_7_17-connector` module is no longer released with standard versions (maintained in the LTS line, `vertigo-lts-libs`); only the ES 9 connector remains in 5.0.0 — stay on Vertigo 4.x with the LTS stack if you need ES 7.
 * **[Connectors] `vertigo-twitter-connector` and `vertigo-ifttt-connector` are removed.**
 * [Connectors] New module `vertigo-connector-commons` (shared SSL helper `ConnectorSslUtil`), pulled automatically by connectors using SSL.
 * **[DataModel] Blackboard (BB) moved from vertigo-vortex to vertigo-datamodel** : package `io.vertigo.vortex.bb` -> `io.vertigo.datamodel.bb`, the `vertigo-vortex` module no longer exists.
 * **[Commons] `PegResult` is now a record** : rename accessors `getIndex()` -> `index()` and `getValue()` -> `value()` if you use the Peg parser API.
 * **[Ui] Embedded Jetty : `extraClasspath` parameter renamed to `addonPaths`** (`JettyBootParams` builder).
 * **[Ui] Multipart configuration is now part of `JettyBootParams`** (`multiPartTempPath`, `maxPartSizeMb`, `maxRequestSize`, `maxPartSizeInMemoryKb`) : remove any multipart handler you registered at server start.
+* **[Ui] `UnAutoCloseTagsFilter` is removed : delete its `<filter>` and `<filter-mapping>` from your `web.xml`.** The class no longer exists, so a leftover declaration aborts the webapp startup (`ClassNotFoundException`). Nothing replaces it in your configuration : self-closed custom elements (`<q-btn ... />`) are now closed by a Thymeleaf post-processor that is always active, and which also handles the cases the filter missed (a `>` inside an attribute value, prefixes other than `q-*`/`v-*`, tags coming from a `vu:` component).
 * **[Ui][Wysiwyg] TipTap upgraded v2 -> v3** : custom wysiwyg extensions must be migrated to the TipTap v3 API.
 * **[Vega] ContentSecurityPolicyFilter ${..} are now resolved by the paramManager. Old syntax must be updated :**
   - `${cspFrameAncestor}` => `${CSP_FRAME_ANCESTOR}`
@@ -26,6 +27,26 @@
   - `${cspParam3}` => `${CSP_PARAM3}`
 * [All] Internal logging now uses LOG4J api directly (SLF4J dropped from vertigo-libs).
 * [All] Tests now run with JUnit 6 (`junit-jupiter` aggregator).
+
+# from 4.4.1 to 4.5.0
+
+* **[Ui] Self-closed custom elements are now closed automatically.** In-DOM templates are parsed by the browser, which per the HTML spec ignores the trailing `/` on anything but a void element : `<q-btn v-if="..." />` stayed open and swallowed the markup that followed it, silently extending the `v-if` scope and turning the next siblings into the component default slot. A Thymeleaf post-processor now rewrites such a tag into `<q-btn ...></q-btn>` before the page is written out. Nothing to configure, and no impact on correct templates.
+  - If you declared `io.vertigo.ui.impl.vuejs.filter.UnAutoCloseTagsFilter` in your `web.xml`, you can remove it : it is deprecated, does the same repair less reliably, and now finds nothing left to close. It is **removed** in 5.0.0.
+  - The repair is silent by design. Templates keep their faulty tags until you fix them at the source, so a pass on your views is still worth it.
+
+* **[Core] Daemon health checks reworked** (feature `daemons` ; a RED status makes `/healthcheck/readiness` fail) :
+  - `lastExecs` is no longer RED when all daemons fail : a failing daemon is YELLOW until two consecutive successes.
+  - `poolUtilization` (in 4.4.1 it counted the scheduled daemons, not the waiting ones : RED as soon as `threadPoolSize` daemons were scheduled, i.e. on every application with the defaults) now reports daemons waiting for a free thread : YELLOW beyond the daemon limit, RED beyond twice `daemonMaxDurationInSeconds` (4h with the default 2h) or if the daemon pool is shut down. If it turns YELLOW, check `daemonsAlive` first (a daemon running too long often holds the threads), then increase `boot.params.threadPoolSize`.
+  - `daemonsAlive` is new : RED when a daemon is dead (an `Error` cancelled its schedule), YELLOW when a daemon runs longer than its limit `min(max(4 x period, daemonMinDurationInSeconds), daemonMaxDurationInSeconds)`.
+  - A daemon must not run more than `daemonMaxDurationInSeconds` (2h by default) : move longer processing to an Orchestra job.
+  - Both limits are set in `configuration.yaml` with `boot.params.daemonMinDurationInSeconds` (default 120) and `boot.params.daemonMaxDurationInSeconds` (default 7200), see [Core > Run](https://vertigo-io.github.io/vertigo-docs/#/en/overview/core?id=run).
+* [Core] `boot.params.threadPoolSize` is now actually applied (it was silently ignored) : if you had set it, check the value.
+
+* **[DataFactory] ES9 index settings are checked again at startup** (the check was broken since 4.4.0) : if an analyzer, tokenizer, filter or normalizer of your index config file is missing or different on the existing index, the startup now fails with `Index settings have changed and are no more compatible, you must remove your index like : curl -X DELETE ...`. If you changed your index config since its creation in 4.4.x, plan to delete the index and reindex your data when you deploy 4.5.0.
+
+* **[Vega] Node configuration files by environment variable or system property : singular names.** Like `boot.applicationConfiguration` in `web.xml`, they are now read from `VERTIGO_BOOT_APPLICATION_CONFIGURATION` or `-Dboot.application-configuration` (a `;` separated list of files). The plural names `VERTIGO_BOOT_APPLICATION_CONFIGURATIONS` and `-Dboot.application-configurations` were silently ignored since 3.4.0 (the `web.xml` value was used) and are no longer read.
+  - If your deployment sets a plural name, rename it and check its value : it now overrides your `web.xml`.
+  - Precedence : system property, then external properties file (`-Dexternal-properties`), then environment variable, then `web.xml`.
 
 # from 4.4.0 to 4.4.1
 
@@ -41,6 +62,7 @@
   - `EmbeddedServer` removed — use testcontainer for tests (see `withEmbeddedServer`, requires a reachable docker via `DOCKER_HOST`)
   - `_all` field removed from index mapping
   - `markToOptimize` only applies to deletes (removeByQuery)
+  - custom facets : the `_innerWriteTo` param is ignored by the ES9 plugin (it was only needed by the ES7 Transport client, for aggregations with specific params like `geohash_grid`), you may remove it from your definitions ; the other params (`_type`, the aggregation JSON body, `#criteria#` placeholders, `_decimalPrecision`) are unchanged
   - the standard in-memory index plugin (`collections.luceneIndex` feature) is now built against **Lucene 9** : projects staying on ES 7.17 (Lucene 8.11.3) must use the `lucene_8_11` variant shipped in `vertigo-datafactory-plugin-elasticsearch_7_17` (see [ES7 LTS Migration](#datafactory-es7-lts-migration) below)
 * **[DataFactory] Remove deprecated `searchManager.findIndexDefinitionByKeyConcept`** — you must use `findFirstIndexDefinitionByKeyConcept` instead
 * **[DataFactory]If your project must stay on ElasticSearch 7, you must use the LTS connector provided by [vertigo-lts-libs](https://github.com/vertigo-io/vertigo-lts-libs).** See [ES7 LTS Migration](#datafactory-es7-lts-migration) below.
