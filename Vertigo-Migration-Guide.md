@@ -28,6 +28,45 @@
 * [All] Internal logging now uses LOG4J api directly (SLF4J dropped from vertigo-libs).
 * [All] Tests now run with JUnit 6 (`junit-jupiter` aggregator).
 
+# from 4.5.0 to 4.5.1
+
+* **[Ui] Stricter update of the view context by the requests : only a form post (POST, PUT, PATCH or DELETE carrying its `CTX`) updates the view context, and only on the fields rendered as editable by the last rendered page.** The `vu:` input components register these fields : the forms built with them need no change. Check in your project :
+  - a link or a GET that sends view context values (`vContext[...]` parameters) is refused (403) : send them with a form post, or read the value as a request parameter (`@RequestParam`, `@PathVariable`) ;
+  - a value posted for a field that the last page does not render as editable (a field filled by your own JavaScript, a field of another mode of the page) is refused (403) : render it with an input component, or with `vu:include-data` and `modifiable="true"` ;
+  - `AbstractVSpringMvcController.initBinder` and `isNewContext` are now `final` : a controller can no longer redefine them ;
+  - in `preInitContext`, publish simple values (`publishRef`) or copies of objects, never a shared instance (the user of the session, an object of a cache) : the view context is a working space updated by the forms.
+* **[Ui] The objects bound from the request outside of the view context (the object parameters of your controllers, with or without `@ModelAttribute`) only bind the fields you allow.** Declare them in the controller, by the name of the model attribute (the name given to `@ModelAttribute`, otherwise the name of its class starting with a lowercase) :
+  ```java
+  @InitBinder("criteria")
+  public void allowCriteriaFields(final WebDataBinder binder) {
+  	binder.setAllowedFields("title", "year");
+  }
+  ```
+  The view context, `@ViewAttribute`, `@RequestParam` and `@PathVariable` parameters are not concerned.
+* **[Ui] The session of a user is kept by a cookie only : the urls of the pages no longer carry the session id (`;jsessionid=...`), from the first page on.** A browser refusing cookies keeps no session. This setting replaces a `<tracking-mode>` declared in the `<session-config>` of your `web.xml`. To also keep the session of a browser that refuses cookies, in its urls, override `getSessionTrackingModes()` in your `AbstractVSpringMvcWebApplicationInitializer` :
+  ```java
+  @Override
+  protected Set<SessionTrackingMode> getSessionTrackingModes() {
+  	return EnumSet.of(SessionTrackingMode.COOKIE, SessionTrackingMode.URL);
+  }
+  ```
+* **[Search] The criteria typed by a user are read with the syntax of a search engine : words (with `*`, `?`, `~N`, `^N`), "phrases", groups `( )`, the signs `+ - !`, `AND`, `OR`, `NOT` in upper case ; anything else is searched as a text.** The search of your screens needs no change. Check in your project :
+  - the tests comparing the built query : the text of a user is now always in a block of its field (`ALL:(Test)` instead of `ALL:Test`), the meaning is the same ;
+  - the query patterns : they are not changed, the syntax of ElasticSearch stays available in them (`_exists_:FIELD`, `AGE:>5`...).
+* **[Search] A `field:value` typed by a user is a filter, added to your query pattern : `+(pattern) +field:(value)`.** It applies to the fields allowed for the user :
+  - with ElasticSearch, the fields of the index ; to restrict them, list them in the param `userRestrictionFields` of `RestClientESSearchServicesPlugin` (`userRestrictionFields: "city, year"`, or `""` for none) ;
+  - with a `ListFilterBuilder` you build yourself, the fields given to its `withAllowedFields(...)` (none by default) ;
+  - on another field, `field:value` is a text.
+* **[Vega] A login renews the id of the http session.** A web service doing the login renews it. A controller doing the login renews it itself, before the response :
+  ```java
+  request.changeSessionId(); //the session and its content are kept
+  ```
+  A login that does not renew it is logged once as a warning by `SecurityFilter`.
+* **[Vega] The SAML2 authentication needs the param `externalUrl` of its connector** : the public url of your application, used in the urls sent to the identity provider.
+* **[Vega] A web service with `@RequireApiKey` needs the api key handler** : declare the feature `webservices.auth.apiKey` with a non empty param `apiKey`.
+* **[Vega] The web services `/vertigo/...` (components, definitions) need an authenticated user**, except `/vertigo/healthcheck` : a supervision calling them without a session uses `/vertigo/healthcheck`. The config of the node is returned without the values of its params.
+* **[Account] Check your security rules with `>` or `>=` on an ENUM dimension** : they now include the last value of the dimension. A search without a user session or without the authorization of the operation finds no document.
+
 # from 4.4.1 to 4.5.0
 
 [**Renaming tool**](https://raw.githubusercontent.com/vertigo-io/vertigo-tools/main/migration-tools/update-renaming-tool.xml) _(beta)_ : target `4.4.1 to 4.5.0` (`th:xxxUrl="'@{...}'"` to `th:xxxUrl="@{...}"`, `th:with="x='#{...}'"` to `th:with="x=#{...}"`, the clickable `q-item` holding a button marked, `vu:checkbox-confirm` to `vu:checkbox-inline-edit`, path of the DSFR bundle of vertigo-ui)<br/>
