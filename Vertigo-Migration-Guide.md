@@ -54,7 +54,7 @@
   - the tests comparing the built query : the text of a user is now always in a block of its field (`ALL:(Test)` instead of `ALL:Test`), the meaning is the same ;
   - the query patterns : they are not changed, the syntax of ElasticSearch stays available in them (`_exists_:FIELD`, `AGE:>5`...).
 * **[Search] A `field:value` typed by a user is a filter, added to your query pattern : `+(pattern) +field:(value)`.** It applies to the fields allowed for the user :
-  - with ElasticSearch, the fields of the index ; to restrict them, list them in the param `userRestrictionFields` of `RestClientESSearchServicesPlugin` (`userRestrictionFields: "city, year"`, or `""` for none) ;
+  - with ElasticSearch, the fields of the index ; to restrict them, list them in the param `userRestrictionFields` of `RestClientESSearchServicesPlugin`, or of the ES 7.17 and 5.6 search plugins of vertigo-lts-libs (`userRestrictionFields: "city, year"`, or `""` for none) ;
   - with a `ListFilterBuilder` you build yourself, the fields given to its `withAllowedFields(...)` (none by default) ;
   - on another field, `field:value` is a text.
 * **[Vega] A login renews the id of the http session.** A web service doing the login renews it. A controller doing the login renews it itself, before the response :
